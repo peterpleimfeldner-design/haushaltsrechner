@@ -4,7 +4,7 @@
  */
 import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/preact';
 import { zeigeBetrag } from '@haushalt/shared/geld';
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterAll, afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { vergleichsSatz } from '../../../src/ui';
 import { leseEinstellungen } from '../../../src/einstellungen';
 import AuswertungSeite from '../../../src/seiten/auswertung/index';
@@ -48,6 +48,10 @@ afterEach(async () => {
   cleanup();
   setzeBewegung(null);
   await z.setzeAktiveQuelle(null);
+});
+// Nachgeladene Bündelteile der Erweiterungen fertig laden lassen, bevor die Umgebung abgebaut wird.
+afterAll(async () => {
+  await new Promise((r) => setTimeout(r, 500));
 });
 
 describe('Kopf-Zahlen = erwartet.json', () => {
