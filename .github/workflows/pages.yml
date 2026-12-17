@@ -35,10 +35,14 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm test
+      # Fassung für „Mehr → Über“: Datum und gekürzter Commit, z. B. 2026-12-18 · 1a2b3c4
+      - run: echo "VITE_FASSUNG=$(date -u +%F) · ${GITHUB_SHA::7}" >> "$GITHUB_ENV"
       - run: npm run build -w app
         env:
           VITE_API_URL: ${{ vars.VITE_API_URL }}
           VITE_GOOGLE_CLIENT_ID: ${{ vars.VITE_GOOGLE_CLIENT_ID }}
+      # Z2 und Z6 gegen die gebaute App (app/dist)
+      - run: npx vitest run --project sicherheit
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v4
         with:

@@ -6,7 +6,9 @@
   "description": "Apps-Script-Server: reine Logik in src/kern, Adapter in src/gas, gebündelt zu dist/Code.js.",
   "scripts": {
     "build": "node esbuild.mjs",
-    "dev": "node dev/start.mjs"
+    "dev": "node dev/start.mjs",
+    "bereitstellen": "node skripte/bereitstellen.mjs",
+    "bereitstellen:trocken": "node skripte/bereitstellen.mjs --trocken"
   },
   "dependencies": {
     "@haushalt/shared": "*"

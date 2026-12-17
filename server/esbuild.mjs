@@ -3,9 +3,11 @@
  * Apps Script kennt keine Module; die Fußzeile legt die vier Einstiegsfunktionen
  * auf die oberste Ebene, damit Apps Script sie findet (Test Z1).
  * server/dev/ wird nie gebündelt.
+ * Das Manifest appsscript.json wird neben das Bündel kopiert (clasp lädt aus dist/ hoch).
  */
 import { build } from 'esbuild';
 import { fileURLToPath } from 'node:url';
+import { copyFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 
 const hier = dirname(fileURLToPath(import.meta.url));
@@ -31,6 +33,7 @@ export async function baueBuendel(optionen = {}) {
     logLevel: 'warning',
     footer: { js: fusszeile },
   });
+  copyFileSync(resolve(hier, 'appsscript.json'), resolve(dirname(ausgabe), 'appsscript.json'));
   return ausgabe;
 }
 
