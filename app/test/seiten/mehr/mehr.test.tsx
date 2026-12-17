@@ -102,6 +102,8 @@ describe('Übersicht', () => {
     fireEvent.click(within(blatt).getByRole('button', { name: 'Auf allen Geräten abmelden' }));
     await within(blatt).findByText(/Das Abmelden hat nicht geklappt/);
     expect(meldeAbUndLoesche).not.toHaveBeenCalled();
+    // Die hängende Aktion wird zurückgenommen, damit sie nicht später von selbst alle Geräte abmeldet.
+    expect(aktionen.verwerfeAktion).toHaveBeenCalledWith(q.wartende.value[0]!.op_id);
   });
 
   it('offline: „Auf allen Geräten abmelden“ ist gesperrt und sagt warum', async () => {

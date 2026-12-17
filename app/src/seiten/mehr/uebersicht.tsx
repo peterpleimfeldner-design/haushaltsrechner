@@ -14,7 +14,7 @@ import { geheZu } from '../../router';
 import { Blatt } from '../../ui/Blatt';
 import { Knopf } from '../../ui/Knopf';
 import { Symbol } from '../../ui/Symbol';
-import { meldeUeberallAb, sendeJetzt } from '../../zustand/aktionen';
+import { meldeUeberallAb, sendeJetzt, verwerfeAktion } from '../../zustand/aktionen';
 import { gemeinsameEinstellungen, namen, nichtGesendet, person, wartende } from '../../zustand/index';
 import { meldeAbUndLoesche } from '../../zustand/start';
 import { fehlerText, istOnline, istVorfuehrung, Meldung } from './gemeinsam';
@@ -83,7 +83,10 @@ export function Uebersicht({ liste = alleErweiterungen }: { liste?: readonly Erw
       }
       // Erst senden, dann lokal abmelden; sonst ginge die Aktion mit den lokalen Daten verloren.
       await sendeJetzt();
-      if (wartende.value.some((w) => w.aktion === 'abmelden_ueberall')) {
+      const haengt = wartende.value.filter((w) => w.aktion === 'abmelden_ueberall');
+      if (haengt.length > 0) {
+        // Nicht liegen lassen: Sonst meldet die Aktion später von selbst alle Geräte ab, obwohl hier „Fehler“ stand.
+        for (const w of haengt) await verwerfeAktion(w.op_id);
         fehler.value = TEXT.ueberallFehler;
         return;
       }

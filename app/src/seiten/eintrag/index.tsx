@@ -5,15 +5,17 @@
  * lädt (Gerippe), unbekannt.
  */
 import { useState } from 'preact/hooks';
+import { moeglicheDoppelte } from '@haushalt/shared/duplikat';
 import { zeigeBetrag } from '@haushalt/shared/geld';
 import type { Eintrag } from '@haushalt/shared/typen';
-import type { SeitenProps } from '../../router';
+import { geheZu, type SeitenProps } from '../../router';
 import { Blatt, Gerippe, Knopf, Leer, Symbol } from '../../ui/index';
 import { holeBeleg, korrigiereEintrag, loescheEintrag, loeseKonflikt, neueId, speichereEintrag } from '../../zustand/aktionen';
 import * as z from '../../zustand/index';
 import { EintragFormular, type SpeicherErgebnis } from '../erfassen/EintragFormular';
 import '../erfassen/erfassen.css';
 import { alsEingabe, formularAusEintrag, type Formular } from '../erfassen/formular';
+import { hauptseiteDarunter } from '../../ui/herkunft';
 import { heute, verlasseBlattSeite, zeigeTag, zeigeZeitpunkt, zielAusHash } from '../erfassen/hilfen';
 import { zeigeRueckmeldung } from '../erfassen/rueckmeldung';
 
@@ -31,7 +33,18 @@ export function erfasstText(e: Eintrag, namen: { A: string; B: string }): string
   let text = erfasst ? `Erfasst von ${namen[e.erfasst_von]} am ${erfasst.tag} um ${erfasst.zeit}` : `Erfasst von ${namen[e.erfasst_von]}`;
   const geaendert = zeigeZeitpunkt(e.geaendert_am);
   if (geaendert && e.geaendert_am !== e.erfasst_am && e.version > 1) text += `, geändert von ${namen[e.geaendert_von]} am ${geaendert.tag}`;
-  return `${text}.`;
+  // Das Datum endet schon mit einem Punkt („17.12.“): kein zweiter.
+  return text.endsWith('.') ? text : `${text}.`;
+}
+
+/**
+ * Gegenstück zu „Vielleicht doppelt“: der andere Eintrag des Paars und der später erfasste von beiden
+ * (an ihm hängt `kein_duplikat`).
+ */
+export function doppeltZu(e: Eintrag, alle: readonly Eintrag[]): { anderer: Eintrag; spaeter: Eintrag } | null {
+  const paar = moeglicheDoppelte(alle).find(([a, b]) => a.id === e.id || b.id === e.id);
+  if (!paar) return null;
+  return { anderer: paar[0].id === e.id ? paar[1] : paar[0], spaeter: paar[1] };
 }
 
 function alsEintrag(x: unknown): Partial<Eintrag> | null {
@@ -56,13 +69,14 @@ export default function EintragSeite({ params }: SeitenProps) {
   const [korrekturForm, setzeKorrekturForm] = useState<Formular | null>(null);
   const [foto, setzeFoto] = useState<string | null | 'laedt' | 'fehlt'>(null);
   const [aktion, setzeAktion] = useState<string | null>(null);
-  const ziel = zielAusHash('/eintraege');
+  // Zurück dorthin, woher man kam (Start, Prüfen, Auswertung, Anlass …); ohne Herkunft in die Liste.
+  const [ziel] = useState(() => zielAusHash(hauptseiteDarunter('/eintraege')));
 
   const schliesse = () => {
     setzeOffen(false);
     setzeKorrekturForm(null);
     setzeKorrekturFrage(false);
-    verlasseBlattSeite(ziel);
+    verlasseBlattSeite(ziel, `/eintrag/${id}`);
   };
 
   const e = z.eintraege.value.find((x) => x.id === id);
@@ -146,8 +160,39 @@ export default function EintragSeite({ params }: SeitenProps) {
       </div>
     ) : null;
 
+  const doppelt = doppeltZu(e, z.eintraege.value);
+  const behalteBeide = async () => {
+    if (!doppelt) return;
+    setzeAktion('beide');
+    const sp = doppelt.spaeter;
+    const r = await speichereEintrag(alsEingabe({ ...formularAusEintrag(sp), kein_duplikat: true }), sp.version);
+    setzeAktion(null);
+    if (r.ok) zeigeRueckmeldung('gut', 'Gespeichert: nicht doppelt.');
+    else zeigeRueckmeldung('fehler', r.text ?? 'Das hat nicht geklappt. Bitte noch einmal versuchen.');
+  };
+
   const oben = (
     <>
+      {doppelt ? (
+        <div class="eintrag-hinweis eintrag-doppelt" data-testid="doppelt">
+          <Symbol name="warnung" groesse={18} />
+          <div>
+            <p>
+              Vielleicht doppelt: Es gibt noch einen Eintrag über <span class="betrag-zahl">{zeigeBetrag(doppelt.anderer.betrag_cent)}</span>
+              {doppelt.anderer.haendler ? ` bei ${doppelt.anderer.haendler}` : ''}, {zeigeTag(doppelt.anderer.datum, heute())}, erfasst von{' '}
+              {namen[doppelt.anderer.erfasst_von]}. Ist einer zu viel, lösche ihn.
+            </p>
+            <div class="eintrag-doppelt-knoepfe">
+              <Knopf art="text" onClick={() => geheZu('/eintrag/:id', { id: doppelt.anderer.id }, { ersetzen: true })}>
+                Anderen ansehen
+              </Knopf>
+              <Knopf art="text" zustand={aktion === 'beide' ? 'laedt' : 'normal'} onClick={() => void behalteBeide()}>
+                Beide stimmen
+              </Knopf>
+            </div>
+          </div>
+        </div>
+      ) : null}
       {abgerechnet ? (
         <p class="eintrag-hinweis">
           <Symbol name="schloss" groesse={18} />

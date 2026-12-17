@@ -43,7 +43,7 @@ export default function ErfassenSeite(_props: SeitenProps) {
 
   const schliesse = () => {
     setzeOffen(false);
-    verlasseBlattSeite(ziel);
+    verlasseBlattSeite(ziel, '/erfassen');
   };
 
   return (

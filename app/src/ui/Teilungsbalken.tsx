@@ -18,9 +18,14 @@ export interface TeilungsbalkenProps {
   groesse: 'gross' | 'zeile';
   /** Neu erschienen: Aufbau M2. In langen Listen nicht setzen. */
   aufbauen?: boolean;
+  /**
+   * Noch kein Betrag getippt: `a_cent`/`b_cent` sind dann nur das Verhältnis (z. B. 1 : 1).
+   * Unter dem Balken stehen Prozent statt erfundener Cent-Beträge.
+   */
+  nurVerhaeltnis?: boolean;
 }
 
-export function Teilungsbalken({ a_cent, b_cent, namen, groesse, aufbauen = false }: TeilungsbalkenProps) {
+export function Teilungsbalken({ a_cent, b_cent, namen, groesse, aufbauen = false, nurVerhaeltnis = false }: TeilungsbalkenProps) {
   const a = Math.abs(a_cent);
   const b = Math.abs(b_cent);
   const summe = a + b;
@@ -28,7 +33,10 @@ export function Teilungsbalken({ a_cent, b_cent, namen, groesse, aufbauen = fals
   const zeigeA = a > 0 || summe === 0;
   const zeigeB = b > 0 || summe === 0;
   const bewegt = darfBewegen();
-  const beschreibung = teilungText(namen, a_cent, b_cent);
+  const prozentA = summe === 0 ? 50 : Math.round((a / summe) * 100);
+  const textA = nurVerhaeltnis ? `${prozentA}\u00a0%` : zeigeBetrag(a_cent);
+  const textB = nurVerhaeltnis ? `${100 - prozentA}\u00a0%` : zeigeBetrag(b_cent);
+  const beschreibung = nurVerhaeltnis ? `${namen.A} ${textA}, ${namen.B} ${textB}` : teilungText(namen, a_cent, b_cent);
   return (
     <div class="teilung" data-groesse={groesse}>
       <div
@@ -47,10 +55,10 @@ export function Teilungsbalken({ a_cent, b_cent, namen, groesse, aufbauen = fals
       {groesse === 'gross' ? (
         <div class="teilung-betraege" aria-hidden="true">
           <span class="betrag-a">
-            {namen.A} {zeigeBetrag(a_cent)}
+            {namen.A} {textA}
           </span>
           <span class="betrag-b">
-            {namen.B} {zeigeBetrag(b_cent)}
+            {namen.B} {textB}
           </span>
         </div>
       ) : null}

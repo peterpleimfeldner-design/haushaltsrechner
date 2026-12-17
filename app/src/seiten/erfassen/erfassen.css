@@ -282,6 +282,23 @@
   font-size: var(--schrift-klein);
 }
 
+.eintrag-hinweis > svg {
+  flex: none;
+  margin-top: 2px;
+}
+
+.eintrag-doppelt p {
+  margin: 0;
+}
+
+.eintrag-doppelt-knoepfe {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--abstand-2);
+  margin-top: var(--abstand-1);
+  margin-left: calc(-1 * var(--abstand-3));
+}
+
 .eintrag-meta {
   margin: 0;
   color: var(--tinte-2);

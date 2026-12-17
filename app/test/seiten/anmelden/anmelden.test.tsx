@@ -36,6 +36,8 @@ vi.mock('../../../src/anmeldung/index', () => ({
 const zugriff = signal<'unbekannt' | 'abgemeldet' | 'angemeldet' | 'kein_zugriff' | 'gedrosselt'>('abgemeldet');
 const meldeAnUndStarte = vi.fn();
 vi.mock('../../../src/zustand/start', () => ({ zugriff, meldeAnUndStarte: (t: string) => meldeAnUndStarte(t) }));
+const anmeldungNoetig = signal(false);
+vi.mock('../../../src/zustand/index', () => ({ anmeldungNoetig }));
 const starte = vi.fn(async () => undefined);
 vi.mock('../../../src/tour/index', () => ({ starte: () => starte() }));
 const geheZu = vi.fn();
@@ -47,6 +49,7 @@ const { geraetOnline } = await import('../../../src/pwa/registrierung');
 beforeEach(() => {
   sitzung = null;
   zugriff.value = 'abgemeldet';
+  anmeldungNoetig.value = false;
   geraetOnline.value = true;
   gisBereit = null;
   vi.clearAllMocks();
@@ -146,5 +149,12 @@ describe('B0 Anmelden', () => {
     sitzung = { sitzung: 's', person: 'A' };
     render(<AnmeldenSeite params={{}} />);
     expect(geheZu).toHaveBeenCalledWith('/', {}, { ersetzen: true });
+  });
+
+  it('lehnt der Server die gespeicherte Sitzung ab („Neu anmelden“), bleibt der Bildschirm stehen', () => {
+    sitzung = { sitzung: 's', person: 'A' };
+    anmeldungNoetig.value = true;
+    render(<AnmeldenSeite params={{}} />);
+    expect(geheZu).not.toHaveBeenCalled();
   });
 });

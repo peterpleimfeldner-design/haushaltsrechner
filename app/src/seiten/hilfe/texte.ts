@@ -141,6 +141,26 @@ export const HILFE_THEMEN: readonly HilfeThema[] = [
     tour_schritt: 'filter',
   },
   {
+    id: 'anlaesse',
+    titel: 'Anlässe (Urlaub, Feste)',
+    absaetze: [
+      'Ein Anlass fasst Einträge zusammen, die zusammengehören, zum Beispiel „Urlaub Kärnten 2026“: Hotel, Tanken und Restaurant stehen dann in einer Summe.',
+      'Beim Eintragen findest du das Feld „Anlass“ unter „Mehr Angaben“. Hat ein Anlass ein Von und ein Bis, schlägt die App ihn bei neuen Einträgen in diesem Zeitraum vor.',
+      'Unter „Mehr → Anlässe“ siehst du je Anlass die Summe, die Kategorien und wer bezahlt hat. In der Auswertung kannst du nach einem Anlass filtern.',
+    ],
+    tour_schritt: 'filter',
+  },
+  {
+    id: 'erfolge',
+    titel: 'Erfolge und Wunschliste',
+    absaetze: [
+      'Unter „Mehr → Erfolge“ seht ihr eure Serie: Sie wächst mit jedem Monat, den ihr pünktlich abschließt. Dazu kommen Abzeichen, zum Beispiel für 50 eingetragene Belege.',
+      'Jede Person führt eine Wunschliste mit kleinen Wünschen, etwa „Ausschlafen am Sonntag“. Wer ein Abzeichen bekommt, wählt einen Wunsch von der eigenen Liste, und die andere Person erfüllt ihn.',
+      'Ist der Wunsch erfüllt, tippt die beschenkte Person bei „Erfolge“ auf „Eingelöst“. Die Abzeichen und die Wünsche schaltet ihr unter „Mehr → Zusatzfunktionen“ ein oder aus.',
+    ],
+    tour_schritt: 'ergebnis',
+  },
+  {
     id: 'anmeldung',
     titel: 'Anmeldung und Sicherheit',
     absaetze: [
@@ -164,6 +184,14 @@ const THEMA_JE_PFAD: readonly [string, string][] = [
   ['/mehr/darstellung', 'aussehen'],
   ['/mehr/wiederkehrend', 'wiederkehrend'],
   ['/mehr/zusatzfunktionen', 'zusatzfunktionen'],
+  ['/anlaesse', 'anlaesse'],
+  ['/anlass', 'anlaesse'],
+  ['/erfolge', 'erfolge'],
+  ['/wunschliste', 'erfolge'],
+  ['/budgets', 'zusatzfunktionen'],
+  ['/rueckblicke', 'zusatzfunktionen'],
+  ['/rueckblick', 'zusatzfunktionen'],
+  ['/fixkosten', 'wiederkehrend'],
   ['/mehr', 'zusatzfunktionen'],
   ['/anmelden', 'anmeldung'],
   ['/', 'abrechnen'],

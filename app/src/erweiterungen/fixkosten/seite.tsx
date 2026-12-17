@@ -16,7 +16,7 @@ export default function FixkostenSeite(_props: SeitenProps) {
           <Symbol name="zurueck" />
         </button>
         <h1>Fixkosten</h1>
-        <HilfeKnopf onClick={() => geheZu('/hilfe')} />
+        <HilfeKnopf onClick={() => geheZu('/hilfe/wiederkehrend')} />
       </header>
       {geladen.value ? (
         <FixkostenInhalt

@@ -8,7 +8,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { vergleichsSatz } from '../../../src/ui';
 import { leseEinstellungen } from '../../../src/einstellungen';
 import AuswertungSeite from '../../../src/seiten/auswertung/index';
-import { bezugVorjahr, bezugVorperiode, KEIN_VERGLEICH, trendSatz } from '../../../src/seiten/auswertung/kopf';
+import { bezugVorjahr, bezugVorperiode, KEIN_VERGLEICH, KEIN_VORJAHR, KEINE_VORPERIODE, trendSatz } from '../../../src/seiten/auswertung/kopf';
 import { setzeAnsichtenLader } from '../../../src/seiten/auswertung/register';
 import type { AnsichtProps } from '../../../src/seiten/auswertung/vertrag';
 import { csvFuerEintraege } from '../../../src/export';
@@ -73,7 +73,9 @@ describe('Kopf-Zahlen = erwartet.json', () => {
         );
       }
       // Der Satz „kein Vergleich“ steht höchstens einmal.
-      expect(saetze.filter((s) => s === KEIN_VERGLEICH)).toHaveLength(soll.vorperiode && soll.vorjahr ? 0 : 1);
+      // Fehlt nur einer der beiden Vergleiche, nennt der Satz, welcher.
+      const erwartet = soll.vorperiode && soll.vorjahr ? null : soll.vorperiode ? KEIN_VORJAHR : soll.vorjahr ? KEINE_VORPERIODE : KEIN_VERGLEICH;
+      expect(saetze.filter((s) => [KEIN_VERGLEICH, KEIN_VORJAHR, KEINE_VORPERIODE].includes(s))).toEqual(erwartet ? [erwartet] : []);
     });
   }
 

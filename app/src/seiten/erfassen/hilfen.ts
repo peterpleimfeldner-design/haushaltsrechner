@@ -2,7 +2,7 @@
 import { heuteWien, plusTage } from '@haushalt/shared/datum';
 import type { Bestand } from '@haushalt/shared/bestand';
 import type { Datum, Zeitpunkt } from '@haushalt/shared/typen';
-import { geheZu } from '../../router';
+import { geheZu, pfadAusHash } from '../../router';
 import * as z from '../../zustand/index';
 
 /** Kalendertag in Wien laut aktiver Quelle (Vorführung und Tests haben eine eigene Uhr). */
@@ -98,19 +98,25 @@ export function fotoZuerst(): boolean {
  * Blatt-Seite durch das Ziel, damit die Zurück-Taste nicht wieder ins Blatt führt.
  * Aufruf, nachdem das Blatt auf `offen = false` gesetzt wurde.
  */
-export function verlasseBlattSeite(ziel: string): void {
+export function verlasseBlattSeite(ziel: string, eigen: string): void {
   const blattEintrag = (history.state as { blatt?: number } | null)?.blatt !== undefined;
   if (!blattEintrag) {
     // Zurück-Taste: Der Verlaufseintrag des Blatts ist schon weg.
+    // Führt der Wechsel schon auf eine andere Seite (Link im Blatt, Adresse von außen), bleibt man dort.
+    const jetzt = pfadAusHash(location.hash);
+    if (jetzt !== eigen) return;
     geheZu(ziel, {}, { ersetzen: true });
     return;
   }
   let erledigt = false;
+  const von = pfadAusHash(location.hash);
   const weiter = () => {
     if (erledigt) return;
     erledigt = true;
     window.removeEventListener('popstate', weiter);
     clearTimeout(uhr);
+    // Wer inzwischen schon woanders ist (Tipp auf die Navigation, Link), bleibt dort.
+    if (pfadAusHash(location.hash) !== von) return;
     geheZu(ziel, {}, { ersetzen: true });
   };
   window.addEventListener('popstate', weiter);

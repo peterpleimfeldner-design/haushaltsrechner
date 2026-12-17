@@ -38,7 +38,6 @@ import {
   blaettere,
   filterAusDefinition,
   hatKriterien,
-  KEIN_VERGLEICH,
   kopfZahlen,
   kriterienVon,
   nebenzeile,
@@ -83,7 +82,7 @@ export function Kennzahlen({ zahlen }: { zahlen: KopfZahlen }) {
           bezug={v.bezug}
         />
       ))}
-      {zahlen.keinVergleich ? <p class="vergleich" data-richtung="kein">{KEIN_VERGLEICH}</p> : null}
+      {zahlen.keinVergleichSatz ? <p class="vergleich" data-richtung="kein">{zahlen.keinVergleichSatz}</p> : null}
       <p class="kennzahlen-trend" data-testid="trend">
         {trendSatz(zahlen.trend)}
       </p>

@@ -204,11 +204,16 @@ export default function PruefenSeite(_props: SeitenProps) {
       </div>
 
       <div class="pruefen-unten">
+        {/* Der Knopf steht immer da (ohne Betrag gesperrt): So springen die Ziffern beim Tippen nicht unter dem Finger weg. */}
         {cent > 0 && geladen.value ? (
           <Knopf art={treffer.length ? 'neben' : 'haupt'} breit onClick={nachtragen}>
             {`${treffer.length ? 'Trotzdem nachtragen' : 'Nachtragen'}: ${zeigeBetrag(cent)} am ${tagMonat(bezug)}`}
           </Knopf>
-        ) : null}
+        ) : (
+          <Knopf art="neben" breit gesperrt onClick={() => undefined}>
+            Nachtragen
+          </Knopf>
+        )}
         <Ziffernblock text={text} onTaste={taste} />
       </div>
 

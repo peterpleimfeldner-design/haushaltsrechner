@@ -24,6 +24,7 @@ import { TippEbene } from './tipps/TippEbene';
 import { freieVorfuehrung, laeuft as tourLaeuft } from './tour/index';
 import { TourEbene } from './tour/TourEbene';
 import { Willkommen } from './tour/Willkommen';
+import { merkeHauptseite } from './ui/herkunft';
 import { Navigation } from './ui/Navigation';
 import { Rueckmeldung } from './ui/rueckmeldung';
 import { gemeinsameEinstellungen, geladen, quellenArt } from './zustand/index';
@@ -113,6 +114,7 @@ export function Huelle({ erweiterungen }: HuelleProps) {
       const wechsel = () => {
         blatt.value = null;
         haupt.value = neu;
+        merkeHauptseite(neu.pfad);
         // Neue Hauptseite beginnt oben (nicht beim Schließen eines Blatts über derselben Seite).
         if (vorher?.pfad !== neu.pfad && typeof window.scrollTo === 'function') {
           try {

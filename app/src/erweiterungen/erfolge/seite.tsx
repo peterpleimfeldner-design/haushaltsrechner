@@ -74,7 +74,7 @@ function TeamZiel({ f, n }: { f: Fortschritt; n: Namen }) {
     case 'serie_6':
       return (
         <div class="erfolge-ziel">
-          <Fortschrittsbalken wert={Math.min(f.ist_a, f.ziel)} ziel={f.ziel} beschriftung={name} zeige={(x) => `${x} ${x === 1 ? 'Monat' : 'Monate'}`} />
+          <Fortschrittsbalken wert={Math.min(f.ist_a, f.ziel)} ziel={f.ziel} beschriftung={name} zeige={(x) => String(x)} />
         </div>
       );
     default:
@@ -184,7 +184,7 @@ function Wahl({ r, meine, partner }: { r: AbzeichenZeile; meine: Wunsch[]; partn
   return (
     <div class="erfolge-wahl">
       <p>
-        Für „{ABZEICHEN[r.abzeichen_id].name}“ erfüllt dir {partner} einen Wunsch. Tipp einen an oder lass die App ziehen.
+        Für „{ABZEICHEN[r.abzeichen_id].name}“ erfüllt dir {partner} einen Wunsch. Tippe einen an oder lass die App ziehen.
       </p>
       {meine.length === 0 ? (
         <>
