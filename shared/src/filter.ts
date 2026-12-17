@@ -1,4 +1,5 @@
 /** Filter-Engine und Zeiträume (Teil 2, 2.10.1 und 2.10.2). Welle 1, Agent 1H. */
+import { normalisiere } from './vorschlaege';
 import { istGueltigesDatum, letzterTagImMonat, plusTage, tageZwischen, zeigeDatum } from './datum';
 import { leseBetrag, zeigeBetrag } from './geld';
 import type { Datum, Eintrag, Filter, Kategorie, Namen, Person, RelativerZeitraum, Zahlungsart, Zeitraum, ZeitraumWahl } from './typen';
@@ -175,17 +176,10 @@ export function schritte(z: Zeitraum, schritt: Schritt): ZeitSchritt[] {
 /**
  * Wie `normalisiere` aus `vorschlaege.ts` (Teil 2, 2.7): Rand weg, Leerzeichen zusammenfassen,
  * klein, Akzente und Umlaute auf den Grundbuchstaben, ß → ss.
- * Eigene Fassung, weil `vorschlaege.ts` in Welle 1 parallel entsteht (Agent 1G);
- * die Koordination kann sie nach dem Zusammenführen durch den Import ersetzen.
+ * Seit dem Zusammenführen von Welle 1 nur noch ein Verweis darauf.
  */
 export function normalisiereText(text: string): string {
-  return text
-    .trim()
-    .replace(/\s+/g, ' ')
-    .toLowerCase()
-    .replace(/ß/g, 'ss')
-    .normalize('NFD')
-    .replace(/[̀-ͯ]/g, '');
+  return normalisiere(text);
 }
 
 export function leererFilter(zeitraum: ZeitraumWahl): Filter {
