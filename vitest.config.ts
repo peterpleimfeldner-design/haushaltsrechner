@@ -18,7 +18,7 @@ export default defineConfig({
         test: {
           name: 'server',
           root: './server',
-          include: ['test/**/*.test.ts'],
+          include: ['test/**/*.test.ts', 'dev/**/*.test.ts'],
           environment: 'node',
         },
       },

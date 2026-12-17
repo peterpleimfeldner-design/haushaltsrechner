@@ -226,6 +226,7 @@ describe('lokaler Server: Schalter für E9 und E16', () => {
     const vorher = anzahl();
     const eingabe = {
       op_id: 'op-e9',
+      basis_version: null,
       eintrag: {
         id: 'e9-test',
         datum: '2026-12-01',
