@@ -24,7 +24,8 @@ function zelle(xml: string, adresse: string): string | undefined {
 
 const zeitraum = { von: '2026-06-01', bis: '2026-11-30' };
 
-describe('X5 Excel', () => {
+// Lädt die Excel-Bibliothek kalt; unter voller Testlast länger als 5 s.
+describe('X5 Excel', { timeout: 60_000 }, () => {
   it('Blätter vorhanden (auch „Zahlungsarten“), Umlaute im Blattnamen', async () => {
     const dateien = await entpacke(await excelFuerZeitraum(testBestand(), zeitraum));
     expect(blattnamen(dateien)).toEqual(['Einträge', 'Monate', 'Kategorien', 'Zahlungsarten']);

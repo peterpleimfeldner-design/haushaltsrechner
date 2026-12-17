@@ -45,7 +45,8 @@ function loese(von: string, spezifizierer: string): string | null {
 
 const rel = (pfad: string) => relative(SRC, pfad).split(sep).join('/');
 
-describe('Abschottung der Vorführung', () => {
+// Liest alle Quelltexte von der Platte; unter voller Testlast dauert das länger als die üblichen 5 s.
+describe('Abschottung der Vorführung', { timeout: 60_000 }, () => {
   it('der Suchausdruck unterscheidet statische Importe, Typ-Importe und import()', () => {
     const probe = [
       "import { a } from './x';",

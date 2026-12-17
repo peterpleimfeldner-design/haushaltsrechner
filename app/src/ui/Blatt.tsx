@@ -157,3 +157,26 @@ export function Blatt({ offen, titel, onSchliessen, hoehe = 'inhalt', fuss, onHi
     </div>
   );
 }
+
+/**
+ * Führt `fn` aus, nachdem ein gerade geschlossenes Blatt seinen Verlaufseintrag zurückgenommen hat
+ * (`history.back()` meldet sich mit `popstate`). Sonst hielte z. B. die Tour dieses `popstate` für die
+ * Zurück-Taste. Höchstens `ms` warten.
+ */
+export function nachDemSchliessen(fn: () => void, ms = 400): void {
+  if (typeof window === 'undefined') {
+    fn();
+    return;
+  }
+  let fertig = false;
+  const los = () => {
+    if (fertig) return;
+    fertig = true;
+    window.removeEventListener('popstate', los);
+    clearTimeout(uhr);
+    // Erst nach den übrigen Empfängern dieses Ereignisses.
+    setTimeout(fn, 0);
+  };
+  window.addEventListener('popstate', los);
+  const uhr = setTimeout(los, ms);
+}

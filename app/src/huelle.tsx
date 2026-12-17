@@ -113,6 +113,14 @@ export function Huelle({ erweiterungen }: HuelleProps) {
       const wechsel = () => {
         blatt.value = null;
         haupt.value = neu;
+        // Neue Hauptseite beginnt oben (nicht beim Schließen eines Blatts über derselben Seite).
+        if (vorher?.pfad !== neu.pfad && typeof window.scrollTo === 'function') {
+          try {
+            window.scrollTo(0, 0);
+          } catch {
+            // Testumgebung ohne Scrollen
+          }
+        }
       };
       // Überblenden nur zwischen verschiedenen Hauptseiten (M4), nicht beim ersten Zeichnen.
       if (vorher && vorher.route !== neu.route && !blatt.peek()) void uebergang(wechsel);

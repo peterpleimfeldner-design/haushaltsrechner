@@ -5,7 +5,7 @@
 import { signal } from '@preact/signals';
 import { aktuellerPfad, geheZu } from '../../router';
 import { starte } from '../../tour/index';
-import { Blatt } from '../../ui/Blatt';
+import { Blatt, nachDemSchliessen } from '../../ui/Blatt';
 import { Knopf } from '../../ui/Knopf';
 import { quellenArt } from '../../zustand/index';
 import { themaFuerPfad } from './texte';
@@ -35,7 +35,7 @@ export function HilfeBlatt() {
           breit
           onClick={() => {
             schliesse();
-            void starte(thema.tour_schritt);
+            nachDemSchliessen(() => void starte(thema.tour_schritt));
           }}
         >
           Zeig es mir
@@ -45,7 +45,7 @@ export function HilfeBlatt() {
           breit
           onClick={() => {
             schliesse();
-            void starte();
+            nachDemSchliessen(() => void starte());
           }}
         >
           {quellenArt.value === 'vorfuehrung' ? 'Tour neu beginnen' : 'Tour starten'}
@@ -55,7 +55,7 @@ export function HilfeBlatt() {
           breit
           onClick={() => {
             schliesse();
-            geheZu('/hilfe');
+            nachDemSchliessen(() => geheZu('/hilfe'));
           }}
         >
           Alle Hilfethemen
