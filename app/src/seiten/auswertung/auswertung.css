@@ -1,0 +1,129 @@
+/* B6 – Auswertung: Kopf, Kennzahlen, Export. Nur Tokens, keine Farbwerte. Welle 3, Agent 3D. */
+
+.auswertung {
+  display: flex;
+  flex-direction: column;
+  gap: var(--abstand-3);
+}
+
+.auswertung-titelzeile {
+  display: flex;
+  align-items: center;
+  gap: var(--abstand-1);
+}
+
+.auswertung-titelzeile h1 {
+  flex: 1;
+  margin: 0;
+}
+
+.auswertung-filter {
+  display: flex;
+  flex-direction: column;
+  gap: var(--abstand-2);
+  padding-bottom: var(--abstand-3);
+  border-bottom: 1px solid var(--linie);
+}
+
+.auswertung-meldung {
+  margin: 0;
+  color: var(--tinte-2);
+  font-size: var(--schrift-klein);
+}
+
+/* Kennzahlen als Text, nicht als Kacheln: eine große Zahl, darunter Sätze. */
+.kennzahlen {
+  display: flex;
+  flex-direction: column;
+  gap: var(--abstand-1);
+  padding-bottom: var(--abstand-3);
+  border-bottom: 1px solid var(--linie);
+  font-variant-numeric: tabular-nums;
+}
+
+.kennzahlen p {
+  margin: 0;
+}
+
+.kennzahlen-summe {
+  font-family: var(--schrift-zahl);
+  font-size: var(--schrift-riesig);
+  line-height: var(--zeile-riesig);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--tinte);
+}
+
+.kennzahlen-neben {
+  margin-bottom: var(--abstand-2) !important;
+  color: var(--tinte-2);
+  font-size: var(--schrift-klein);
+}
+
+.kennzahlen-trend {
+  margin-top: var(--abstand-2) !important;
+  line-height: var(--zeile-normal);
+}
+
+.auswertung-ansicht {
+  min-height: 160px;
+}
+
+.ansicht-platzhalter {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--abstand-2);
+  padding: var(--abstand-6) var(--abstand-4);
+  border: 1px dashed var(--linie);
+  border-radius: var(--rund-feld);
+  color: var(--tinte-2);
+  text-align: center;
+}
+
+.ansicht-platzhalter p {
+  margin: 0;
+}
+
+.export-knoepfe {
+  display: flex;
+  flex-direction: column;
+  gap: var(--abstand-2);
+}
+
+.export-knoepfe .nebentext {
+  margin: 0 0 var(--abstand-3);
+}
+
+/* Verwalten der gespeicherten Filter */
+.verwalten-liste {
+  display: flex;
+  flex-direction: column;
+  gap: var(--abstand-4);
+  margin: var(--abstand-3) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.verwalten-zeile {
+  display: flex;
+  flex-direction: column;
+  gap: var(--abstand-2);
+  padding-bottom: var(--abstand-4);
+  border-bottom: 1px solid var(--linie);
+}
+
+.verwalten-knoepfe {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--abstand-2);
+}
+
+.verwalten-hoch .symbol {
+  transform: rotate(-90deg);
+}
+
+.verwalten-runter .symbol {
+  transform: rotate(90deg);
+}
