@@ -91,7 +91,7 @@ export interface EintragFormularProps {
   unten?: ComponentChildren;
 }
 
-type BelegZustand = null | 'liest' | 'fehler' | 'zeit' | 'offline';
+type BelegZustand = null | 'liest' | 'fehler' | 'zeit' | 'offline' | 'kein_beleg' | 'ausgefallen' | 'ohne_foto';
 
 const SICHTBARE_KATEGORIEN = 5;
 
@@ -100,7 +100,28 @@ const BELEG_TEXT: Record<Exclude<BelegZustand, null>, string> = {
   fehler: 'Der Beleg war nicht lesbar. Bitte Betrag und Datum eintippen. Das Foto ist gespeichert.',
   zeit: 'Der Beleg war nicht lesbar. Bitte Betrag und Datum eintippen. Das Foto ist gespeichert.',
   offline: 'Kein Netz. Das Foto wird später gespeichert, bitte Betrag und Datum eintippen.',
+  kein_beleg: 'Auf dem Foto war kein Beleg zu erkennen. Bitte Betrag und Datum eintippen. Das Foto ist gespeichert.',
+  // Das Auslesen selbst steht nicht bereit (nicht eingerichtet, Tagesmenge erreicht oder keine Antwort).
+  ausgefallen: 'Belege lassen sich gerade nicht automatisch lesen. Bitte Betrag und Datum eintippen. Das Foto ist gespeichert.',
+  ohne_foto: 'Das Foto ließ sich nicht speichern. Bitte Betrag und Datum eintippen.',
 };
+
+/** Welcher Hinweis nach einem Foto ohne Vorschlag passt. */
+export function belegZustandNach(r: { beleg_datei_id: string; ki_fehler: string | null }): BelegZustand {
+  if (!r.beleg_datei_id) return 'ohne_foto';
+  switch (r.ki_fehler) {
+    case null:
+      return null;
+    case 'KEIN_BELEG':
+      return 'kein_beleg';
+    case 'KEIN_SCHLUESSEL':
+    case 'KONTINGENT':
+    case 'ZEITUEBERSCHREITUNG':
+      return 'ausgefallen';
+    default:
+      return 'fehler';
+  }
+}
 
 function feldKlasse(f: Formular, feld: Feld): { 'data-feld': Feld; 'data-gefuellt'?: string; 'data-unsicher'?: string } {
   return {
@@ -356,7 +377,7 @@ export function EintragFormular(props: EintragFormularProps) {
       return;
     }
     if (r.beleg_datei_id.startsWith('lokal:') || z.netz.value === 'offline') setzeBeleg('offline');
-    else setzeBeleg(r.ki_fehler || !r.beleg_datei_id ? 'fehler' : null);
+    else setzeBeleg(belegZustandNach(r));
   };
 
   const speichere = async (mitDuplikatPruefung: boolean, naechster: boolean) => {

@@ -14,6 +14,7 @@ import * as z from '../../zustand/index';
 import { EintragFormular, type SpeicherErgebnis } from '../erfassen/EintragFormular';
 import '../erfassen/erfassen.css';
 import { alsEingabe, formularAusEintrag, type Formular } from '../erfassen/formular';
+import { hauptseiteDarunter } from '../../ui/herkunft';
 import { heute, verlasseBlattSeite, zeigeTag, zeigeZeitpunkt, zielAusHash } from '../erfassen/hilfen';
 import { zeigeRueckmeldung } from '../erfassen/rueckmeldung';
 
@@ -31,7 +32,8 @@ export function erfasstText(e: Eintrag, namen: { A: string; B: string }): string
   let text = erfasst ? `Erfasst von ${namen[e.erfasst_von]} am ${erfasst.tag} um ${erfasst.zeit}` : `Erfasst von ${namen[e.erfasst_von]}`;
   const geaendert = zeigeZeitpunkt(e.geaendert_am);
   if (geaendert && e.geaendert_am !== e.erfasst_am && e.version > 1) text += `, geändert von ${namen[e.geaendert_von]} am ${geaendert.tag}`;
-  return `${text}.`;
+  // Das Datum endet schon mit einem Punkt („17.12.“): kein zweiter.
+  return text.endsWith('.') ? text : `${text}.`;
 }
 
 function alsEintrag(x: unknown): Partial<Eintrag> | null {
@@ -56,7 +58,8 @@ export default function EintragSeite({ params }: SeitenProps) {
   const [korrekturForm, setzeKorrekturForm] = useState<Formular | null>(null);
   const [foto, setzeFoto] = useState<string | null | 'laedt' | 'fehlt'>(null);
   const [aktion, setzeAktion] = useState<string | null>(null);
-  const ziel = zielAusHash('/eintraege');
+  // Zurück dorthin, woher man kam (Start, Prüfen, Auswertung, Anlass …); ohne Herkunft in die Liste.
+  const [ziel] = useState(() => zielAusHash(hauptseiteDarunter('/eintraege')));
 
   const schliesse = () => {
     setzeOffen(false);

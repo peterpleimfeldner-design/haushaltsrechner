@@ -51,7 +51,7 @@ export function TeilungWahl({ namen, betrag_cent, teilung, anteile, onWahl, aufb
 
   return (
     <div role="group" aria-label="Teilung" class="teilungwahl" data-tour={tour}>
-      <Teilungsbalken a_cent={anteile.a} b_cent={anteile.b} namen={namen} groesse="gross" aufbauen={aufbauen} />
+      <Teilungsbalken a_cent={anteile.a} b_cent={anteile.b} namen={namen} groesse="gross" aufbauen={aufbauen} nurVerhaeltnis={betrag === 0} />
       <div class="auswahl" data-anordnung="wischen" role="group" aria-label="Schnellwahl der Teilung" onKeyDown={pfeilNavigation}>
         {schnellwahl.map((s) => (
           <button

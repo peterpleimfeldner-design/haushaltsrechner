@@ -39,10 +39,11 @@ export function Vorschlagsliste({ beschriftung, anfang, vorschlaege, onWahl }: V
           onClick={() => onWahl(v)}
         >
           {beginntMit(v, a) ? (
-            <>
+            // Ein gemeinsames Element: Der Chip ist ein Flex-Behälter und würde sonst eine Lücke ins Wort setzen.
+            <span class="vorschlag-text">
               <b>{v.slice(0, a.length)}</b>
               {v.slice(a.length)}
-            </>
+            </span>
           ) : (
             v
           )}

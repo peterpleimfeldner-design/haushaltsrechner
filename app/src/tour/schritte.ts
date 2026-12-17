@@ -28,6 +28,8 @@ export interface Schritt {
   titel: string;
   text: (k: TourKontext) => string;
   handgriff: 'weiter' | 'tippen';
+  /** Feste Lage der Sprechblase am Ziel; ohne Angabe nach dem Platz. `oben` hält frei, was unter dem Ziel erscheint (Vorschläge). */
+  lage?: 'oben' | 'unten';
   /** Text des Hauptknopfs, Standard „Weiter“. */
   knopf?: string;
   /** Den Bildschirm neu öffnen, auch wenn er schon offen ist. */
@@ -120,6 +122,7 @@ export const SCHRITTE: readonly Schritt[] = [
     route: '/erfassen',
     anker: ANKER.haendler,
     titel: 'Vorschläge',
+    lage: 'oben',
     text: () =>
       'Tippe bei „Händler“ die ersten Buchstaben. Die App schlägt vor, was ihr oft eintragt. Wähle „Billa“: Kategorie, Aufteilung und Zahlungsart sind dann schon gesetzt.',
     handgriff: 'weiter',
@@ -214,6 +217,9 @@ export const SCHRITTE: readonly Schritt[] = [
     route: '/pruefen',
     anker: ANKER.betrag,
     titel: 'Schon erfasst?',
+    // Die Ziffern stehen unter dem Betrag: Die Blase muss darüber, sonst kann man nicht selbst tippen.
+    lage: 'oben',
+    erlaubt: ['.ziffernblock'],
     text: () =>
       'Wenn ihr euer Konto durchgeht: Tippe einen Betrag ein und du siehst sofort, ob er schon erfasst ist. Fehlt er, trägst du ihn mit einem Tipp nach.',
     handgriff: 'weiter',

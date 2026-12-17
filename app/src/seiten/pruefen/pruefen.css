@@ -4,6 +4,8 @@
   display: flex;
   flex-direction: column;
   gap: var(--abstand-3);
+  /* Volle Höhe über der Navigation: Der Ziffernblock steht von Anfang an unten und bleibt beim Tippen stehen. */
+  min-height: calc(100dvh - 80px - env(safe-area-inset-bottom) - 2 * var(--abstand-4));
 }
 
 .pruefen-kopf {
@@ -152,6 +154,10 @@
   padding: var(--abstand-3) var(--seitenrand) var(--abstand-4);
   background: var(--grund);
   border-top: 1px solid var(--linie);
+}
+
+.pruefen-unten .knopf {
+  white-space: nowrap;
 }
 
 /* Bei wenig Höhe (Querformat, große Schrift) nicht festhalten, sonst bleibt für die Treffer kein Platz. */

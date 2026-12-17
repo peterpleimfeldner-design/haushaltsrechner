@@ -7,7 +7,7 @@
  * Die Oberfläche dazu liefert `TourEbene` (`tour/TourEbene.tsx`), das Blatt „Willkommen“ `tour/Willkommen.tsx`.
  */
 import { computed, signal } from '@preact/signals';
-import { leseEinstellungen, aendereEinstellungen, TOUR_VERSION } from '../einstellungen/index';
+import { leseEinstellungen, aendereEinstellungen, TOUR_VERSION, type Einstellungen } from '../einstellungen/index';
 import { aktuellerPfad, geheZu } from '../router';
 import { aktiveQuelle, namen, person, quellenArt } from '../zustand/index';
 import { beendeVorfuehrung, starteVorfuehrung } from '../zustand/quelle';
@@ -39,6 +39,12 @@ let wechselNr = 0;
 let laufenderWechsel: Promise<void> = Promise.resolve();
 let interagiert = false;
 let abbau: (() => void) | null = null;
+/**
+ * Was die Vorführung am Gerät verstellen kann, ohne dass es gemeint ist: Ansicht und Filter der Auswertung
+ * (Schritt 14 setzt „Lebensmittel dieses Jahr“) und die Merker der Zusatzfunktionen (weggetippte Karten).
+ * Beim Beenden kommt der Stand von vorher zurück. Das Aussehen bleibt, wie in der Tour gewählt.
+ */
+let vorher: Pick<Einstellungen, 'auswertung' | 'zusatz'> | null = null;
 
 /** Text des aktuellen Schritts mit den Namen der Vorführung. */
 export function schrittText(s: Schritt = aktuellerSchritt.value): string {
@@ -208,6 +214,8 @@ async function betrete(): Promise<void> {
   if (quellenArt.value !== 'vorfuehrung') {
     startOrt = aktuellerPfad.value;
     ohneAnmeldung = aktiveQuelle() === null;
+    const e = leseEinstellungen();
+    vorher = { auswertung: e.auswertung, zusatz: e.zusatz };
     await starteVorfuehrung();
   }
   kontext.namen = { ...namen.value };
@@ -249,5 +257,10 @@ export async function beende(): Promise<void> {
   laufenderWechsel = Promise.resolve();
   if (warTour) merkeGesehen();
   await beendeVorfuehrung();
+  if (vorher) {
+    const alt = vorher;
+    vorher = null;
+    aendereEinstellungen((e) => ({ ...e, auswertung: alt.auswertung, zusatz: alt.zusatz }));
+  }
   geheZu(ohneAnmeldung ? '/anmelden' : startOrt, {}, { ersetzen: true });
 }

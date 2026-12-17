@@ -54,7 +54,7 @@ export function TourEbene() {
     if (el && typeof el.scrollIntoView === 'function') el.scrollIntoView({ block: 'center' });
     setzeTakt((t) => t + 1);
     // Sicherheitsnetz, falls kein Ereignis kommt (z. B. Bewegung aus, Übergang ohne Ende-Ereignis).
-    const uhren = [120, 300, 600].map((ms) => setTimeout(() => setzeTakt((t) => t + 1), ms));
+    const uhren = [120, 300, 600, 1200].map((ms) => setTimeout(() => setzeTakt((t) => t + 1), ms));
     const imZiel = el ? (el.tabIndex >= 0 && el.matches('button, a, input, [tabindex]') ? el : fokussierbare(el)[0]) : undefined;
     const ersatz = blase.current ? fokussierbare(blase.current)[0] : undefined;
     (frage ? ersatz : (imZiel ?? ersatz))?.focus();
@@ -85,6 +85,7 @@ export function TourEbene() {
             titel={frage ? 'Tour beenden?' : schritt.titel}
             text={frage ? 'Danach siehst du wieder eure eigenen Daten.' : schrittText(schritt)}
             ziel={frage ? undefined : r}
+            lage={schritt.lage ?? 'auto'}
             knoepfe={knoepfe}
             onSchliessen={() => void zurueck()}
           />

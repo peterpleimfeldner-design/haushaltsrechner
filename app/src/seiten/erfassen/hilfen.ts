@@ -2,7 +2,7 @@
 import { heuteWien, plusTage } from '@haushalt/shared/datum';
 import type { Bestand } from '@haushalt/shared/bestand';
 import type { Datum, Zeitpunkt } from '@haushalt/shared/typen';
-import { geheZu } from '../../router';
+import { geheZu, pfadAusHash } from '../../router';
 import * as z from '../../zustand/index';
 
 /** Kalendertag in Wien laut aktiver Quelle (Vorführung und Tests haben eine eigene Uhr). */
@@ -106,11 +106,14 @@ export function verlasseBlattSeite(ziel: string): void {
     return;
   }
   let erledigt = false;
+  const von = pfadAusHash(location.hash);
   const weiter = () => {
     if (erledigt) return;
     erledigt = true;
     window.removeEventListener('popstate', weiter);
     clearTimeout(uhr);
+    // Wer inzwischen schon woanders ist (Tipp auf die Navigation, Link), bleibt dort.
+    if (pfadAusHash(location.hash) !== von) return;
     geheZu(ziel, {}, { ersetzen: true });
   };
   window.addEventListener('popstate', weiter);
