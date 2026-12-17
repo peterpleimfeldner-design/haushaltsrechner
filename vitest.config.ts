@@ -30,6 +30,14 @@ export default defineConfig({
           environment: 'node',
         },
       },
+      {
+        test: {
+          name: 'sicherheit',
+          root: './test/sicherheit',
+          include: ['**/*.test.ts'],
+          environment: 'node',
+        },
+      },
       './app/vite.config.ts',
     ],
   },
