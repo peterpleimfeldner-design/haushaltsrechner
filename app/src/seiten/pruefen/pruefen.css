@@ -1,0 +1,162 @@
+/* B4 Prüfen „Schon erfasst?“ – nur Tokens, keine Farbwerte. */
+
+.pruefen {
+  display: flex;
+  flex-direction: column;
+  gap: var(--abstand-3);
+}
+
+.pruefen-kopf {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--abstand-3);
+}
+
+.pruefen-kopf h1 {
+  margin: 0;
+}
+
+/* Merker „Konto geprüft bis“: je Person eine Fläche in ihrer zarten Farbe. */
+.pruefstand {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--abstand-2);
+}
+
+.pruefstand-merker {
+  min-height: var(--treffer);
+  padding: var(--abstand-2) var(--abstand-3);
+  border: 0;
+  border-radius: var(--rund-feld);
+  font: inherit;
+  font-size: var(--schrift-klein);
+  line-height: var(--zeile-klein);
+  text-align: left;
+  color: var(--tinte);
+  font-variant-numeric: tabular-nums;
+}
+
+.pruefstand-merker[data-person='A'] {
+  background: var(--a-zart);
+}
+
+.pruefstand-merker[data-person='B'] {
+  background: var(--b-zart);
+}
+
+.pruefstand-name {
+  font-weight: 700;
+}
+
+.pruefstand-merker[data-person='A'] .pruefstand-name {
+  color: var(--a-text);
+}
+
+.pruefstand-merker[data-person='B'] .pruefstand-name {
+  color: var(--b-text);
+}
+
+.pruefstand-knopf {
+  align-self: flex-start;
+  margin-top: calc(-1 * var(--abstand-2));
+}
+
+/* Betrag links groß, Buchungsdatum rechts als Pille. */
+.pruefen-eingabe {
+  padding-top: var(--abstand-3);
+  border-top: 1px solid var(--linie);
+}
+
+.pruefen-betragzeile {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--abstand-3);
+}
+
+.pruefen-betragzeile .betragsfeld {
+  justify-content: flex-start;
+}
+
+.pruefen-buchung {
+  position: relative;
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--treffer);
+  padding: 0 var(--abstand-3);
+  border: 1px solid var(--linie);
+  border-radius: var(--rund-chip);
+  background: var(--flaeche);
+  font-size: var(--schrift-klein);
+  font-variant-numeric: tabular-nums;
+}
+
+.pruefen-buchung > span {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--abstand-1);
+}
+
+/* Das echte Datumsfeld liegt unsichtbar über der Pille und öffnet die Datumswahl des Handys. */
+.pruefen-buchung input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.pruefen-buchung:focus-within {
+  outline: 2px solid var(--tinte);
+  outline-offset: 2px;
+}
+
+.pruefen-ergebnis {
+  border-top: 1px solid var(--linie);
+}
+
+.pruefen-gruppe {
+  display: flex;
+  align-items: center;
+  gap: var(--abstand-1);
+  margin: 0;
+  padding: var(--abstand-2) 0;
+  font-size: var(--schrift-klein);
+  line-height: var(--zeile-klein);
+  font-weight: 700;
+  color: var(--tinte-2);
+}
+
+.pruefen-gruppe[data-art='genau'] {
+  color: var(--gut);
+}
+
+.pruefen-satz {
+  margin: 0;
+  padding: var(--abstand-3) 0;
+}
+
+/* Ziffernblock und „Nachtragen“ bleiben unten über der Navigation stehen, auch bei langen Trefferlisten. */
+.pruefen-unten {
+  position: sticky;
+  /* Unterkante schiebt sich etwas unter die Navigation, damit kein Spalt bleibt. */
+  bottom: calc(60px + env(safe-area-inset-bottom));
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--abstand-3);
+  margin: auto calc(-1 * var(--seitenrand)) 0;
+  padding: var(--abstand-3) var(--seitenrand) var(--abstand-4);
+  background: var(--grund);
+  border-top: 1px solid var(--linie);
+}
+
+/* Bei wenig Höhe (Querformat, große Schrift) nicht festhalten, sonst bleibt für die Treffer kein Platz. */
+@media (max-height: 640px) {
+  .pruefen-unten {
+    position: static;
+  }
+}
