@@ -22,6 +22,9 @@ const UEBERSPRINGEN = new Set(['.png', '.jpg', '.jpeg', '.webp', '.ico', '.woff'
 const AUSNAHMEN = [
   { datei: 'server/test/attrappen.test.ts', befund: 'mögliche ID W9zBRr' },
   { datei: 'server/test/attrappen.test.ts', befund: 'mögliche ID ungWv4' },
+  // Dateiname einer CSV-Ausgabe (5B), keine ID.
+  { datei: 'app/src/erweiterungen/anlaesse/uebersicht.ts', befund: 'mögliche ID Anlass…' },
+  { datei: 'app/test/erweiterungen/anlaesse/logik.test.ts', befund: 'mögliche ID Anlass…' },
 ];
 
 function repoDateien(): string[] {
