@@ -1,33 +1,15 @@
 /**
  * Leere Hülle aus Welle 0: Seitenbereich und Navigation unten (Teil 3, 3.7 `Navigation`, 3.10).
- * Welle 1 (Agent 1D) ersetzt die Navigation durch den Baustein `ui/Navigation`; Welle 3 (Agent 3E)
+ * Navigation: Baustein `ui/Navigation` (seit Welle 1). Welle 3 (Agent 3E)
  * ergänzt Anmeldung, Tour-Angebot und Offline-Band. Die Hülle kennt keine Zusatzfunktion beim Namen.
  */
 import { useComputed, useSignal, useSignalEffect } from '@preact/signals';
-import { ChartPie, House, List, Plus, SearchCheck } from 'lucide-preact';
-import type { ComponentChildren } from 'preact';
 import { EINSTELLUNGEN_STANDARD } from '@haushalt/shared/typen';
 import { konfig } from './konfig';
 import type { Erweiterung } from './erweiterungen/index';
-import { ANKER } from './tour/anker';
-import { aktuellerPfad, alleRouten, hashFuer, passe, starteRouter, type Komponente, type NavPunkt } from './router';
+import { aktuellerPfad, alleRouten, passe, starteRouter, type Komponente } from './router';
 import { useEffect } from 'preact/hooks';
-
-interface NavEintrag {
-  punkt: NavPunkt;
-  name: string;
-  pfad: string;
-  symbol: ComponentChildren;
-  anker?: string;
-}
-
-const NAVIGATION: readonly NavEintrag[] = [
-  { punkt: 'start', name: 'Start', pfad: '/', symbol: <House aria-hidden="true" /> },
-  { punkt: 'eintraege', name: 'Einträge', pfad: '/eintraege', symbol: <List aria-hidden="true" /> },
-  { punkt: 'plus', name: 'Neuer Eintrag', pfad: '/erfassen', symbol: <Plus aria-hidden="true" />, anker: ANKER.plus },
-  { punkt: 'pruefen', name: 'Prüfen', pfad: '/pruefen', symbol: <SearchCheck aria-hidden="true" /> },
-  { punkt: 'auswertung', name: 'Auswertung', pfad: '/auswertung', symbol: <ChartPie aria-hidden="true" /> },
-];
+import { Navigation } from './ui/Navigation';
 
 function NichtGefunden() {
   return (
@@ -81,21 +63,7 @@ export function Huelle({ erweiterungen }: HuelleProps) {
       <main class="huelle-inhalt" id="inhalt">
         {Aktiv && geladenFuer.value === aktuellerPfad.value ? <Aktiv params={t?.params ?? {}} /> : null}
       </main>
-      <nav class="navigation" aria-label="Hauptnavigation">
-        {NAVIGATION.map((e) => (
-          <a
-            key={e.punkt}
-            href={hashFuer(e.pfad)}
-            class={e.punkt === 'plus' ? 'navigation-punkt navigation-plus' : 'navigation-punkt'}
-            aria-label={e.name}
-            aria-current={hervorgehoben === e.punkt ? 'page' : undefined}
-            data-tour={e.anker}
-          >
-            {e.symbol}
-            {e.punkt === 'plus' ? null : <span class="navigation-text">{e.name}</span>}
-          </a>
-        ))}
-      </nav>
+      <Navigation aktiv={hervorgehoben} />
     </div>
   );
 }

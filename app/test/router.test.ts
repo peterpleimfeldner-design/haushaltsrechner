@@ -48,7 +48,8 @@ describe('Routentabelle', () => {
     for (const r of GRUND_ROUTEN) {
       expect(typeof (await r.seite())).toBe('function');
     }
-  });
+    // Lädt alle Seiten samt Galerie; bei voller Testlast braucht das länger als 5 s.
+  }, 30_000);
 });
 
 describe('alleRouten', () => {
