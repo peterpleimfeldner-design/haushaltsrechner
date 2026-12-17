@@ -15,12 +15,14 @@ export interface Tipp {
   /** Worauf die Sprechblase zeigt; ohne Anker steht sie frei unten. */
   anker: AnkerName | null;
   text: string;
+  /** Feste Lage am Ziel; ohne Angabe nach dem Platz. `oben` hält frei, was unter dem Ziel liegt. */
+  lage?: 'oben' | 'unten';
   bedingung?: (lage: TippLage) => boolean;
 }
 
 export const TIPPS: readonly Tipp[] = [
   { id: 'komma', ereignis: 'erfassen_offen', anker: 'ziffernblock', text: 'Tippe den Betrag wie am Taschenrechner. Für 10 € reicht „1“ und „0“.' },
-  { id: 'teilung-merkt', ereignis: 'kategorie_gewaehlt', anker: 'teilung', text: 'Die App merkt sich, wie ihr in dieser Kategorie zuletzt geteilt habt.' },
+  { id: 'teilung-merkt', ereignis: 'kategorie_gewaehlt', anker: 'teilung', lage: 'oben', text: 'Die App merkt sich, wie ihr in dieser Kategorie zuletzt geteilt habt.' },
   { id: 'vorlagen', ereignis: 'schnellvorlagen_sichtbar', anker: 'schnellvorlagen', text: 'Das kaufst du oft. Ein Tipp füllt Händler, Kategorie und Aufteilung aus.' },
   { id: 'vorschlag-gefuellt', ereignis: 'vorschlag_gefuellt', anker: 'haendler', text: 'Die App hat die Werte vom letzten Mal eingesetzt. Du kannst jeden noch ändern.' },
   { id: 'foto', ereignis: 'foto_getippt', anker: 'foto', text: 'Halte den Beleg ganz ins Bild. Die Summe unten muss lesbar sein.' },

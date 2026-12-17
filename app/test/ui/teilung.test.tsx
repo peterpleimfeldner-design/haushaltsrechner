@@ -5,7 +5,7 @@ import { Fortschrittsbalken } from '../../src/ui/Fortschrittsbalken';
 import { PersonWahl } from '../../src/ui/PersonWahl';
 import { Seilzug } from '../../src/ui/Seilzug';
 import { Teilungsbalken } from '../../src/ui/Teilungsbalken';
-import { TeilungWahl } from '../../src/ui/TeilungWahl';
+import { TeilungWahl, zeigeGewaehlt } from '../../src/ui/TeilungWahl';
 import { NAMEN, setzeBewegung, text } from './hilfen';
 
 afterEach(() => {
@@ -168,5 +168,24 @@ describe('Fortschrittsbalken', () => {
     expect(balken.querySelector<HTMLElement>('.fortschritt-a')!.style.getPropertyValue('--anteil')).toBe('10%');
     expect(balken.querySelector<HTMLElement>('.fortschritt-b')!.style.getPropertyValue('--anteil')).toBe('20%');
     expect(balken.getAttribute('aria-valuetext')?.replace(/\u00a0/g, ' ')).toBe('30,00 € von 100,00 €; Peter 10,00 €, Sabine 20,00 €');
+  });
+});
+
+describe('Feinschliff: gewählter Teilungs-Chip im Bild', () => {
+  const rechteck = (left: number, right: number) => ({ left, right, top: 0, bottom: 40, x: left, y: 0, width: right - left, height: 40, toJSON: () => ({}) }) as DOMRect;
+
+  it('rollt die Chip-Reihe waagrecht, bis der gewählte Chip ganz sichtbar ist', () => {
+    render(<TeilungWahl namen={NAMEN} betrag_cent={1000} teilung={{ teil_art: 'V', teil_a: 0, teil_b: 1 }} anteile={{ a: 0, b: 1000 }} onWahl={() => undefined} />);
+    const reihe = screen.getByRole('group', { name: 'Schnellwahl der Teilung' });
+    const chip = reihe.querySelector<HTMLElement>('[aria-pressed="true"]')!;
+    expect(chip).toBeTruthy();
+    reihe.getBoundingClientRect = () => rechteck(0, 335);
+    chip.getBoundingClientRect = () => rechteck(300, 420);
+    reihe.scrollLeft = 0;
+    zeigeGewaehlt(reihe);
+    expect(reihe.scrollLeft).toBe(85);
+    chip.getBoundingClientRect = () => rechteck(-50, 70);
+    zeigeGewaehlt(reihe);
+    expect(reihe.scrollLeft).toBe(35);
   });
 });
