@@ -1,0 +1,41 @@
+/* Tour (Teil 3, 3.11). Nur Tokens; Sprechblase und Scheinwerfer gestaltet `stil/grund.css`. */
+
+.tour-band {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 62;
+  padding: var(--abstand-1) var(--seitenrand) 0;
+  max-width: var(--inhalt-breite);
+  margin: 0 auto;
+}
+
+.tour-blase {
+  position: relative;
+  z-index: 61;
+}
+
+.tour-blase-mitte {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: var(--seitenrand);
+  pointer-events: none;
+}
+
+.tour-blase-mitte > .sprechblase {
+  pointer-events: auto;
+  width: 100%;
+}
+
+.willkommen-text {
+  margin: 0 0 var(--abstand-4);
+}
+
+.willkommen-knoepfe {
+  display: flex;
+  flex-direction: column;
+  gap: var(--abstand-2);
+}

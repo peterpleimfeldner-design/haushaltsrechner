@@ -1,0 +1,19 @@
+/* Tipps (Teil 3, 3.12): verdecken nichts Wichtiges und sperren nichts. */
+
+.tipp-ebene {
+  position: relative;
+  z-index: 55;
+}
+
+.tipp-ebene-frei {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: calc(var(--abstand-7) + var(--abstand-6));
+  padding: 0 var(--seitenrand);
+  pointer-events: none;
+}
+
+.tipp-ebene-frei > .sprechblase {
+  pointer-events: auto;
+}
