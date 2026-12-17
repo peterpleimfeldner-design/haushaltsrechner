@@ -43,8 +43,15 @@ describe('ZU6 Hinweis auf der Startseite', () => {
   });
 
   it('erreicht: eigener Satz', () => {
+    const k = logik.budgetKarte(mitBudget([eintrag('2026-12-03', 60040)]), DEZ, [], () => undefined);
+    expect(k?.text).toBe('Das Monatsbudget für Lebensmittel ist erreicht (600 von 600 €).');
+  });
+
+  it('überschritten: sagt es ruhig und ohne „erreicht“', () => {
     const k = logik.budgetKarte(mitBudget([eintrag('2026-12-03', 61240)]), DEZ, [], () => undefined);
-    expect(k?.text).toBe('Das Monatsbudget für Lebensmittel ist erreicht (612 von 600 €).');
+    expect(k?.text).toBe('Monatsbudget für Lebensmittel überschritten: 612 von 600 €.');
+    const viel = budgetBestand({ eintraege: [eintrag('2026-12-03', 786600)], budgets: [budget('*', '2026-12', 150000)] });
+    expect(logik.budgetKarte(viel, DEZ, [], () => undefined)?.text).toBe('Gesamtbudget für diesen Monat überschritten: 7.866 von 1.500 €.');
   });
 
   it('unter 80 % und ohne Budget: keine Zeile', () => {
@@ -68,7 +75,7 @@ describe('ZU6 Hinweis auf der Startseite', () => {
       eintraege: [eintrag('2026-12-03', 48000), eintrag('2026-12-04', 104000, 'wohnen')],
       budgets: [budget('lebensmittel', '2026-12', 60000), budget('*', '2026-12', 150000)],
     });
-    expect(logik.budgetKarte(b, DEZ, [], () => undefined)?.text).toBe('Das Gesamtbudget für diesen Monat ist erreicht (1.520 von 1.500 €).');
+    expect(logik.budgetKarte(b, DEZ, [], () => undefined)?.text).toBe('Gesamtbudget für diesen Monat überschritten: 1.520 von 1.500 €.');
   });
 
   it('das Gerät merkt sich das Wegtippen (Einstellungen am Gerät)', () => {
@@ -96,8 +103,14 @@ describe('ZU6 Satz im Erfassen-Blatt', () => {
   });
 
   it('erreicht das Budget', () => {
+    expect(logik.budgetHinweis({ betrag_cent: 20000, kategorie_id: 'lebensmittel' }, b, DEZ)).toBe(
+      'Mit diesem Eintrag ist das Budget für Lebensmittel erreicht (600 von 600 €).',
+    );
+  });
+
+  it('überschreitet das Budget', () => {
     expect(logik.budgetHinweis({ betrag_cent: 21240, kategorie_id: 'lebensmittel' }, b, DEZ)).toBe(
-      'Mit diesem Eintrag ist das Budget für Lebensmittel erreicht (612 von 600 €).',
+      'Mit diesem Eintrag ist das Budget für Lebensmittel überschritten (612 von 600 €).',
     );
   });
 
@@ -130,7 +143,7 @@ describe('ZU6 Schalter', () => {
     await ladeLogik();
     const b = budgetBestand({ eintraege: [eintrag('2026-12-03', 48000)], budgets: [budget('lebensmittel', '2026-12', 60000)] });
     expect(erweiterung.startKarten![0]!(b, DEZ)?.text).toContain('80 %');
-    expect(erweiterung.erfassenHinweis!({ betrag_cent: 20000, kategorie_id: 'lebensmittel' }, b, DEZ)).toContain('erreicht');
+    expect(erweiterung.erfassenHinweis!({ betrag_cent: 20000, kategorie_id: 'lebensmittel' }, b, DEZ)).toContain('überschritten');
     expect(erweiterung.mehrEintraege).toEqual([{ text: 'Budgets', symbol: 'muenzen', pfad: '/budgets' }]);
     expect(erweiterung.auswertungAnsichten!.map((a) => a.name)).toEqual(['Budget']);
   });

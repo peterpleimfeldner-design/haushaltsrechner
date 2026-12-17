@@ -34,10 +34,19 @@ function klammer(verbraucht_cent: number, budget_cent: number): string {
   return `(${ganzeEuro(verbraucht_cent)} von ${ganzeEuro(budget_cent)} €)`;
 }
 
+/** Über dem Budget, sichtbar in ganzen Euro (612 von 600 €). Gleich viel heißt „erreicht“. */
+export function ueberschritten(verbraucht_cent: number, budget_cent: number): boolean {
+  return Math.floor(verbraucht_cent / 100) > Math.floor(budget_cent / 100);
+}
+
 /** Satz der Startseite. */
 export function startSatz(schluessel: string, name: string, stand: BudgetStand): string {
   const budget = stand.budget_cent ?? 0;
   const k = klammer(stand.verbraucht_cent, budget);
+  if (stand.stufe === 'voll' && ueberschritten(stand.verbraucht_cent, budget)) {
+    const zahlen = `${ganzeEuro(stand.verbraucht_cent)} von ${ganzeEuro(budget)} €`;
+    return schluessel === BUDGET_GESAMT ? `Gesamtbudget für diesen Monat überschritten: ${zahlen}.` : `Monatsbudget für ${name} überschritten: ${zahlen}.`;
+  }
   if (stand.stufe === 'voll') {
     return schluessel === BUDGET_GESAMT ? `Das Gesamtbudget für diesen Monat ist erreicht ${k}.` : `Das Monatsbudget für ${name} ist erreicht ${k}.`;
   }
@@ -49,6 +58,11 @@ export function startSatz(schluessel: string, name: string, stand: BudgetStand):
 export function erfassenSatz(schluessel: string, name: string, verbraucht_cent: number, budget_cent: number, stufe: BudgetStufe): string {
   const k = klammer(verbraucht_cent, budget_cent);
   const wessen = schluessel === BUDGET_GESAMT ? 'des Gesamtbudgets' : `des Budgets für ${name}`;
+  if (stufe === 'voll' && ueberschritten(verbraucht_cent, budget_cent)) {
+    return schluessel === BUDGET_GESAMT
+      ? `Mit diesem Eintrag ist das Gesamtbudget überschritten ${k}.`
+      : `Mit diesem Eintrag ist das Budget für ${name} überschritten ${k}.`;
+  }
   if (stufe === 'voll') {
     return schluessel === BUDGET_GESAMT ? `Mit diesem Eintrag ist das Gesamtbudget erreicht ${k}.` : `Mit diesem Eintrag ist das Budget für ${name} erreicht ${k}.`;
   }

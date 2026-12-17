@@ -86,7 +86,8 @@ export const SCHRITTE: readonly Schritt[] = [
     route: '/',
     anker: null,
     titel: 'Willkommen',
-    text: () => 'Das ist eine Vorführung mit erfundenen Daten. Eure echten Einträge bleiben unberührt.',
+    // Das Band oben sagt schon, dass die Daten erfunden sind; hier steht, was die Tour zeigt.
+    text: () => `In ${SCHRITTE.length} Schritten trägst du eine Ausgabe ein, teilst sie auf und siehst die Abrechnung.`,
     handgriff: 'weiter',
   },
   {

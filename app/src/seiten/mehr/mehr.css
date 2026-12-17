@@ -115,7 +115,7 @@
 }
 
 .mehr-reihe .symbolknopf {
-  min-height: 32px;
+  min-height: var(--treffer);
   min-width: var(--treffer);
 }
 

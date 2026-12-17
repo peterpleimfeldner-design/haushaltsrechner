@@ -158,3 +158,16 @@ describe('B0 Anmelden', () => {
     expect(geheZu).not.toHaveBeenCalled();
   });
 });
+
+describe('Feinschliff: Entwicklungs-Anmeldung nur gegen einen Server auf diesem Rechner', () => {
+  it('erkennt 127.0.0.1, localhost und [::1] mit beliebigem Port, sonst nichts', async () => {
+    const { istLokaleAdresse } = await import('../../../src/seiten/anmelden/lokal');
+    expect(istLokaleAdresse('http://127.0.0.1:8787/')).toBe(true);
+    expect(istLokaleAdresse('http://localhost:9000')).toBe(true);
+    expect(istLokaleAdresse('http://[::1]:5000/exec')).toBe(true);
+    expect(istLokaleAdresse('http://localhost')).toBe(true);
+    expect(istLokaleAdresse('https://script.google.com/macros/s/abc/exec')).toBe(false);
+    expect(istLokaleAdresse('https://localhost.example.com/')).toBe(false);
+    expect(istLokaleAdresse('')).toBe(false);
+  });
+});

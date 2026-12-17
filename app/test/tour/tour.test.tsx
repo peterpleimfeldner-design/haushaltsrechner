@@ -334,3 +334,14 @@ describe('TU16 Zugänglichkeit', () => {
     await tourBereit();
   });
 });
+
+describe('Feinschliff: Tour Schritt 1', () => {
+  it('wiederholt nicht den Bandtext, sondern sagt, was die Tour zeigt', async () => {
+    const { SCHRITTE } = await import('../../src/tour/schritte');
+    const { BAND_TEXT } = await import('../../src/tour/TourEbene');
+    const text = SCHRITTE[0]!.text({ namen: { A: 'Peter', B: 'Sabine' }, person: 'A', merker: new Set() });
+    expect(text).toBe(`In ${SCHRITTE.length} Schritten trägst du eine Ausgabe ein, teilst sie auf und siehst die Abrechnung.`);
+    expect(text).not.toContain('erfundenen Daten');
+    expect(BAND_TEXT).toContain('erfundenen Daten');
+  });
+});

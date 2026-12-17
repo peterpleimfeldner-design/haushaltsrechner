@@ -10,6 +10,7 @@ import { useEffect, useRef } from 'preact/hooks';
 import { ladeGis, leseSitzung } from '../../anmeldung/index';
 import { Logo } from '../../avatare/index';
 import { konfig } from '../../konfig';
+import { istLokaleAdresse } from './lokal';
 import { geraetOnline } from '../../pwa/registrierung';
 import { geheZu, type SeitenProps } from '../../router';
 import { starte } from '../../tour/index';
@@ -20,8 +21,11 @@ import { meldeAnUndStarte, zugriff } from '../../zustand/start';
 import { TEXT } from './texte';
 import './anmelden.css';
 
-/** Nur unter `vite dev` gegen `server/dev` (Port 8787): Anmeldung mit `dev:A` / `dev:B` ohne Google. */
-const LOKALER_SERVER = import.meta.env.DEV && /^http:\/\/(127\.0\.0\.1|localhost):8787/.test(konfig.apiUrl);
+/**
+ * Nur unter `vite dev` gegen einen Server auf diesem Rechner (`VITE_API_URL` auf 127.0.0.1 oder localhost,
+ * gleich welcher Port): Anmeldung mit `dev:A` / `dev:B` ohne Google. Im Bau ist `DEV` falsch, der Teil fällt weg.
+ */
+const LOKALER_SERVER = import.meta.env.DEV && istLokaleAdresse(konfig.apiUrl);
 
 type Lage = 'laedt' | 'bereit' | 'meldet_an' | 'fehler' | 'kein_zugriff' | 'gedrosselt' | 'nicht_eingerichtet';
 

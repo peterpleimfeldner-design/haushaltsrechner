@@ -6,7 +6,7 @@
 import { schnellwahl } from '@haushalt/shared/aufteilung';
 import { leseBetrag } from '@haushalt/shared/geld';
 import type { Namen, TeilArt } from '@haushalt/shared/typen';
-import { useState } from 'preact/hooks';
+import { useEffect, useRef, useState } from 'preact/hooks';
 import { Teilungsbalken } from './Teilungsbalken';
 import { pfeilNavigation } from './tastatur';
 
@@ -35,6 +35,19 @@ function gleich(t: Teilung, s: Teilung): boolean {
   return t.teil_a * s.teil_b === s.teil_a * t.teil_b && (t.teil_a === 0) === (s.teil_a === 0) && (t.teil_b === 0) === (s.teil_b === 0);
 }
 
+/**
+ * Rollt die Chip-Reihe waagrecht, bis der gewählte Chip ganz sichtbar ist. Bewusst ohne `scrollIntoView`:
+ * Das würde auch das Blatt senkrecht verschieben (Seitensprung).
+ */
+export function zeigeGewaehlt(reihe: HTMLElement | null): void {
+  const chip = reihe?.querySelector<HTMLElement>('[aria-pressed="true"]');
+  if (!reihe || !chip) return;
+  const r = reihe.getBoundingClientRect();
+  const c = chip.getBoundingClientRect();
+  if (c.left < r.left) reihe.scrollLeft += c.left - r.left;
+  else if (c.right > r.right) reihe.scrollLeft += c.right - r.right;
+}
+
 function nurZiffern(text: string): number | null {
   const t = text.trim();
   if (!/^\d{1,3}$/.test(t)) return null;
@@ -48,11 +61,14 @@ export function TeilungWahl({ namen, betrag_cent, teilung, anteile, onWahl, aufb
   const [eigenArt, setzeEigenArt] = useState<'prozent' | 'betrag'>(teilung.teil_art === 'B' ? 'betrag' : 'prozent');
   const eigenAktiv = eigenOffen || !schnell;
   const betrag = Math.abs(betrag_cent);
+  const reihe = useRef<HTMLDivElement>(null);
+  const gewaehlt = eigenAktiv ? 'eigen' : (schnell?.schluessel ?? '');
+  useEffect(() => zeigeGewaehlt(reihe.current), [gewaehlt]);
 
   return (
     <div role="group" aria-label="Teilung" class="teilungwahl" data-tour={tour}>
       <Teilungsbalken a_cent={anteile.a} b_cent={anteile.b} namen={namen} groesse="gross" aufbauen={aufbauen} nurVerhaeltnis={betrag === 0} />
-      <div class="auswahl" data-anordnung="wischen" role="group" aria-label="Schnellwahl der Teilung" onKeyDown={pfeilNavigation}>
+      <div ref={reihe} class="auswahl" data-anordnung="wischen" role="group" aria-label="Schnellwahl der Teilung" onKeyDown={pfeilNavigation}>
         {schnellwahl.map((s) => (
           <button
             key={s.schluessel}

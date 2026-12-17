@@ -187,7 +187,7 @@ export function FilterBlatt(p: FilterBlattProps) {
           />
         ) : null}
         <label class="feld">
-          <span class="feld-titel">Text in der Notiz</span>
+          <span class="feld-titel">Suche in Händler, Notiz, Anlass, Betrag</span>
           <input class="feld-eingabe" enterKeyHint="done" value={f.text} onInput={(e) => setze({ text: e.currentTarget.value })} />
         </label>
         <Auswahl

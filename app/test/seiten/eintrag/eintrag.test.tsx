@@ -52,6 +52,14 @@ describe('B3a offen', () => {
     expect(chip.getAttribute('data-abgeschaltet')).toBe('ja');
   });
 
+  it('Ziffernblock bleibt zu, bis der Betrag angetippt wird (Händler sofort sichtbar)', async () => {
+    const form = await oeffne(eintrag({ id: 'x4', datum: '2026-12-16', betrag_cent: 500, haendler: 'Billa' }));
+    expect(within(form).queryByRole('group', { name: 'Ziffernblock' })).toBeNull();
+    expect(within(form).getByLabelText('Händler')).toBeTruthy();
+    fireEvent.click(within(form).getByRole('textbox', { name: 'Betrag' }));
+    expect(within(form).getByRole('group', { name: 'Ziffernblock' })).toBeTruthy();
+  });
+
   it('unbekannte ID: Hinweis statt Formular', async () => {
     q = testQuelle([]);
     await z.setzeAktiveQuelle(q);

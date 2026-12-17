@@ -168,7 +168,9 @@ export function EintragFormular(props: EintragFormularProps) {
       return n;
     });
 
-  const [blockSichtbar, setzeBlockSichtbar] = useState(true);
+  // Beim Bearbeiten bleibt der Ziffernblock zu, bis der Betrag angetippt wird: Händler und Teilung sind sofort
+  // sichtbar. Neu und Korrektur beginnen beim Betrag, dort steht der Block offen.
+  const [blockSichtbar, setzeBlockSichtbar] = useState(art !== 'bearbeiten');
   const [fokus, setzeFokus] = useState<null | 'haendler' | 'notiz' | 'anlass'>(null);
   const [datumOffen, setzeDatumOffen] = useState(false);
   const [mehrOffen, setzeMehrOffen] = useState(start.notiz !== '' || start.anlass !== '' || start.gutschrift);

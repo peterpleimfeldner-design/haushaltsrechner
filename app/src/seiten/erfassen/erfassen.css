@@ -120,7 +120,8 @@
 
 .erfassen-zeile {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  /* Datum so breit wie sein Text („Heute, 18.12.“ auf einer Zeile), der Händler nimmt den Rest. */
+  grid-template-columns: auto minmax(0, 1fr);
   gap: var(--abstand-2);
   align-items: start;
 }
@@ -143,6 +144,10 @@
 
 .erfassen-datum-knopf span {
   flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
   font-variant-numeric: tabular-nums;
 }
 

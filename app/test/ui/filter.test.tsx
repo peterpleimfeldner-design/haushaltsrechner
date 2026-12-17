@@ -105,7 +105,7 @@ describe('U20 FilterBlatt', () => {
     fireEvent.click(within(gruppe('Anlass')).getByRole('button', { name: 'Weihnachten 2026' }));
     expect(zuletzt.anlaesse).toEqual(['Weihnachten 2026']);
 
-    fireEvent.input(screen.getByLabelText('Text in der Notiz'), { target: { value: 'Geschenk' } });
+    fireEvent.input(screen.getByLabelText('Suche in Händler, Notiz, Anlass, Betrag'), { target: { value: 'Geschenk' } });
     expect(zuletzt.text).toBe('Geschenk');
 
     fireEvent.click(within(gruppe('Status')).getByRole('button', { name: 'Offen' }));
