@@ -47,6 +47,7 @@ export function Blatt({ offen, titel, onSchliessen, hoehe = 'inhalt', fuss, onHi
     const nummer = naechsteNummer;
     let perZurueck = false;
     ausloeser.current = document.activeElement as HTMLElement | null;
+    const hashBeimOeffnen = location.hash;
     history.pushState({ ...(history.state ?? {}), blatt: nummer }, '');
     const zurueck = () => {
       perZurueck = true;
@@ -62,7 +63,16 @@ export function Blatt({ offen, titel, onSchliessen, hoehe = 'inhalt', fuss, onHi
     }
     return () => {
       window.removeEventListener('popstate', zurueck);
-      if (!perZurueck && (history.state as { blatt?: number } | null)?.blatt === nummer) history.back();
+      const eigenerEintrag = (history.state as { blatt?: number } | null)?.blatt === nummer;
+      if (!perZurueck && eigenerEintrag) {
+        // Hat jemand die Seite inzwischen ersetzt (Tour, `geheZu(…, { ersetzen: true })`), führte `back()` zurück
+        // auf die alte Seite. Dann nur die Markierung entfernen.
+        if (location.hash === hashBeimOeffnen) history.back();
+        else {
+          const { blatt: _weg, ...rest } = (history.state ?? {}) as Record<string, unknown>;
+          history.replaceState(rest, '');
+        }
+      }
       const zurueckZu = ausloeser.current;
       if (zurueckZu && document.contains(zurueckZu)) zurueckZu.focus();
     };

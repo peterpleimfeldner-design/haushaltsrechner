@@ -13,7 +13,7 @@
  * Die Hülle kennt keine Zusatzfunktion beim Namen.
  */
 import { useComputed, useSignal, useSignalEffect } from '@preact/signals';
-import { useEffect } from 'preact/hooks';
+import { useEffect, useRef } from 'preact/hooks';
 import { uebergang } from './bewegung/index';
 import type { Erweiterung } from './erweiterungen/index';
 import { konfig } from './konfig';
@@ -130,10 +130,29 @@ export function Huelle({ erweiterungen }: HuelleProps) {
   const hervorgehoben = t?.route.navigation;
   const nav = zeigtNavigation(pfad);
   const vorfuehrBand = tourLaeuft.value || freieVorfuehrung.value;
+  const huelle = useRef<HTMLDivElement>(null);
+
+  // Das Vorführ-Band der Tour steht fest oben; der Inhalt rückt um seine echte Höhe nach unten.
+  useEffect(() => {
+    const wurzel = huelle.current;
+    if (!wurzel) return;
+    if (!vorfuehrBand) {
+      wurzel.style.removeProperty('--band-hoehe');
+      return;
+    }
+    const band = wurzel.querySelector<HTMLElement>('.tour-band');
+    if (!band || typeof ResizeObserver === 'undefined') return;
+    const miss = () => wurzel.style.setProperty('--band-hoehe', `${Math.ceil(band.getBoundingClientRect().height)}px`);
+    miss();
+    const beobachter = new ResizeObserver(miss);
+    beobachter.observe(band);
+    return () => beobachter.disconnect();
+  }, [vorfuehrBand]);
+
   const willkommen = pfad === '/' && zugriff.value === 'angemeldet' && quellenArt.value === 'echt' && geladen.value;
 
   return (
-    <div class="huelle" data-navigation={nav ? 'ja' : 'nein'} data-vorfuehrung={vorfuehrBand ? 'ja' : 'nein'}>
+    <div ref={huelle} class="huelle" data-navigation={nav ? 'ja' : 'nein'} data-vorfuehrung={vorfuehrBand ? 'ja' : 'nein'}>
       <Baender ohneVorfuehrung={vorfuehrBand} />
       <main class="huelle-inhalt" id="inhalt">
         {H ? <H.Seite key={H.pfad} params={H.params} /> : null}

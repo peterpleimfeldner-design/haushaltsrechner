@@ -5,6 +5,7 @@
 import type { Antwort } from '@haushalt/shared/api';
 import { verkleinere } from '../../bild/verkleinern';
 import { leseBeleg, neueId } from '../../zustand/aktionen';
+import { quellenArt } from '../../zustand/index';
 
 /** Nach so langer Zeit gibt die Seite auf und bittet um Eingabe von Hand (Teil 3, B2). */
 export const BELEG_HOECHSTENS_MS = 45_000;
@@ -28,7 +29,15 @@ export async function liesFoto(datei: Blob, beleg_id: string = neueId(), hoechst
   });
   const lesen = (async (): Promise<BelegErgebnis> => {
     try {
-      const klein = await verkleinern(datei);
+      let klein: Blob;
+      try {
+        klein = await verkleinern(datei);
+      } catch (fehler) {
+        // Der gezeichnete Beispielbon der Vorführung ist ein SVG, das Canvas nicht immer verkleinern kann.
+        // Die Vorführung liest ihn ohnehin nur gespielt; echte Fotos gehen nie unverkleinert los.
+        if (quellenArt.value !== 'vorfuehrung') throw fehler;
+        klein = datei;
+      }
       return await leseBeleg(klein, beleg_id);
     } catch {
       return { beleg_datei_id: '', vorschlag: null, ki_fehler: 'ANTWORT_UNLESBAR' };

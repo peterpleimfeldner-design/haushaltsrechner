@@ -98,7 +98,7 @@ button:disabled {
 
 /* Das Vorführ-Band der Tour steht fest oben; der Inhalt rückt darunter. */
 .huelle[data-vorfuehrung='ja'] {
-  padding-top: calc(var(--treffer) + var(--abstand-4));
+  padding-top: calc(var(--band-hoehe, 88px) + var(--abstand-2));
 }
 
 .seite h1 {
