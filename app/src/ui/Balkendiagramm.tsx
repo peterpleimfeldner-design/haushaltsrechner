@@ -75,11 +75,11 @@ export function Balkendiagramm({ titel, schritte, mitVorjahr = false, linien = [
   ];
 
   const grafik = (
-    <div class="balkendiagramm" role="group" aria-label={titel} onKeyDown={pfeilNavigation} style={{ '--null': pct(null_y) }}>
+    <div class="balkendiagramm" role="group" aria-label={titel} data-dicht={n >= 10 ? 'ja' : 'nein'} onKeyDown={pfeilNavigation} style={{ '--null': pct(null_y) }}>
       <div class="diagramm-flaeche">
         {marken.map((m) => (
           <span key={m} class="diagramm-marke" style={{ '--y': pct(y(m)) }} aria-hidden="true">
-            <span class="diagramm-marke-text">{Math.round(m / 100).toLocaleString('de-AT')}</span>
+            <span class="diagramm-marke-text">{Math.round(m / 100).toLocaleString('de-DE')}</span>
           </span>
         ))}
         <div class="diagramm-saeulen">

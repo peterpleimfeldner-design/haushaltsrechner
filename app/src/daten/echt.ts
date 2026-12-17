@@ -507,7 +507,7 @@ class Echt implements EchteQuelle {
       case 'abzeichen_pruefen': {
         const neu = (a['neu'] as { id: string }[] | undefined) ?? [];
         await this.legeFrei('abzeichen', neu, gesperrt);
-        if (neu.length) this.fuegeHinweisHinzu({ art: 'abzeichen', text: 'Neues Abzeichen erreicht.', ids: neu.map((x) => x.id) });
+        // Kein eigener Hinweis: Die Startkarte der Erfolge („Neues Abzeichen: …“) meldet es schon, mit Namen.
         break;
       }
       case 'einstellungen_speichern': {

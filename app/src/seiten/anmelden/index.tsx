@@ -15,6 +15,7 @@ import { geheZu, type SeitenProps } from '../../router';
 import { starte } from '../../tour/index';
 import { Gerippe } from '../../ui/Gerippe';
 import { Knopf } from '../../ui/Knopf';
+import { anmeldungNoetig } from '../../zustand/index';
 import { meldeAnUndStarte, zugriff } from '../../zustand/start';
 import { TEXT } from './texte';
 import './anmelden.css';
@@ -56,7 +57,8 @@ export default function AnmeldenSeite(_props: SeitenProps) {
 
   // Mit gespeicherter Sitzung gibt es hier nichts zu tun.
   useEffect(() => {
-    if (leseSitzung() && zugriff.value !== 'kein_zugriff') geheZu('/', {}, { ersetzen: true });
+    // Hat der Server die Sitzung abgelehnt („Neu anmelden“ im Band), bleibt man hier und meldet sich an.
+    if (leseSitzung() && zugriff.value !== 'kein_zugriff' && !anmeldungNoetig.value) geheZu('/', {}, { ersetzen: true });
   }, []);
 
   // Zustand der Anmeldung aus `zustand/start` übernehmen (z. B. `NICHT_ERLAUBT` aus dem Klienten).

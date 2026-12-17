@@ -83,7 +83,8 @@ export function Kennzahlen({ zahlen }: { zahlen: KopfZahlen }) {
           bezug={v.bezug}
         />
       ))}
-      {zahlen.keinVergleich ? <p class="vergleich" data-richtung="kein">{KEIN_VERGLEICH}</p> : null}
+      {/* Nur wenn gar kein Vergleich möglich ist: Neben „weniger als im Monat davor“ läse sich der Satz als Widerspruch. */}
+      {zahlen.keinVergleich && zahlen.vergleiche.every((v) => !v.vergleich) ? <p class="vergleich" data-richtung="kein">{KEIN_VERGLEICH}</p> : null}
       <p class="kennzahlen-trend" data-testid="trend">
         {trendSatz(zahlen.trend)}
       </p>

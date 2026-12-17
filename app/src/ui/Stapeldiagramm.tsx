@@ -49,7 +49,7 @@ export function Stapeldiagramm({ titel, spalten, gruppen, gewaehlt, onWahl }: St
     <div class="stapeldiagramm" data-gewaehlt={gewaehlt} aria-hidden="true">
       {spalten.map((s, i) => (
         <div key={s.schluessel} class="stapel-spalte" style={{ '--hoehe': `${Math.round(((spaltenSummen[i] ?? 0) / max) * 1000) / 10}%` }}>
-          <span class="stapel-summe">{Math.round((spaltenSummen[i] ?? 0) / 100).toLocaleString('de-AT')}</span>
+          <span class="stapel-summe">{Math.round((spaltenSummen[i] ?? 0) / 100).toLocaleString('de-DE')}</span>
           <div class="stapel-saeule">
             {gruppen.map((g, gi) => {
               const w = Math.max(0, g.werte_cent[i] ?? 0);

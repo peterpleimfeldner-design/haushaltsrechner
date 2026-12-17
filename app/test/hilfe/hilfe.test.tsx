@@ -17,7 +17,7 @@ afterEach(() => {
 
 describe('TU14 Hilfe', () => {
   it('14 Themen; jedes hat drei bis sechs Sätze und einen gültigen Tour-Schritt', () => {
-    expect(HILFE_THEMEN).toHaveLength(14);
+    expect(HILFE_THEMEN).toHaveLength(16);
     const ids = new Set(SCHRITTE.map((s) => s.id));
     for (const t of HILFE_THEMEN) {
       const saetze = t.absaetze.join(' ').split(/(?<=[.!?])\s+/).filter(Boolean);
@@ -31,6 +31,9 @@ describe('TU14 Hilfe', () => {
     expect(themaFuerPfad('/pruefen').titel).toBe('Schon erfasst?');
     expect(themaFuerPfad('/eintrag/abc').titel).toBe('Beleg eintragen');
     expect(themaFuerPfad('/mehr/darstellung').titel).toBe('Aussehen');
+    expect(themaFuerPfad('/anlass/abc').titel).toBe('Anlässe (Urlaub, Feste)');
+    expect(themaFuerPfad('/wunschliste').titel).toBe('Erfolge und Wunschliste');
+    expect(themaFuerPfad('/fixkosten').titel).toBe('Wiederkehrende Ausgaben');
     geheZu('/abrechnung', {}, { ersetzen: true });
     const r = render(<HilfeBlatt />);
     oeffneHilfe();
