@@ -1,0 +1,140 @@
+/* Budget (Teil 3, 3.13): nur Tokens, keine Signalfarbe. Über dem Budget zu liegen wird mit Wort und Pfeil gesagt. */
+
+.budget-rang {
+  display: flex;
+  flex-direction: column;
+  gap: var(--abstand-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.budget-rang-zeile {
+  display: flex;
+  flex-direction: column;
+  gap: var(--abstand-1);
+}
+
+.budget-rang-kopf {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--abstand-3);
+}
+
+.budget-rang-name {
+  font-weight: 600;
+}
+
+.budget-zahl {
+  color: var(--tinte-2);
+  font-size: var(--schrift-klein);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* Spur mit Füllung bis zum Verbrauch und einer Marke beim Budget */
+.budget-spur {
+  position: relative;
+  display: block;
+  height: 8px;
+  border-radius: 4px;
+  background: var(--flaeche-2);
+}
+
+.budget-fuellung {
+  display: block;
+  width: var(--anteil);
+  height: 100%;
+  border-radius: 4px;
+  background: var(--tinte);
+}
+
+.budget-marke {
+  position: absolute;
+  left: var(--marke);
+  top: -4px;
+  bottom: -4px;
+  width: 2px;
+  margin-left: -1px;
+  background: var(--tinte);
+  box-shadow: 0 0 0 2px var(--grund);
+}
+
+.budget-abweichung,
+.budget-ohne {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--abstand-1);
+  color: var(--tinte-2);
+  font-size: var(--schrift-klein);
+  line-height: var(--zeile-klein);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.budget-abweichung[data-richtung='darueber'] {
+  color: var(--tinte);
+  font-weight: 600;
+}
+
+.budget-tabelle td .budget-abweichung {
+  justify-content: flex-end;
+}
+
+.budget-satz {
+  margin: var(--abstand-2) 0 0;
+}
+
+/* Seite „Budgets“ unter Mehr */
+.budget-zeile {
+  display: grid;
+  grid-template-columns: auto 1fr minmax(7.5rem, 9rem);
+  align-items: center;
+  gap: var(--abstand-2) var(--abstand-3);
+  padding: var(--abstand-3) var(--seitenrand);
+}
+
+.budget-zeile-name {
+  font-weight: 700;
+}
+
+.budget-zeile .budget-spur,
+.budget-zeile-stand {
+  grid-column: 1 / -1;
+}
+
+.budget-zeile-stand {
+  margin: 0;
+  color: var(--tinte-2);
+  font-size: var(--schrift-klein);
+  line-height: var(--zeile-klein);
+  font-variant-numeric: tabular-nums;
+}
+
+.budget-feld {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.budget-feld .feld-eingabe {
+  padding-right: 2rem;
+  text-align: right;
+  font-family: var(--schrift-zahl);
+  font-variant-numeric: tabular-nums;
+}
+
+.budget-feld-euro {
+  position: absolute;
+  right: var(--abstand-3);
+  color: var(--tinte-2);
+  pointer-events: none;
+}
+
+.budget-zeile .feld-fehler {
+  grid-column: 1 / -1;
+}
+
+.budget-summe {
+  margin: var(--abstand-4) 0 0;
+}
