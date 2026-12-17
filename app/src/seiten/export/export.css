@@ -1,0 +1,11 @@
+/* Seite „Daten speichern“. Welle 3, Agent 3D. */
+.export-seite {
+  display: flex;
+  flex-direction: column;
+  gap: var(--abstand-4);
+  font-variant-numeric: tabular-nums;
+}
+
+.export-seite p {
+  margin: 0;
+}
