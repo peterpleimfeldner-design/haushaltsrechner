@@ -1,4 +1,8 @@
-/* Grundgerüst der Hülle aus Welle 0. Agent 1D ersetzt die Navigation durch den Baustein `ui/Navigation`. */
+/*
+ * Grundgerüst und Bausteine (Teil 3, 3.5 bis 3.7). Nur Token-Namen aus tokens.css und den Theme-Dateien,
+ * keine Farbwerte (Test TH5). Bewegung nur über die Dauer-Tokens: Bei data-bewegung="aus" sind sie 0 ms.
+ * Rundung nach Rang: Blatt 24 px oben, Felder und Tasten 12 px, Chips ganz rund. Schatten nur für Blatt und Plus.
+ */
 *,
 *::before,
 *::after {
@@ -7,6 +11,15 @@
 
 html {
   color-scheme: light dark;
+  -webkit-text-size-adjust: 100%;
+}
+
+[data-modus='hell'] {
+  color-scheme: light;
+}
+
+[data-modus='dunkel'] {
+  color-scheme: dark;
 }
 
 body {
@@ -16,6 +29,23 @@ body {
   font-family: var(--schrift-text);
   font-size: var(--schrift-normal);
   line-height: var(--zeile-normal);
+  -webkit-tap-highlight-color: transparent;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: default;
 }
 
 :focus-visible {
@@ -23,11 +53,32 @@ body {
   outline-offset: 2px;
 }
 
+/* Nur für Vorleseprogramme. */
+.unsichtbar {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+.nebentext {
+  color: var(--tinte-2);
+  font-size: var(--schrift-klein);
+  line-height: var(--zeile-klein);
+}
+
+/* ───────────── Hülle ───────────── */
+
 .huelle {
   min-height: 100dvh;
   max-width: var(--inhalt-breite);
   margin: 0 auto;
-  padding-bottom: calc(72px + env(safe-area-inset-bottom));
+  padding-bottom: calc(80px + env(safe-area-inset-bottom));
 }
 
 .huelle-inhalt {
@@ -39,18 +90,22 @@ body {
   font-size: var(--schrift-gross);
   line-height: var(--zeile-gross);
   margin: 0 0 var(--abstand-3);
+  letter-spacing: -0.01em;
 }
+
+/* ───────────── Navigation ───────────── */
 
 .navigation {
   position: fixed;
   inset: auto 0 0 0;
+  z-index: 20;
   display: flex;
   justify-content: space-around;
   align-items: center;
   gap: var(--abstand-2);
   max-width: var(--inhalt-breite);
   margin: 0 auto;
-  padding: var(--abstand-2) var(--seitenrand) calc(var(--abstand-2) + env(safe-area-inset-bottom));
+  padding: var(--abstand-2) var(--abstand-2) calc(var(--abstand-2) + env(safe-area-inset-bottom));
   background: var(--flaeche);
   border-top: 1px solid var(--linie);
 }
@@ -60,24 +115,1948 @@ body {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  min-width: var(--treffer);
+  gap: 2px;
+  min-width: 64px;
   min-height: var(--treffer);
   color: var(--tinte-2);
   text-decoration: none;
   font-size: var(--schrift-klein);
   line-height: var(--zeile-klein);
+  border-radius: var(--rund-feld);
+}
+
+.navigation-symbol {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 30px;
+  border-radius: var(--rund-chip);
+  transition: background-color var(--dauer-kurz) var(--weich);
 }
 
 .navigation-punkt[aria-current='page'] {
   color: var(--tinte);
-  font-weight: 600;
+  font-weight: 700;
+}
+
+.navigation-punkt[aria-current='page'] .navigation-symbol {
+  background: var(--flaeche-2);
 }
 
 .navigation-plus {
-  width: 56px;
-  height: 56px;
+  min-width: 0;
+  width: 60px;
+  height: 60px;
+  margin-top: -28px;
   border-radius: var(--rund-chip);
   background: var(--tinte);
   color: var(--flaeche);
   box-shadow: var(--schatten-schwebend);
+}
+
+.navigation-plus .navigation-symbol,
+.navigation-plus[aria-current='page'] .navigation-symbol {
+  background: transparent;
+  width: auto;
+  height: auto;
+}
+
+.navigation-plus[aria-current='page'] {
+  color: var(--flaeche);
+}
+
+/* ───────────── Felder ───────────── */
+
+.feld {
+  display: flex;
+  flex-direction: column;
+  gap: var(--abstand-1);
+  min-width: 0;
+}
+
+.feld-titel {
+  display: block;
+  color: var(--tinte-2);
+  font-size: var(--schrift-klein);
+  line-height: var(--zeile-klein);
+}
+
+.feld-eingabe {
+  width: 100%;
+  min-height: var(--treffer);
+  padding: var(--abstand-2) var(--abstand-3);
+  background: var(--flaeche);
+  border: 1px solid var(--linie);
+  border-radius: var(--rund-feld);
+}
+
+.feld-eingabe:focus-visible {
+  border-color: var(--tinte);
+}
+
+.feld-fehler {
+  margin: var(--abstand-1) 0 0;
+  color: var(--fehler);
+  font-size: var(--schrift-klein);
+}
+
+.feld-paar {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--abstand-3);
+}
+
+.feld-gruppe {
+  display: flex;
+  flex-direction: column;
+  gap: var(--abstand-2);
+}
+
+.feld-gruppe-titel {
+  margin: var(--abstand-4) 0 var(--abstand-2);
+  font-size: var(--schrift-normal);
+  font-weight: 600;
+}
+
+.suchfeld {
+  position: relative;
+}
+
+.suchfeld > .symbol {
+  position: absolute;
+  left: var(--abstand-3);
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--tinte-2);
+}
+
+.suchfeld .feld-eingabe {
+  padding-left: 44px;
+}
+
+/* ───────────── Knopf ───────────── */
+
+.knopf {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--abstand-2);
+  min-height: var(--treffer);
+  padding: 0 var(--abstand-4);
+  border: 1px solid transparent;
+  border-radius: var(--rund-feld);
+  background: transparent;
+  font-weight: 700;
+  line-height: 1.2;
+  transition:
+    transform var(--dauer-kurz) var(--weich),
+    background-color var(--dauer-kurz) var(--weich);
+}
+
+.knopf:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.knopf-breit {
+  width: 100%;
+  min-height: var(--hauptknopf-hoehe);
+}
+
+.knopf[data-art='haupt'] {
+  background: var(--tinte);
+  color: var(--flaeche);
+}
+
+.knopf[data-art='neben'] {
+  background: var(--flaeche);
+  border-color: var(--tinte);
+  color: var(--tinte);
+}
+
+.knopf[data-art='text'] {
+  color: var(--a-text);
+  padding: 0 var(--abstand-2);
+}
+
+.knopf[data-art='gefahr'] {
+  background: var(--flaeche);
+  border-color: var(--fehler);
+  color: var(--fehler);
+}
+
+.knopf:disabled {
+  opacity: 0.45;
+}
+
+.knopf-symbol {
+  min-width: var(--treffer);
+  padding: 0;
+  color: var(--tinte);
+}
+
+.knopf-symbol[data-art='text'] {
+  color: var(--tinte);
+}
+
+.knopf-kreis {
+  width: 18px;
+  height: 18px;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html:not([data-bewegung='aus']) .knopf-kreis {
+    animation: kreisen 800ms linear infinite;
+  }
+}
+
+@keyframes kreisen {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+.knopf[data-zustand='bestaetigt'] .knopf-text {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.knopf-haken path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+}
+
+.knopf[data-animiert='ja'] .knopf-haken path {
+  animation: haken-zeichnen var(--dauer-haekchen) var(--weich) both;
+}
+
+@keyframes haken-zeichnen {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.textknopf,
+.symbolknopf {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--abstand-1);
+  min-width: var(--treffer);
+  min-height: var(--treffer);
+  padding: 0 var(--abstand-2);
+  border: 0;
+  border-radius: var(--rund-feld);
+  background: transparent;
+}
+
+.textknopf {
+  color: var(--a-text);
+  font-weight: 700;
+  font-size: var(--schrift-klein);
+}
+
+.symbolknopf:disabled {
+  color: var(--tinte-2);
+  opacity: 0.4;
+}
+
+/* ───────────── Auswahl (Chips) ───────────── */
+
+.auswahl-block,
+.personwahl-block {
+  display: flex;
+  flex-direction: column;
+  gap: var(--abstand-2);
+  min-width: 0;
+}
+
+.auswahl {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--abstand-2);
+  align-items: center;
+}
+
+.auswahl[data-anordnung='wischen'] {
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  scrollbar-width: none;
+  margin: 0 calc(-1 * var(--seitenrand));
+  padding: 2px var(--seitenrand);
+  scroll-padding: 0 var(--seitenrand);
+}
+
+.auswahl[data-anordnung='wischen']::-webkit-scrollbar {
+  display: none;
+}
+
+.chip {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: var(--abstand-2);
+  min-height: 40px;
+  padding: 0 var(--abstand-4);
+  border: 1px solid transparent;
+  border-radius: var(--rund-chip);
+  background: var(--flaeche-2);
+  color: var(--tinte);
+  font-size: var(--schrift-klein);
+  white-space: nowrap;
+  /* Trefferfläche 48 px auch bei 40 px Höhe: unsichtbarer Rand. */
+  position: relative;
+}
+
+.chip::after {
+  content: '';
+  position: absolute;
+  inset: -4px 0;
+}
+
+.chip[aria-pressed='true'] {
+  background: var(--tinte);
+  color: var(--flaeche);
+  font-weight: 700;
+}
+
+.chip-rand {
+  background: var(--flaeche);
+  border-color: var(--linie);
+}
+
+.chip-grau {
+  color: var(--tinte-2);
+  border: 1px dashed var(--linie);
+  background: var(--flaeche);
+}
+
+.chip-grau[aria-pressed='true'] {
+  background: var(--tinte-2);
+  color: var(--flaeche);
+}
+
+.chip-aktiv {
+  background: var(--a-zart);
+  color: var(--a-text);
+  font-weight: 700;
+  padding-right: 0;
+}
+
+.chip-weg {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: var(--rund-chip);
+  background: transparent;
+  color: inherit;
+}
+
+.vorschlagsliste b {
+  font-weight: 800;
+}
+
+/* ───────────── PersonWahl ───────────── */
+
+.personwahl {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--abstand-2);
+}
+
+.personwahl-haelfte {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--abstand-2);
+  min-height: 52px;
+  border: 1px solid var(--linie);
+  border-radius: var(--rund-feld);
+  background: var(--flaeche);
+  font-weight: 700;
+  transition: background-color var(--dauer-kurz) var(--weich);
+}
+
+.personwahl-haelfte[data-person='A'] {
+  color: var(--a-text);
+}
+
+.personwahl-haelfte[data-person='B'] {
+  color: var(--b-text);
+}
+
+.personwahl-haelfte[data-person='A'][aria-pressed='true'] {
+  background: var(--a);
+  border-color: var(--a);
+  color: var(--auf-a);
+}
+
+.personwahl-haelfte[data-person='B'][aria-pressed='true'] {
+  background: var(--b);
+  border-color: var(--b);
+  color: var(--auf-b);
+}
+
+/* ───────────── Betragsfeld und Ziffernblock ───────────── */
+
+.betragsfeld-block {
+  display: flex;
+  flex-direction: column;
+  gap: var(--abstand-3);
+}
+
+.betragsfeld {
+  display: flex;
+  justify-content: center;
+  align-items: baseline;
+  padding: var(--abstand-2) 0;
+  border-radius: var(--rund-feld);
+  font-family: var(--schrift-zahl);
+  font-size: var(--schrift-riesig);
+  line-height: var(--zeile-riesig);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums lining-nums;
+  letter-spacing: -0.03em;
+  white-space: nowrap;
+}
+
+.betrag-rest {
+  color: var(--tinte-2);
+}
+
+.betrag-euro {
+  font-size: 0.72em;
+}
+
+.betragsfeld[data-zustand='gutschrift'] {
+  color: var(--gut);
+}
+
+.betragsfeld[data-fehler='ja'] {
+  outline: 2px solid var(--fehler);
+  outline-offset: 2px;
+}
+
+.ziffernblock-block {
+  display: flex;
+  flex-direction: column;
+  gap: var(--abstand-3);
+}
+
+.betragsvorschlaege {
+  display: flex;
+  align-items: center;
+  gap: var(--abstand-2);
+  min-width: 0;
+}
+
+.betragsvorschlaege .auswahl {
+  margin: 0;
+  padding: 2px;
+}
+
+.ziffernblock {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--abstand-2);
+}
+
+.ziffer {
+  display: grid;
+  place-items: center;
+  min-height: 56px;
+  border: 0;
+  border-radius: var(--rund-feld);
+  background: var(--flaeche-2);
+  font-family: var(--schrift-zahl);
+  font-size: var(--schrift-mittel);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  touch-action: manipulation;
+  user-select: none;
+  transition: background-color var(--dauer-kurz) var(--weich);
+}
+
+.ziffer:active:not(:disabled) {
+  background: var(--linie);
+}
+
+.ziffer:disabled {
+  color: var(--tinte-2);
+  opacity: 0.4;
+}
+
+/* ───────────── Teilungsbalken ───────────── */
+
+.teilung {
+  display: flex;
+  flex-direction: column;
+  gap: var(--abstand-1);
+}
+
+.teilungsbalken {
+  display: flex;
+  gap: 2px;
+  width: 100%;
+  height: 4px;
+}
+
+.teilungsbalken[data-groesse='gross'] {
+  height: 16px;
+}
+
+.teilungsbalken[data-luecke='nein'] {
+  gap: 0;
+}
+
+.teil-a,
+.teil-b {
+  display: block;
+  height: 100%;
+  border-radius: 2px;
+}
+
+.teilungsbalken[data-groesse='gross'] .teil-a,
+.teilungsbalken[data-groesse='gross'] .teil-b {
+  border-radius: 4px;
+}
+
+.teil-a {
+  flex: 0 0 var(--anteil);
+  background: var(--a);
+  transform-origin: right center;
+}
+
+.teil-b {
+  flex: 1 1 0;
+  background: var(--b);
+  transform-origin: left center;
+}
+
+.teilungsbalken[data-luecke='nein'] .teil-a {
+  flex: 1 1 0;
+}
+
+.teilungsbalken[data-animiert='ja'] .teil-a {
+  transition: flex-basis var(--dauer-mittel) var(--weich);
+}
+
+.teilungsbalken[data-aufbau='ja'] .teil-a,
+.teilungsbalken[data-aufbau='ja'] .teil-b {
+  animation: balken-wachsen var(--dauer-lang) var(--weich) both;
+}
+
+@keyframes balken-wachsen {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.teilung-betraege {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--abstand-3);
+  font-size: var(--schrift-klein);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.betrag-a {
+  color: var(--a-text);
+}
+
+.betrag-b {
+  color: var(--b-text);
+}
+
+.teilungwahl {
+  display: flex;
+  flex-direction: column;
+  gap: var(--abstand-3);
+}
+
+.teilung-eigen {
+  display: flex;
+  flex-direction: column;
+  gap: var(--abstand-3);
+}
+
+/* ───────────── Seilzug (M7) ───────────── */
+
+.seilzug {
+  display: flex;
+  flex-direction: column;
+  gap: var(--abstand-2);
+}
+
+.seilzug-namen {
+  display: flex;
+  justify-content: space-between;
+  font-size: var(--schrift-klein);
+  font-weight: 700;
+}
+
+.seilzug-name-a {
+  color: var(--a-text);
+}
+
+.seilzug-name-b {
+  color: var(--b-text);
+}
+
+.seilzug-bahn {
+  position: relative;
+  height: 12px;
+  margin: 6px 0;
+}
+
+.seilzug-a,
+.seilzug-b {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  border-radius: 6px;
+}
+
+.seilzug-a {
+  left: 0;
+  width: calc(var(--stelle) - 1px);
+  background: var(--a);
+}
+
+.seilzug-b {
+  left: calc(var(--stelle) + 1px);
+  right: 0;
+  background: var(--b);
+}
+
+.seilzug-marke {
+  position: absolute;
+  left: 50%;
+  top: -6px;
+  bottom: -6px;
+  width: 2px;
+  margin-left: -1px;
+  background: var(--tinte);
+}
+
+.seilzug-knoten {
+  position: absolute;
+  top: 50%;
+  left: var(--stelle);
+  width: 24px;
+  height: 24px;
+  border: 3px solid var(--tinte);
+  border-radius: 50%;
+  background: var(--flaeche);
+  transform: translate(-50%, -50%);
+}
+
+.seilzug[data-animiert='ja'] .seilzug-knoten {
+  transition: left var(--dauer-lang) var(--weich);
+}
+
+.seilzug[data-animiert='ja'] .seilzug-a {
+  transition: width var(--dauer-lang) var(--weich);
+}
+
+.seilzug[data-animiert='ja'] .seilzug-b {
+  transition: left var(--dauer-lang) var(--weich);
+}
+
+/* ───────────── Fortschrittsbalken ───────────── */
+
+.fortschritt-block {
+  display: flex;
+  flex-direction: column;
+  gap: var(--abstand-1);
+}
+
+.fortschritt-kopf {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--abstand-3);
+  font-size: var(--schrift-klein);
+}
+
+.fortschritt-zahl {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--abstand-1);
+  color: var(--tinte-2);
+  font-variant-numeric: tabular-nums;
+}
+
+.fortschritt {
+  position: relative;
+  display: flex;
+  gap: 2px;
+  height: 10px;
+  border-radius: 5px;
+  background: var(--flaeche-2);
+}
+
+.fortschritt-wert,
+.fortschritt-a,
+.fortschritt-b {
+  flex: 0 0 var(--anteil);
+  border-radius: 5px;
+}
+
+.fortschritt-wert {
+  background: var(--tinte);
+}
+
+.fortschritt-a {
+  background: var(--a);
+}
+
+.fortschritt-b {
+  background: var(--b);
+}
+
+.fortschritt[data-zustand='erreicht'] .fortschritt-wert {
+  background: var(--gut);
+}
+
+.fortschritt-ziel {
+  position: absolute;
+  left: var(--ziel);
+  top: -4px;
+  bottom: -4px;
+  width: 2px;
+  margin-left: -2px;
+  background: var(--tinte);
+}
+
+/* ───────────── Zähler ───────────── */
+
+.zaehler {
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+/* ───────────── Blatt ───────────── */
+
+.blatt-ebene {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.blatt-schleier {
+  position: absolute;
+  inset: 0;
+  background: color-mix(in srgb, var(--tinte) 40%, transparent);
+  animation: einblenden var(--dauer-mittel) var(--weich) both;
+}
+
+[data-modus='dunkel'] .blatt-schleier {
+  background: color-mix(in srgb, var(--grund) 70%, transparent);
+}
+
+.blatt {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: var(--inhalt-breite);
+  max-height: 92dvh;
+  background: var(--flaeche);
+  border-radius: var(--rund-blatt) var(--rund-blatt) 0 0;
+  box-shadow: var(--schatten-schwebend);
+  animation: blatt-herein var(--dauer-mittel) var(--weich) both;
+  outline: none;
+}
+
+.blatt[data-hoehe='voll'] {
+  height: 92dvh;
+}
+
+.blatt-ebene[data-zustand='schliessend'] .blatt {
+  animation: blatt-hinaus var(--dauer-mittel) var(--weich) both;
+}
+
+.blatt-ebene[data-zustand='schliessend'] .blatt-schleier {
+  animation: ausblenden var(--dauer-mittel) var(--weich) both;
+}
+
+@keyframes blatt-herein {
+  from {
+    transform: translateY(100%);
+  }
+}
+
+@keyframes blatt-hinaus {
+  to {
+    transform: translateY(100%);
+  }
+}
+
+@keyframes einblenden {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes ausblenden {
+  to {
+    opacity: 0;
+  }
+}
+
+.blatt-griff {
+  flex: none;
+  height: 20px;
+  touch-action: none;
+  cursor: grab;
+  position: relative;
+}
+
+.blatt-griff::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 8px;
+  width: 40px;
+  height: 4px;
+  margin-left: -20px;
+  border-radius: 2px;
+  background: var(--linie);
+}
+
+.blatt-kopf {
+  display: flex;
+  align-items: center;
+  gap: var(--abstand-1);
+  padding: 0 var(--abstand-2);
+}
+
+.blatt-titel {
+  flex: 1;
+  margin: 0;
+  font-family: var(--schrift-zahl);
+  font-size: var(--schrift-mittel);
+  line-height: var(--zeile-mittel);
+}
+
+.blatt-inhalt {
+  flex: 1;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: var(--abstand-2) var(--seitenrand) var(--abstand-4);
+}
+
+.blatt-fuss {
+  flex: none;
+  padding: var(--abstand-3) var(--seitenrand) calc(var(--abstand-3) + env(safe-area-inset-bottom));
+  border-top: 1px solid var(--linie);
+}
+
+/* ───────────── Zeile ───────────── */
+
+.liste {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  background: var(--flaeche);
+}
+
+.zeile {
+  list-style: none;
+  border-bottom: 1px solid var(--linie);
+}
+
+.zeile-flaeche {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr) auto;
+  grid-template-areas:
+    'symbol mitte betrag'
+    'symbol balken balken';
+  column-gap: var(--abstand-3);
+  row-gap: var(--abstand-2);
+  align-items: center;
+  width: 100%;
+  min-height: 64px;
+  padding: var(--abstand-3) var(--seitenrand);
+  border: 0;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  text-decoration: none;
+}
+
+.zeile-symbol {
+  grid-area: symbol;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--flaeche-2);
+  color: var(--tinte-2);
+  align-self: start;
+}
+
+.zeile-mitte {
+  grid-area: mitte;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.zeile-haendler {
+  overflow: hidden;
+  font-weight: 700;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.zeile-neben {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--abstand-1) var(--abstand-2);
+  color: var(--tinte-2);
+  font-size: var(--schrift-klein);
+  line-height: var(--zeile-klein);
+}
+
+.zeile-zahlungsart {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.zeile-betrag {
+  grid-area: betrag;
+  font-family: var(--schrift-zahl);
+  font-size: var(--schrift-mittel);
+  line-height: var(--zeile-mittel);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums lining-nums;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.zeile-betrag[data-gutschrift='ja'] {
+  color: var(--gut);
+}
+
+.zeile-balken {
+  grid-area: balken;
+}
+
+.zeile[data-status='fehler'] .zeile-status {
+  color: var(--fehler);
+}
+
+/* ───────────── Zeitraum, Filter ───────────── */
+
+.zeitraumwahl {
+  display: flex;
+  flex-direction: column;
+  gap: var(--abstand-2);
+}
+
+.zeitraumwahl-zeile {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.zeitraumwahl-name {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--abstand-1);
+  min-height: var(--treffer);
+  padding: 0 var(--abstand-3);
+  border: 0;
+  border-radius: var(--rund-feld);
+  background: transparent;
+  font-family: var(--schrift-zahl);
+  font-size: var(--schrift-mittel);
+  font-weight: 700;
+}
+
+.filterleiste {
+  display: flex;
+  align-items: center;
+  gap: var(--abstand-2);
+}
+
+.filterleiste-chips {
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  gap: var(--abstand-2);
+  min-width: 0;
+}
+
+.filterleiste-stern {
+  display: grid;
+  place-items: center;
+  width: var(--treffer);
+  height: var(--treffer);
+  border: 0;
+  border-radius: var(--rund-chip);
+  background: transparent;
+  color: var(--tinte);
+}
+
+.filterleiste-stern[data-gefuellt='ja'] .symbol {
+  fill: currentColor;
+}
+
+.filterblatt {
+  display: flex;
+  flex-direction: column;
+  gap: var(--abstand-5);
+}
+
+.filterblatt-fuss {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--abstand-3);
+}
+
+.filterblatt-fuss .knopf[data-art='haupt'] {
+  flex: 1;
+  min-height: var(--hauptknopf-hoehe);
+}
+
+.schalter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--abstand-3);
+  width: 100%;
+  min-height: var(--treffer);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  text-align: left;
+}
+
+.schalter-bahn {
+  position: relative;
+  flex: none;
+  width: 48px;
+  height: 28px;
+  border: 2px solid var(--tinte-2);
+  border-radius: var(--rund-chip);
+  background: var(--flaeche-2);
+  transition: background-color var(--dauer-kurz) var(--weich);
+}
+
+.schalter-knopf {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--tinte-2);
+  transition: transform var(--dauer-kurz) var(--weich);
+}
+
+.schalter[aria-checked='true'] .schalter-bahn {
+  background: var(--tinte);
+  border-color: var(--tinte);
+}
+
+.schalter[aria-checked='true'] .schalter-knopf {
+  background: var(--flaeche);
+  transform: translateX(20px);
+}
+
+/* ───────────── Hinweis und Band ───────────── */
+
+.hinweis {
+  position: fixed;
+  left: var(--seitenrand);
+  right: var(--seitenrand);
+  bottom: calc(88px + env(safe-area-inset-bottom));
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  gap: var(--abstand-3);
+  max-width: calc(var(--inhalt-breite) - 2 * var(--seitenrand));
+  margin: 0 auto;
+  min-height: var(--treffer);
+  padding: var(--abstand-1) var(--abstand-2) var(--abstand-1) var(--abstand-4);
+  border-radius: var(--rund-feld);
+  background: var(--tinte);
+  color: var(--flaeche);
+  animation: einblenden var(--dauer-kurz) var(--weich) both;
+}
+
+.hinweis-text {
+  flex: 1;
+}
+
+.hinweis[data-art='fehler'] {
+  border-left: 6px solid var(--fehler);
+}
+
+.hinweis-aktion,
+.band-aktion {
+  min-height: var(--treffer);
+  padding: 0 var(--abstand-3);
+  border: 0;
+  border-radius: var(--rund-feld);
+  background: transparent;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.band {
+  display: flex;
+  align-items: center;
+  gap: var(--abstand-2);
+  min-height: 40px;
+  padding: var(--abstand-1) var(--abstand-3);
+  border-radius: var(--rund-feld);
+  background: var(--flaeche-2);
+  color: var(--tinte);
+  font-size: var(--schrift-klein);
+  line-height: var(--zeile-klein);
+}
+
+.band-text {
+  flex: 1;
+}
+
+.band[data-art='vorfuehrung'] {
+  background: var(--warnung-fl);
+  color: var(--warnung-text);
+}
+
+/* ───────────── Leer und Gerippe ───────────── */
+
+.leer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--abstand-3);
+  padding: var(--abstand-6) var(--abstand-4);
+  color: var(--tinte-2);
+  text-align: center;
+}
+
+.leer-satz {
+  margin: 0;
+  color: var(--tinte);
+}
+
+.gerippe {
+  display: flex;
+  flex-direction: column;
+  gap: var(--abstand-3);
+}
+
+.gerippe-zeile {
+  display: flex;
+  align-items: center;
+  gap: var(--abstand-3);
+  padding: var(--abstand-2) 0;
+}
+
+.gerippe-kreis {
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--flaeche-2);
+}
+
+.gerippe-text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--abstand-2);
+}
+
+.gerippe-strich {
+  display: block;
+  width: var(--breite, 100%);
+  height: 12px;
+  border-radius: 6px;
+  background: var(--flaeche-2);
+}
+
+.gerippe-strich-klein {
+  width: 35%;
+  height: 10px;
+}
+
+.gerippe-betrag {
+  flex: none;
+  width: 64px;
+  height: 16px;
+}
+
+.gerippe-stand {
+  display: flex;
+  flex-direction: column;
+  gap: var(--abstand-3);
+}
+
+.gerippe-gross {
+  width: 70%;
+  height: 48px;
+  border-radius: var(--rund-feld);
+}
+
+.gerippe-balken {
+  height: 12px;
+}
+
+.gerippe-diagramm {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--abstand-2);
+  height: 160px;
+}
+
+.gerippe-saeule {
+  flex: 1;
+  height: var(--hoehe);
+  border-radius: 4px 4px 0 0;
+  background: var(--flaeche-2);
+}
+
+/* ───────────── Diagramme ───────────── */
+
+.diagramm {
+  margin: 0;
+}
+
+.diagramm-kopf {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--abstand-3);
+  margin-bottom: var(--abstand-2);
+}
+
+.diagramm-titel {
+  font-weight: 700;
+}
+
+.balkendiagramm {
+  padding-bottom: 28px;
+}
+
+.diagramm-flaeche {
+  position: relative;
+  height: 200px;
+  margin-left: 40px;
+}
+
+.diagramm-marke {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: var(--y);
+  border-top: 1px solid var(--linie);
+}
+
+.diagramm-marke-text {
+  position: absolute;
+  right: calc(100% + var(--abstand-2));
+  top: -0.7em;
+  color: var(--tinte-2);
+  font-size: var(--schrift-klein);
+  line-height: 1.4;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.diagramm-saeulen {
+  position: absolute;
+  inset: 0;
+  display: flex;
+}
+
+.diagramm-saeule {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+.diagramm-balken,
+.diagramm-vorjahr {
+  position: absolute;
+  bottom: var(--von);
+  height: var(--hoehe);
+}
+
+.diagramm-balken {
+  left: 18%;
+  right: 18%;
+  min-height: 2px;
+  border-radius: 3px 3px 0 0;
+  background: var(--stufe-3);
+}
+
+.diagramm-saeule[data-zustand='negativ'] .diagramm-balken {
+  border-radius: 0 0 3px 3px;
+  background: var(--stufe-2);
+}
+
+.diagramm-saeule[data-zustand='leer'] .diagramm-balken {
+  background: var(--linie);
+}
+
+.diagramm-saeule[aria-pressed='true'] .diagramm-balken {
+  background: var(--tinte);
+}
+
+.diagramm-vorjahr {
+  left: 8%;
+  right: 8%;
+  border: 1.5px dashed var(--tinte-2);
+  border-bottom: 0;
+  border-radius: 3px 3px 0 0;
+}
+
+.diagramm-name {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(100% + var(--abstand-1));
+  color: var(--tinte-2);
+  font-size: var(--schrift-klein);
+  line-height: 1.4;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.diagramm-saeule[aria-pressed='true'] .diagramm-name {
+  color: var(--tinte);
+  font-weight: 700;
+}
+
+.diagramm-linien {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.diagramm-linie {
+  fill: none;
+  stroke: var(--tinte);
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+
+.diagramm-linie[data-art='schnitt'] {
+  stroke-dasharray: 7 4;
+}
+
+.diagramm-linie[data-art='richtwert'] {
+  stroke-dasharray: 2 4;
+  stroke-linecap: round;
+}
+
+.diagramm-linie[data-art='mittel'] {
+  stroke: var(--tinte-2);
+  stroke-width: 1.5;
+}
+
+.legende {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--abstand-2) var(--abstand-4);
+  margin: var(--abstand-3) 0 0;
+  padding: 0;
+  list-style: none;
+  color: var(--tinte-2);
+  font-size: var(--schrift-klein);
+}
+
+.legende-eintrag {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--abstand-2);
+}
+
+.legende-muster {
+  display: inline-block;
+  flex: none;
+  width: 22px;
+  height: 0;
+  border-top: 2px solid var(--tinte);
+}
+
+.legende-muster[data-art='schnitt'] {
+  border-top-style: dashed;
+}
+
+.legende-muster[data-art='richtwert'] {
+  border-top-style: dotted;
+}
+
+.legende-muster[data-art='mittel'] {
+  border-top-color: var(--tinte-2);
+}
+
+.legende-muster[data-art='vorjahr'] {
+  width: 14px;
+  height: 14px;
+  border: 1.5px dashed var(--tinte-2);
+  border-radius: 2px;
+}
+
+.legende-muster[data-stufe] {
+  width: 14px;
+  height: 14px;
+  border: 0;
+  border-radius: 3px;
+}
+
+.legende-stapel {
+  flex-direction: column;
+  gap: 0;
+}
+
+.legende-knopf {
+  display: flex;
+  align-items: center;
+  gap: var(--abstand-3);
+  width: 100%;
+  min-height: var(--treffer);
+  padding: 0 var(--abstand-1);
+  border: 0;
+  border-bottom: 1px solid var(--linie);
+  background: transparent;
+  color: var(--tinte);
+  text-align: left;
+}
+
+.legende-knopf[aria-pressed='true'] {
+  font-weight: 700;
+}
+
+.legende-name {
+  flex: 1;
+}
+
+.legende-betrag {
+  font-variant-numeric: tabular-nums;
+}
+
+[data-stufe='1'] {
+  background: var(--stufe-1);
+}
+
+[data-stufe='2'] {
+  background: var(--stufe-2);
+}
+
+[data-stufe='3'] {
+  background: var(--stufe-3);
+}
+
+[data-stufe='4'] {
+  background: var(--stufe-4);
+}
+
+[data-stufe='5'] {
+  background: var(--stufe-5);
+}
+
+.stapeldiagramm {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--abstand-3);
+  height: 220px;
+  padding-bottom: 24px;
+}
+
+.stapel-spalte {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: stretch;
+  height: 100%;
+}
+
+.stapel-saeule {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 2px;
+  height: var(--hoehe);
+}
+
+.stapel-teil {
+  flex: var(--anteil) 1 0;
+  min-height: 2px;
+  border-radius: 2px;
+  transition: opacity var(--dauer-kurz) var(--weich);
+}
+
+.stapel-teil[data-zurueck='ja'] {
+  opacity: 0.25;
+}
+
+.stapel-summe {
+  margin-bottom: var(--abstand-1);
+  color: var(--tinte-2);
+  font-size: var(--schrift-klein);
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.stapel-name {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(100% + var(--abstand-1));
+  color: var(--tinte-2);
+  font-size: var(--schrift-klein);
+  text-align: center;
+}
+
+.rangbalken {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rang-flaeche {
+  display: flex;
+  flex-direction: column;
+  gap: var(--abstand-1);
+  width: 100%;
+  padding: var(--abstand-2) 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+}
+
+.rang-kopf {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--abstand-3);
+}
+
+.rang-betrag {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.rang-spur {
+  display: block;
+  height: 8px;
+  border-radius: 4px;
+  background: var(--flaeche-2);
+}
+
+.rang-balken {
+  display: block;
+  width: var(--anteil);
+  height: 100%;
+  border-radius: 4px;
+  background: var(--stufe-1);
+}
+
+.rang-vergleich,
+.vergleich {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--abstand-1);
+  color: var(--tinte-2);
+  font-size: var(--schrift-klein);
+  line-height: var(--zeile-klein);
+}
+
+.vergleich {
+  display: flex;
+  align-items: flex-start;
+  margin: 0;
+  color: var(--tinte);
+  font-size: var(--schrift-normal);
+  line-height: var(--zeile-normal);
+}
+
+.vergleich > .symbol {
+  flex: none;
+  margin-top: 3px;
+}
+
+.tabelle {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--schrift-klein);
+  font-variant-numeric: tabular-nums;
+}
+
+.tabelle caption {
+  padding-bottom: var(--abstand-2);
+  text-align: left;
+  font-weight: 700;
+}
+
+.tabelle th,
+.tabelle td {
+  padding: var(--abstand-2);
+  border-bottom: 1px solid var(--linie);
+  text-align: right;
+}
+
+.tabelle th:first-child {
+  text-align: left;
+}
+
+.tabelle tfoot th,
+.tabelle tfoot td {
+  font-weight: 700;
+}
+
+.diagramm-tabelle {
+  overflow-x: auto;
+}
+
+/* ───────────── Tour: Sprechblase und Scheinwerfer ───────────── */
+
+.sprechblase {
+  position: fixed;
+  left: var(--seitenrand);
+  right: var(--seitenrand);
+  z-index: 61;
+  max-width: calc(var(--inhalt-breite) - 2 * var(--seitenrand));
+  margin: 0 auto;
+  padding: var(--abstand-4);
+  border: 1px solid var(--tinte);
+  border-radius: var(--rund-feld);
+  background: var(--flaeche);
+  animation: einblenden var(--dauer-kurz) var(--weich) both;
+}
+
+.sprechblase[data-frei='ja'] {
+  position: relative;
+  left: auto;
+  right: auto;
+}
+
+.sprechblase-zeiger {
+  position: absolute;
+  left: calc(var(--zeiger-x, 50%) - var(--seitenrand));
+  width: 14px;
+  height: 14px;
+  margin-left: -7px;
+  background: var(--flaeche);
+  border: 1px solid var(--tinte);
+  transform: rotate(45deg);
+}
+
+.sprechblase[data-lage='unten'] .sprechblase-zeiger {
+  top: -8px;
+  border-right: 0;
+  border-bottom: 0;
+}
+
+.sprechblase[data-lage='oben'] .sprechblase-zeiger {
+  bottom: -8px;
+  border-left: 0;
+  border-top: 0;
+}
+
+.sprechblase-titel {
+  margin: 0 0 var(--abstand-1);
+  font-family: var(--schrift-zahl);
+  font-size: var(--schrift-mittel);
+  line-height: var(--zeile-mittel);
+}
+
+.sprechblase-text {
+  margin: 0;
+}
+
+.sprechblase-knoepfe {
+  display: flex;
+  flex-direction: row-reverse;
+  justify-content: flex-start;
+  gap: var(--abstand-2);
+  margin-top: var(--abstand-3);
+}
+
+.scheinwerfer {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+}
+
+.scheinwerfer[data-ziel='nein'] {
+  background: color-mix(in srgb, var(--tinte) 55%, transparent);
+}
+
+.scheinwerfer-loch {
+  position: absolute;
+  border-radius: 12px;
+  box-shadow: 0 0 0 200vmax color-mix(in srgb, var(--tinte) 55%, transparent);
+  transition:
+    top var(--dauer-kurz) var(--weich),
+    left var(--dauer-kurz) var(--weich),
+    width var(--dauer-kurz) var(--weich),
+    height var(--dauer-kurz) var(--weich);
+}
+
+[data-modus='dunkel'] .scheinwerfer[data-ziel='nein'] {
+  background: color-mix(in srgb, var(--grund) 78%, transparent);
+}
+
+[data-modus='dunkel'] .scheinwerfer-loch {
+  box-shadow: 0 0 0 200vmax color-mix(in srgb, var(--grund) 78%, transparent);
+}
+
+/* ───────────── ThemaVorschau und HilfeKnopf ───────────── */
+
+.themavorschau {
+  display: flex;
+  flex-direction: column;
+  gap: var(--abstand-2);
+  padding: var(--abstand-2);
+  border: 2px solid var(--linie);
+  border-radius: var(--rund-feld);
+  background: var(--flaeche);
+  text-align: left;
+}
+
+.themavorschau[aria-pressed='true'] {
+  border-color: var(--tinte);
+}
+
+.themavorschau-flaeche {
+  display: flex;
+  flex-direction: column;
+  gap: var(--abstand-1);
+  padding: var(--abstand-3);
+  border-radius: 8px;
+  background: var(--grund);
+  color: var(--tinte);
+  font-family: var(--schrift-text);
+}
+
+.themavorschau-satz {
+  font-size: var(--schrift-klein);
+  font-weight: 700;
+}
+
+.themavorschau-betrag {
+  font-family: var(--schrift-zahl);
+  font-size: var(--schrift-gross);
+  line-height: var(--zeile-gross);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+.themavorschau-name {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--abstand-1);
+  font-weight: 700;
+  font-size: var(--schrift-klein);
+}
+
+.hilfeknopf {
+  display: inline-grid;
+  place-items: center;
+  width: var(--treffer);
+  height: var(--treffer);
+  padding: 0;
+  border: 0;
+  border-radius: var(--rund-chip);
+  background: transparent;
+  color: var(--tinte);
+}
+
+/* ───────────── Galerie (nur Entwicklung) ───────────── */
+
+.galerie-umschalter {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  gap: var(--abstand-3);
+  margin: 0 calc(-1 * var(--seitenrand)) var(--abstand-5);
+  padding: var(--abstand-3) var(--seitenrand);
+  background: var(--grund);
+  border-bottom: 1px solid var(--linie);
+}
+
+.galerie-umschalter .auswahl {
+  margin: 0;
+  padding: 0;
+}
+
+.galerie-abschnitt {
+  padding: var(--abstand-5) 0;
+}
+
+.galerie-abschnitt + .galerie-abschnitt {
+  border-top: 1px solid var(--linie);
+}
+
+.galerie-name {
+  margin: 0 0 var(--abstand-3);
+  font-family: var(--schrift-zahl);
+  font-size: var(--schrift-mittel);
+  line-height: var(--zeile-mittel);
+}
+
+.galerie-zustaende {
+  display: flex;
+  flex-direction: column;
+  gap: var(--abstand-5);
+}
+
+.galerie-zustand-name {
+  margin: 0 0 var(--abstand-2);
+  color: var(--tinte-2);
+  font-size: var(--schrift-klein);
+}
+
+.galerie-zustand-inhalt {
+  display: flex;
+  flex-direction: column;
+  gap: var(--abstand-3);
+  align-items: flex-start;
+}
+
+.galerie-zustand-breit .galerie-zustand-inhalt {
+  align-items: stretch;
+}
+
+.galerie-zustand-inhalt > .teilung,
+.galerie-zustand-inhalt > .seilzug,
+.galerie-zustand-inhalt > .fortschritt-block,
+.galerie-zustand-inhalt > .betragsfeld-block,
+.galerie-zustand-inhalt > .ziffernblock-block,
+.galerie-zustand-inhalt > .personwahl-block,
+.galerie-zustand-inhalt > .gerippe,
+.galerie-zustand-inhalt > .knopf-breit {
+  align-self: stretch;
+}
+
+.galerie-reihe {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--abstand-2);
+}
+
+/* Bühne: `transform` macht sie zum Bezug für feste Elemente (Navigation, Hinweis, Scheinwerfer). */
+.galerie-buehne {
+  position: relative;
+  width: 100%;
+  min-height: 160px;
+  overflow: hidden;
+  border: 1px dashed var(--linie);
+  border-radius: var(--rund-feld);
+  padding: var(--abstand-4);
+  transform: translate(0);
+}
+
+.galerie-buehne-flach {
+  min-height: 96px;
+}
+
+.galerie-buehne .navigation {
+  position: absolute;
+}
+
+.galerie-buehne .hinweis {
+  position: absolute;
+  bottom: var(--abstand-4);
+}
+
+.galerie-buehne .scheinwerfer {
+  position: absolute;
+}
+
+.galerie-buehne-scheinwerfer {
+  min-height: 120px;
+}
+
+.galerie-gross {
+  font-family: var(--schrift-zahl);
+  font-size: var(--schrift-riesig);
+  line-height: var(--zeile-riesig);
+  font-weight: 700;
+}
+
+.galerie-themen {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--abstand-3);
+}
+
+.galerie-titelzeile {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-width: 240px;
+}
+
+.galerie-titel {
+  font-family: var(--schrift-zahl);
+  font-size: var(--schrift-gross);
+  font-weight: 700;
+}
+
+.galerie-symbole {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+  gap: var(--abstand-3);
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.galerie-symbole li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--abstand-1);
 }
