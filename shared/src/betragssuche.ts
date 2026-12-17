@@ -1,5 +1,5 @@
 /** Betragssuche „Schon erfasst?“ (Teil 2, 2.6). Welle 1, Agent 1B. */
-import { nichtUmgesetzt } from './nicht-umgesetzt';
+import { tageZwischen } from './datum';
 import type { Datum, Eintrag } from './typen';
 
 export interface Treffer {
@@ -12,7 +12,26 @@ export interface Treffer {
   tage_abstand: number;
 }
 
+const TOLERANZ_CENT = 100;
+const TAGE_ZURUECK = 60;
+const TAGE_VORAUS = 7;
+
 /** Treffer ±100 Cent, 60 Tage vor bis 7 Tage nach `bezug_datum`; sortiert (Teil 2, 2.6). */
-export function sucheBetrag(_eintraege: readonly Eintrag[], _betrag_cent: number, _bezug_datum: Datum): Treffer[] {
-  return nichtUmgesetzt('sucheBetrag');
+export function sucheBetrag(eintraege: readonly Eintrag[], betrag_cent: number, bezug_datum: Datum): Treffer[] {
+  const gesucht = Math.abs(betrag_cent);
+  const treffer: Treffer[] = [];
+  for (const e of eintraege) {
+    if (e.geloescht) continue;
+    const differenz = Math.abs(Math.abs(e.betrag_cent) - gesucht);
+    if (differenz > TOLERANZ_CENT) continue;
+    const tage = tageZwischen(bezug_datum, e.datum);
+    if (tage < -TAGE_ZURUECK || tage > TAGE_VORAUS) continue;
+    treffer.push({ eintrag: e, genau: differenz === 0, differenz_cent: differenz, tage_abstand: Math.abs(tage) });
+  }
+  return treffer.sort(
+    (a, b) =>
+      a.differenz_cent - b.differenz_cent ||
+      a.tage_abstand - b.tage_abstand ||
+      (a.eintrag.erfasst_am < b.eintrag.erfasst_am ? 1 : a.eintrag.erfasst_am > b.eintrag.erfasst_am ? -1 : 0),
+  );
 }
