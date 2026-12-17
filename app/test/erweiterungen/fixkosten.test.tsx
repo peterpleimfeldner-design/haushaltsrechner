@@ -1,5 +1,5 @@
 /** Fixkosten in der App (Welle 5, Agent 5C): Seite unter Mehr, leerer Zustand und Ansicht in der Auswertung. */
-import { cleanup, fireEvent, render, screen } from '@testing-library/preact';
+import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/preact';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import type { Vorlage } from '@haushalt/shared/typen';
 import { STANDARD_EINSTELLUNGEN, schreibeEinstellungen } from '../../src/einstellungen/index';
@@ -81,7 +81,7 @@ describe('Ansicht „Fixkosten“ in der Auswertung', () => {
       oeffneEintrag: () => {},
     };
     const c = render(<Ansicht {...props} />).container;
-    for (let i = 0; i < 20 && !c.querySelector('.fixkosten-summen'); i++) await kurz();
+    await waitFor(() => expect(c.querySelector('.fixkosten-summen')).not.toBeNull(), { timeout: 5000 });
     expect([...c.querySelectorAll('.fixkosten-summe')].map((p) => [...p.children].map(text).join(' '))).toEqual(['170,00 € im Monat', '2.040,00 € im Jahr']);
   });
 });
