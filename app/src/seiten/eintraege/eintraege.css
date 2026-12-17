@@ -1,0 +1,105 @@
+/* B3 Einträge. Listen ohne Karten: Zeilen mit Trennlinie auf der Fläche, Monatskopf mit Summe. */
+
+.eintraege {
+  display: flex;
+  flex-direction: column;
+  gap: var(--abstand-3);
+}
+
+.eintraege-kopf {
+  display: flex;
+  align-items: center;
+  gap: var(--abstand-1);
+}
+
+.seite .eintraege-kopf h1 {
+  flex: 1;
+  margin: 0;
+}
+
+.eintraege-gespeichert {
+  display: flex;
+  gap: var(--abstand-2);
+  overflow-x: auto;
+  scrollbar-width: none;
+  margin: 0 calc(-1 * var(--seitenrand));
+  padding: 0 var(--seitenrand);
+}
+
+.eintraege-gespeichert .chip {
+  flex: none;
+  gap: var(--abstand-1);
+}
+
+.liste-summe {
+  margin: 0;
+  color: var(--tinte-2);
+  font-size: var(--schrift-klein);
+  line-height: var(--zeile-klein);
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+.eintraege-liste {
+  margin: 0 calc(-1 * var(--seitenrand));
+}
+
+.monat {
+  /* Lange Listen: Was außerhalb des Bildes liegt, zeichnet der Browser nicht. */
+  content-visibility: auto;
+  contain-intrinsic-size: auto 600px;
+}
+
+.monat-kopf {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--abstand-3);
+  margin: 0;
+  padding: var(--abstand-4) var(--seitenrand) var(--abstand-2);
+  border-bottom: 1px solid var(--linie);
+  font-family: var(--schrift-text);
+  font-size: var(--schrift-normal);
+  line-height: var(--zeile-normal);
+  font-weight: 700;
+}
+
+.monat-summe {
+  font-family: var(--schrift-zahl);
+  font-variant-numeric: tabular-nums lining-nums;
+  white-space: nowrap;
+}
+
+.eintraege .zeile {
+  position: relative;
+  touch-action: pan-y;
+  background: var(--flaeche);
+}
+
+.eintraege .zeile[data-wischen='ja'] {
+  box-shadow: inset -4px 0 0 var(--fehler);
+}
+
+/* Zurückgleiten nach dem Loslassen. */
+:root[data-bewegung='an'] .eintraege .zeile:not([data-wischen]) {
+  transition: transform var(--dauer-kurz) var(--weich);
+}
+
+.eintraege .zeile[data-status='fehler'] .zeile-status {
+  color: var(--fehler);
+}
+
+.eintraege-mehr {
+  display: flex;
+  justify-content: center;
+}
+
+.eintraege-aktionen {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--abstand-2);
+  padding-top: var(--abstand-3);
+}
+
+.eintraege-suche {
+  margin: 0;
+}

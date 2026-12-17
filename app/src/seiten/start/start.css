@@ -1,0 +1,158 @@
+/* B1 Start. Nur Tokens; Mut an einer Stelle: der große Betrag mit dem Seilzug. Der Rest ist still. */
+
+.start {
+  display: flex;
+  flex-direction: column;
+  gap: var(--abstand-5);
+}
+
+.start-kopf {
+  display: flex;
+  align-items: center;
+  gap: var(--abstand-3);
+}
+
+.seite .start-hallo {
+  flex: 1;
+  margin: 0;
+  font-family: var(--schrift-text);
+  font-size: var(--schrift-mittel);
+  line-height: var(--zeile-mittel);
+  font-weight: 700;
+  letter-spacing: 0;
+}
+
+/* ───────────── Stand ───────────── */
+
+.stand {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--abstand-3);
+}
+
+.stand-anzeige {
+  display: flex;
+  flex-direction: column;
+  gap: var(--abstand-1);
+}
+
+.stand-satz {
+  margin: 0;
+  font-family: var(--schrift-zahl);
+  font-size: var(--schrift-mittel);
+  line-height: var(--zeile-mittel);
+  font-weight: 700;
+}
+
+.stand-betrag,
+.stand-quitt {
+  margin: 0;
+  font-family: var(--schrift-zahl);
+  font-size: var(--schrift-riesig);
+  line-height: var(--zeile-riesig);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums lining-nums;
+  white-space: nowrap;
+}
+
+.stand-quitt {
+  font-size: var(--schrift-gross);
+  line-height: var(--zeile-gross);
+}
+
+.stand-seil,
+.stand-schlicht {
+  align-self: stretch;
+}
+
+.stand-neben {
+  margin: 0;
+}
+
+/* ───────────── Hinweiszeilen ───────────── */
+
+.start-hinweise {
+  margin: 0 calc(-1 * var(--seitenrand));
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--linie);
+  border-bottom: 1px solid var(--linie);
+  background: var(--flaeche);
+}
+
+.start-hinweis {
+  display: flex;
+  align-items: center;
+}
+
+.start-hinweis + .start-hinweis {
+  border-top: 1px solid var(--linie);
+}
+
+.start-hinweis-flaeche {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: var(--abstand-3);
+  min-height: var(--treffer);
+  padding: var(--abstand-3) var(--seitenrand);
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  text-decoration: none;
+}
+
+.start-hinweis-text {
+  flex: 1;
+}
+
+.start-hinweis[data-art='doppelt'] .start-hinweis-flaeche > .symbol:first-child {
+  color: var(--warnung-text);
+}
+
+.start-hinweis[data-art='nicht_gesendet'] .start-hinweis-flaeche > .symbol:first-child {
+  color: var(--fehler);
+}
+
+.start-hinweis-weg {
+  margin-right: var(--abstand-2);
+}
+
+/* ───────────── Zuletzt ───────────── */
+
+.start-zuletzt .liste {
+  margin: 0 calc(-1 * var(--seitenrand));
+  border-top: 1px solid var(--linie);
+}
+
+.start-abschnitt-kopf {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: var(--abstand-2);
+}
+
+.start-abschnitt-kopf h2 {
+  margin: 0;
+  font-family: var(--schrift-zahl);
+  font-size: var(--schrift-mittel);
+  line-height: var(--zeile-mittel);
+}
+
+.start-abschnitt-kopf a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--treffer);
+  color: var(--a-text);
+  font-weight: 700;
+  font-size: var(--schrift-klein);
+  text-decoration: none;
+}
+
+.start-kopf a.symbolknopf {
+  color: var(--tinte);
+}
