@@ -69,9 +69,22 @@ export function bauSperre(): Sperre {
       if (!sperre.tryLock(8000)) {
         throw new AktionsFehler('BELEGT', 'Der Server ist gerade beschäftigt. Bitte gleich noch einmal versuchen.');
       }
+      // Apps Script puffert Schreibvorgänge. Ohne Spülen vor der Freigabe läse die nächste Ausführung
+      // noch den alten Stand (gleiche letzte Zeile, alte rev) und überschriebe einen neuen Eintrag.
+      let gelungen = false;
       try {
-        return arbeit();
+        const ergebnis = arbeit();
+        SpreadsheetApp.flush();
+        gelungen = true;
+        return ergebnis;
       } finally {
+        if (!gelungen) {
+          try {
+            SpreadsheetApp.flush();
+          } catch {
+            // Der eigentliche Fehler geht vor.
+          }
+        }
         sperre.releaseLock();
       }
     },

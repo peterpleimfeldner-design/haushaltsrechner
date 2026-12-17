@@ -167,6 +167,16 @@ describe('K19 Zahlungsart und Anlass am Eintrag', () => {
     expect(f.details?.felder).toContainEqual({ feld: 'zahlungsart_id', grund: 'unbekannt' });
   });
 
+  it('an einem abgerechneten Eintrag lässt sich das Foto nachtragen (beleg_datei_id ist kein Geldfeld)', () => {
+    const u = umgebungMitStart();
+    const e = eingabe({ beleg_datei_id: '' });
+    speichere(u, e);
+    rechneAb(u, e.id);
+    const antwort = speichere(u, { ...e, beleg_datei_id: 'datei-1' }, 1);
+    expect(antwort.eintrag).toMatchObject({ beleg_datei_id: 'datei-1', version: 2, abrechnung_id: 'abr-1' });
+    expect(antwort.eintrag.anteil_a_cent + antwort.eintrag.anteil_b_cent).toBe(e.betrag_cent);
+  });
+
   it('an einem abgerechneten Eintrag sind Zahlungsart und Anlass änderbar, der Betrag nicht', () => {
     const u = umgebungMitStart();
     const e = eingabe();

@@ -95,7 +95,7 @@ export interface Eintrag extends Omit<EintragEingabe, 'zahlungsart_id'> {
 }
 
 /** Felder, die an einem abgerechneten Eintrag noch änderbar sind (Teil 1, 1.6). */
-export const AENDERBAR_NACH_ABRECHNUNG = ['haendler', 'kategorie_id', 'notiz', 'zahlungsart_id', 'anlass'] as const;
+export const AENDERBAR_NACH_ABRECHNUNG = ['haendler', 'kategorie_id', 'notiz', 'zahlungsart_id', 'anlass', 'beleg_datei_id'] as const;
 
 // ───────────────────────── Stammdaten ─────────────────────────
 

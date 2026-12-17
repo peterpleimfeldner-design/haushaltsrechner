@@ -23,7 +23,7 @@ function ungueltig(feld: string, grund: string): never {
 
 function pruefe(daten: Anfrage['beleg_auslesen']): void {
   if (typeof daten.beleg_id !== 'string' || !BELEG_ID_MUSTER.test(daten.beleg_id)) ungueltig('beleg_id', 'ungültige beleg_id');
-  if (typeof daten.mime !== 'string' || !Object.hasOwn(ENDUNG, daten.mime)) ungueltig('mime', 'nur JPEG, PNG oder WebP');
+  if (typeof daten.mime !== 'string' || !Object.prototype.hasOwnProperty.call(ENDUNG, daten.mime)) ungueltig('mime', 'nur JPEG, PNG oder WebP');
   if (typeof daten.bild_base64 !== 'string' || daten.bild_base64 === '') ungueltig('bild_base64', 'Bild fehlt');
   if (daten.bild_base64.length > BILD_MAX_ZEICHEN) {
     throw new AktionsFehler('ZU_GROSS', 'Das Bild ist zu groß. Bitte stärker verkleinern.');
@@ -87,7 +87,8 @@ export function belegAuslesen(kontext: AktionsKontext, daten: Anfrage['beleg_aus
       ergebnis: ergebnis.ki_fehler ?? 'ok',
       beleg_datei_id,
     };
-    umgebung.tabellen.haengeAn('Kosten', [zeile]);
+    // Anhängen nur unter der Sperre: Zwei gleichzeitige Aufrufe träfen sonst dieselbe letzte Zeile.
+    umgebung.sperre.mit(() => umgebung.tabellen.haengeAn('Kosten', [zeile]));
   }
   // Nur endgültige Ergebnisse merken; vorübergehende Fehler sollen beim nächsten Versuch neu fragen.
   if (ergebnis.ki_fehler === null || ergebnis.ki_fehler === 'KEIN_BELEG') {

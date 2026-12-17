@@ -102,8 +102,14 @@ export function anmelden(kontext: AktionsKontext, daten: Anfrage['anmelden']): A
     throw new AktionsFehler('NICHT_ANGEMELDET', 'Zu viele Anmeldeversuche. Bitte in einer Stunde noch einmal versuchen.', { grund: 'DROSSEL' });
   }
 
-  // Netzausfall wirft hier; der Router macht daraus `SERVER` (kein Fehlversuch).
-  const antwort = umgebung.netz.rufe(`${TOKENINFO_URL}?id_token=${encodeURIComponent(idToken)}`, { methode: 'get' });
+  // Netzausfall: Der Router macht daraus `SERVER` (kein Fehlversuch). Die ursprüngliche Meldung nennt die
+  // Adresse samt ID-Token; sie darf nicht ins Protokoll, deshalb ein eigener Fehler ohne Einzelheiten.
+  let antwort: { status: number; text: string };
+  try {
+    antwort = umgebung.netz.rufe(`${TOKENINFO_URL}?id_token=${encodeURIComponent(idToken)}`, { methode: 'get' });
+  } catch {
+    throw new Error('tokeninfo war nicht erreichbar.');
+  }
 
   const email = pruefeTokeninfo(antwort.status, antwort.text, clientId, jetztMs);
   if (email === null) {

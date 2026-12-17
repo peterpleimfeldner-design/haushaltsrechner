@@ -1,7 +1,8 @@
 /** K1: Aktion `anmelden` und K3: Drossel nach 30 Fehlversuchen (Teil 1, 1.5). */
 import { heuteWien } from '@haushalt/shared/datum';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { ANMELDEN_DROSSEL, TOKENINFO_URL, anmelden } from '../src/kern/anmelden';
+import { verarbeiteAnfrage } from '../src/kern/router';
 import { pruefeSitzung } from '../src/kern/sitzung';
 import { AktionsFehler, type AktionsKontext } from '../src/kern/umgebung';
 import { erzeugeTestUmgebung, type TestUmgebung } from './attrappen/index';
@@ -180,5 +181,30 @@ describe('K3 Drossel nach 30 Fehlversuchen', () => {
     u.uhr.vorwaerts(5 * 60_000 + 1000);
     u.netz.drehbuch.unshift({ wenn: /tokeninfo/, antwort: { status: 200, text: JSON.stringify(tokeninfo(u)) } });
     expect(anmelden(kontext(u), { id_token: 'richtig' }).person).toBe('A');
+  });
+});
+
+describe('Review R1: das ID-Token steht nie im Protokoll', () => {
+  it('ein Netzfehler beim tokeninfo-Aufruf (dessen Meldung die Adresse samt Token nennt) wird ohne Token protokolliert', () => {
+    const u = erzeugeTestUmgebung();
+    u.eigenschaften.setze('GOOGLE_CLIENT_ID', CLIENT_ID);
+    u.netz.drehbuch.push({
+      wenn: /tokeninfo/,
+      antwort: (url) => {
+        throw new Error(`Address unavailable: ${url}`);
+      },
+    });
+    const protokoll = vi.spyOn(console, 'error').mockImplementation(() => {});
+    try {
+      const antwort = verarbeiteAnfrage(u, JSON.stringify({ v: 1, aktion: 'anmelden', sitzung: '', daten: { id_token: 'GEHEIMES.ID.TOKEN' } }));
+      expect(antwort).toMatchObject({ ok: false, fehler: { code: 'SERVER' } });
+      expect(JSON.stringify(antwort)).not.toContain('GEHEIMES');
+      const geschrieben = protokoll.mock.calls.flat().map((x) => (x instanceof Error ? `${x.message} ${x.stack}` : String(x))).join(' ');
+      expect(geschrieben).not.toContain('GEHEIMES');
+      // Kein Fehlversuch: Die Drossel zählt nur abgelehnte Token.
+      expect(u.zwischenspeicher.hole(ANMELDEN_DROSSEL.schluessel)).toBeNull();
+    } finally {
+      protokoll.mockRestore();
+    }
   });
 });

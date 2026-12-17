@@ -2,10 +2,10 @@
  * Warteschlange (Teil 1, 1.10, Befund B5): Jede Änderung geht über sie, online wie offline.
  *
  * 1. Reihenfolge streng nach `erstellt_am` (bei Gleichstand nach Einreihen), immer nur eine Aktion gleichzeitig.
- * 2. Zusammenfassen: Eine neue Aktion zum selben `bezug` und derselben Aktion ersetzt eine noch wartende;
- *    deren `basis_version` bleibt. Listen (Kategorien, Zahlungsarten, Budgets) werden je Schlüssel vereinigt.
- *    Die zusammengefasste Aktion bekommt die neue `op_id`: Hat der Server die alte schon ausgeführt
- *    (verlorene Antwort), ergibt das schlimmstenfalls einen sichtbaren Konflikt statt einer verschluckten Änderung.
+ * 2. Zusammenfassen: Eine neue Aktion zum selben `bezug` und derselben Aktion ersetzt eine noch wartende,
+ *    die noch nie gesendet wurde; deren `basis_version` bleibt. Listen (Kategorien, Zahlungsarten, Budgets)
+ *    werden je Schlüssel vereinigt. War die wartende Aktion schon einmal unterwegs (Antwort verloren), bleibt sie
+ *    mit ihrer `op_id` stehen, und die neue Aktion wird dahinter eingereiht.
  * 3. `NETZ`, `SERVER`, `BELEGT` → bleibt wartend, nächster Versuch nach 2 s, 5 s, 15 s, dann 60 s.
  *    `NICHT_ANGEMELDET` (auch nach stiller Anmeldung im Klient) → alles bleibt liegen, `anmeldungNoetig`.
  *    `UNGUELTIG`, `KONFLIKT`, `GESPERRT`, `NICHT_GEFUNDEN`, `ABWEICHUNG`, `ZU_GROSS` → Zustand `fehler`,
@@ -16,6 +16,7 @@ import { signal } from '@preact/signals';
 import type { Aktion, Anfrage, Antwort, Ergebnis, FehlerDetails, SchreibAktion } from '@haushalt/shared/api';
 import type { LokaleDb } from './db';
 import type { WarteAktion } from './quelle';
+import { istVorfuehrung } from './sperre';
 
 export type RufeFn = <A extends Aktion>(aktion: A, daten: Anfrage[A]) => Promise<Ergebnis<Antwort[A]>>;
 
@@ -107,6 +108,8 @@ export class Warteschlange {
     for (const w of this.liste) {
       if (w.zustand === 'laeuft') {
         w.zustand = 'wartet';
+        // Die App wurde mitten im Senden beendet: Die Aktion kann angekommen sein, also nicht mehr zusammenfassen.
+        w.versuche = Math.max(1, w.versuche);
         await this.opt.db.lege('warteschlange', w);
       }
     }
@@ -128,7 +131,10 @@ export class Warteschlange {
     const roh = { ...((daten ?? {}) as Roh) };
     const op_id = typeof roh['op_id'] === 'string' && roh['op_id'] ? (roh['op_id'] as string) : neueOpId();
     if ('op_id' in roh) roh['op_id'] = op_id;
-    const alt = this.liste.find((w) => w.bezug === bezug && w.aktion === aktion && w.zustand === 'wartet');
+    // Nur mit einer Aktion zusammenfassen, die noch nie unterwegs war. Nach einem gescheiterten Versuch kann der
+    // Server sie schon ausgeführt haben (Antwort verloren): Dann geht sie unverändert mit ihrer `op_id` erneut
+    // (wiederholbar), und die neue Änderung folgt als eigene Aktion auf dem erwarteten Stand.
+    const alt = this.liste.find((w) => w.bezug === bezug && w.aktion === aktion && w.zustand === 'wartet' && w.versuche === 0);
     let neu: GespeicherteWarteAktion;
     if (alt) {
       const zusammen = fasseZusammen(aktion, alt.daten, roh) as Roh;
@@ -215,6 +221,8 @@ export class Warteschlange {
 
   private async lauf(): Promise<void> {
     for (;;) {
+      // In der Vorführung wird nichts gesendet und nichts in der Schlange verändert (Teil 1, 1.10).
+      if (istVorfuehrung()) return;
       if (this.anmeldungNoetig.value) return;
       const w = this.liste.find((x) => x.zustand !== 'fehler');
       if (!w) return;

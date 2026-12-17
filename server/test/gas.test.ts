@@ -180,6 +180,34 @@ describe('Dienste', () => {
     expect((fehler as AktionsFehler).code).toBe('BELEGT');
   });
 
+  it('Sperre: spült alle Schreibvorgänge, bevor sie freigegeben wird (auch nach einem Fehler)', () => {
+    const u = bauUmgebung();
+    const flush = SpreadsheetApp.flush;
+    const gehaltenBeimSpuelen: boolean[] = [];
+    SpreadsheetApp.flush = () => { gehaltenBeimSpuelen.push(g.sperre.gehalten); flush(); };
+    try {
+      u.sperre.mit(() => 1);
+      expect(gehaltenBeimSpuelen).toEqual([true]);
+      expect(() => u.sperre.mit(() => { throw new Error('x'); })).toThrow('x');
+      expect(gehaltenBeimSpuelen).toEqual([true, true]);
+      expect(g.sperre.gehalten).toBe(false);
+    } finally {
+      SpreadsheetApp.flush = flush;
+    }
+  });
+
+  it('Sperre: scheitert das Spülen, meldet die Aktion einen Fehler und gibt die Sperre frei', () => {
+    const u = bauUmgebung();
+    const flush = SpreadsheetApp.flush;
+    SpreadsheetApp.flush = () => { throw new Error('flush kaputt'); };
+    try {
+      expect(() => u.sperre.mit(() => 1)).toThrow('flush kaputt');
+      expect(g.sperre.gehalten).toBe(false);
+    } finally {
+      SpreadsheetApp.flush = flush;
+    }
+  });
+
   it('Zwischenspeicher und Eigenschaften', () => {
     const u = bauUmgebung();
     expect(u.zwischenspeicher.hole('k')).toBeNull();
