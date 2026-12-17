@@ -1,0 +1,17 @@
+{
+  "name": "@haushalt/server",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Apps-Script-Server: reine Logik in src/kern, Adapter in src/gas, gebündelt zu dist/Code.js.",
+  "scripts": {
+    "build": "node esbuild.mjs"
+  },
+  "dependencies": {
+    "@haushalt/shared": "*"
+  },
+  "devDependencies": {
+    "@types/google-apps-script": "^2.0.19",
+    "esbuild": "^0.28.2"
+  }
+}

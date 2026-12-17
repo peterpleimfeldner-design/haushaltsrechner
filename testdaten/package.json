@@ -1,0 +1,10 @@
+{
+  "name": "@haushalt/testdaten",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Generator für erfundene Testdaten, Kontrollsatz und zweite Rechnung (Welle 1, Agent 1C).",
+  "dependencies": {
+    "@haushalt/shared": "*"
+  }
+}

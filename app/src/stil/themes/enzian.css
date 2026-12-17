@@ -1,0 +1,44 @@
+/* Theme „Enzian und Marille“ (Teil 3, 3.3). Richtwerte; verbindlich ist der Kontrast-Test (Agent 1I).
+   Welle 0 legt nur dieses Theme an, damit die Hülle Farben hat; die drei anderen folgen in Welle 1. */
+:root,
+[data-thema='enzian'][data-modus='hell'] {
+  --grund: #f4f6f8;
+  --flaeche: #ffffff;
+  --flaeche-2: #e9edf2;
+  --tinte: #18202b;
+  --tinte-2: #556070;
+  --linie: #d5dbe3;
+  --a: #2b59c3;
+  --a-text: #2b59c3;
+  --a-zart: #e3eafa;
+  --auf-a: #ffffff;
+  --b: #d96f1e;
+  --b-text: #9a4a0c;
+  --b-zart: #fdebdc;
+  --auf-b: #18202b;
+  --gut: #1d7a55;
+  --fehler: #b3261e;
+  --warnung-fl: #fff1b8;
+  --warnung-text: #5c4400;
+}
+
+[data-thema='enzian'][data-modus='dunkel'] {
+  --grund: #10151c;
+  --flaeche: #1a212b;
+  --flaeche-2: #252e3a;
+  --tinte: #edf1f6;
+  --tinte-2: #a3aebd;
+  --linie: #33404f;
+  --a: #8fb0ff;
+  --a-text: #a9c2ff;
+  --a-zart: #1e2e55;
+  --auf-a: #10151c;
+  --b: #f5a25e;
+  --b-text: #f7b57f;
+  --b-zart: #4a2e17;
+  --auf-b: #10151c;
+  --gut: #5fcb9d;
+  --fehler: #ff8a80;
+  --warnung-fl: #4a3f12;
+  --warnung-text: #ffe58a;
+}

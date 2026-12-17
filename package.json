@@ -1,0 +1,28 @@
+{
+  "name": "haushaltsrechner",
+  "private": true,
+  "type": "module",
+  "description": "Haushaltsbuch für zwei Personen: erfassen, teilen, abrechnen.",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "workspaces": [
+    "shared",
+    "server",
+    "app",
+    "testdaten"
+  ],
+  "scripts": {
+    "test": "vitest run",
+    "test:beobachten": "vitest",
+    "pruefe-typen": "tsc -p shared && tsc -p server && tsc -p app && tsc -p testdaten",
+    "build": "npm run pruefe-typen && npm run build -w server && npm run build -w app",
+    "dev": "npm run dev -w app"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "fast-check": "^5.0.1",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  }
+}

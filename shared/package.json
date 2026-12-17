@@ -1,0 +1,10 @@
+{
+  "name": "@haushalt/shared",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Gemeinsame Typen und reine Rechenlogik für App und Server.",
+  "exports": {
+    "./*": "./src/*.ts"
+  }
+}

@@ -1,0 +1,79 @@
+/*
+ * Namen aller Tokens, Maße und abgeleitete Farben (Teil 3, 3.3 bis 3.5). Keine Theme-Farbe:
+ * Die Farben setzt je Theme und Modus `themes/<thema>.css` am Element <html>.
+ * Nach Welle 0 ändert die Namen nur die Koordination; Werte dürfen die Bau-Agenten anpassen.
+ */
+@import './themes/enzian.css';
+
+:root {
+  /* Farben (Werte aus themes/*.css). Liste der Namen zur Übersicht:
+     --grund --flaeche --flaeche-2 --tinte --tinte-2 --linie
+     --a --a-text --a-zart --auf-a --b --b-text --b-zart --auf-b
+     --gut --fehler --warnung-fl --warnung-text
+     Schriften je Theme: --schrift-zahl --schrift-text */
+
+  /* Abgeleitete Tonstufen für gestapelte Balken (bewusst ohne Buntfarben). */
+  --stufe-1: color-mix(in srgb, var(--tinte) 88%, var(--flaeche));
+  --stufe-2: color-mix(in srgb, var(--tinte) 66%, var(--flaeche));
+  --stufe-3: color-mix(in srgb, var(--tinte) 46%, var(--flaeche));
+  --stufe-4: color-mix(in srgb, var(--tinte) 30%, var(--flaeche));
+  --stufe-5: color-mix(in srgb, var(--tinte) 18%, var(--flaeche));
+
+  /* Ersatzschriften, bis Agent 1I die Schriften des Themes einbindet. */
+  --schrift-zahl: system-ui, sans-serif;
+  --schrift-text: system-ui, sans-serif;
+
+  /* Schriftgrade (Größe / Zeilenhöhe). */
+  --schrift-riesig: 3.5rem;
+  --zeile-riesig: 1;
+  --schrift-gross: 1.75rem;
+  --zeile-gross: 1.15;
+  --schrift-mittel: 1.25rem;
+  --zeile-mittel: 1.3;
+  --schrift-normal: 1rem;
+  --zeile-normal: 1.45;
+  --schrift-klein: 0.875rem;
+  --zeile-klein: 1.4;
+
+  /* Abstände im 4-px-Raster. */
+  --abstand-1: 4px;
+  --abstand-2: 8px;
+  --abstand-3: 12px;
+  --abstand-4: 16px;
+  --abstand-5: 24px;
+  --abstand-6: 32px;
+  --abstand-7: 48px;
+  --seitenrand: 16px;
+  --inhalt-breite: 480px;
+
+  /* Rundungen. */
+  --rund-blatt: 24px;
+  --rund-feld: 12px;
+  --rund-chip: 999px;
+
+  /* Trefferflächen. */
+  --treffer: 48px;
+  --hauptknopf-hoehe: 56px;
+
+  /* Schatten: nur Blatt und Plus-Knopf schweben. */
+  --schatten-schwebend: 0 6px 24px color-mix(in srgb, var(--tinte) 22%, transparent);
+
+  /* Bewegung (Teil 3, 3.5). */
+  --dauer-kurz: 160ms;
+  --dauer-mittel: 220ms;
+  --dauer-lang: 320ms;
+  --dauer-zaehlen: 500ms;
+  --dauer-haekchen: 240ms;
+  --dauer-feier: 700ms;
+  --weich: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* Bewegung reduzieren: alle Dauern 0 ms. */
+[data-bewegung='aus'] {
+  --dauer-kurz: 0ms;
+  --dauer-mittel: 0ms;
+  --dauer-lang: 0ms;
+  --dauer-zaehlen: 0ms;
+  --dauer-haekchen: 0ms;
+  --dauer-feier: 0ms;
+}

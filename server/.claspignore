@@ -1,0 +1,4 @@
+# Nur das Bündel und das Manifest werden hochgeladen.
+**/**
+!dist/Code.js
+!appsscript.json

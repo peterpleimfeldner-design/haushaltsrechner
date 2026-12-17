@@ -1,0 +1,25 @@
+{
+  "name": "@haushalt/app",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Die App am Handy: Vite, Preact, TypeScript, PWA.",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "vorschau": "vite preview"
+  },
+  "dependencies": {
+    "@haushalt/shared": "*",
+    "@preact/signals": "^2.12.0",
+    "idb": "^8.0.4",
+    "lucide-preact": "^1.94.0",
+    "preact": "^11.3.0"
+  },
+  "devDependencies": {
+    "@testing-library/preact": "^3.2.6",
+    "fake-indexeddb": "^6.2.9",
+    "happy-dom": "^21.0.4",
+    "vite": "^8.4.4"
+  }
+}

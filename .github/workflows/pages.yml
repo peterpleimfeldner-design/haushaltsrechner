@@ -1,0 +1,47 @@
+# Einziger Workflow: Tests und Bau der App, dann Bereitstellung auf GitHub Pages.
+# Sparbetrieb (Umsetzungsplan Abschnitt 8): nur push auf main, keine Doku-Läufe, kein Start von Hand.
+# Der Server wird nie von hier bereitgestellt (das geschieht lokal mit clasp).
+name: Pages
+
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - 'docs/**'
+      - '**/*.md'
+      - 'testdaten/belege-privat/**'
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  bauen-und-bereitstellen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.bereitstellung.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - run: npm run build -w app
+        env:
+          VITE_API_URL: ${{ vars.VITE_API_URL }}
+          VITE_GOOGLE_CLIENT_ID: ${{ vars.VITE_GOOGLE_CLIENT_ID }}
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: app/dist
+      - id: bereitstellung
+        uses: actions/deploy-pages@v4

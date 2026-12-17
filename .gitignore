@@ -1,0 +1,18 @@
+# Abhängigkeiten und Bauergebnisse
+node_modules/
+dist/
+coverage/
+*.local
+*.tsbuildinfo
+
+# Geheimnisse und Zugangsdaten (Befund B15)
+.env
+.env.*
+.clasp.json
+.clasprc.json
+
+# Echte Belege bleiben lokal (Befund B15)
+testdaten/belege-privat/
+
+# Pläne mit Vornamen und lokalen Pfaden bleiben lokal (Befund B15, offene Frage 10)
+docs/

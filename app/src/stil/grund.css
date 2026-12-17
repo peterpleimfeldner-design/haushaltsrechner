@@ -1,0 +1,83 @@
+/* Grundgerüst der Hülle aus Welle 0. Agent 1D ersetzt die Navigation durch den Baustein `ui/Navigation`. */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  color-scheme: light dark;
+}
+
+body {
+  margin: 0;
+  background: var(--grund);
+  color: var(--tinte);
+  font-family: var(--schrift-text);
+  font-size: var(--schrift-normal);
+  line-height: var(--zeile-normal);
+}
+
+:focus-visible {
+  outline: 2px solid var(--tinte);
+  outline-offset: 2px;
+}
+
+.huelle {
+  min-height: 100dvh;
+  max-width: var(--inhalt-breite);
+  margin: 0 auto;
+  padding-bottom: calc(72px + env(safe-area-inset-bottom));
+}
+
+.huelle-inhalt {
+  padding: var(--abstand-4) var(--seitenrand);
+}
+
+.seite h1 {
+  font-family: var(--schrift-zahl);
+  font-size: var(--schrift-gross);
+  line-height: var(--zeile-gross);
+  margin: 0 0 var(--abstand-3);
+}
+
+.navigation {
+  position: fixed;
+  inset: auto 0 0 0;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  gap: var(--abstand-2);
+  max-width: var(--inhalt-breite);
+  margin: 0 auto;
+  padding: var(--abstand-2) var(--seitenrand) calc(var(--abstand-2) + env(safe-area-inset-bottom));
+  background: var(--flaeche);
+  border-top: 1px solid var(--linie);
+}
+
+.navigation-punkt {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--treffer);
+  min-height: var(--treffer);
+  color: var(--tinte-2);
+  text-decoration: none;
+  font-size: var(--schrift-klein);
+  line-height: var(--zeile-klein);
+}
+
+.navigation-punkt[aria-current='page'] {
+  color: var(--tinte);
+  font-weight: 600;
+}
+
+.navigation-plus {
+  width: 56px;
+  height: 56px;
+  border-radius: var(--rund-chip);
+  background: var(--tinte);
+  color: var(--flaeche);
+  box-shadow: var(--schatten-schwebend);
+}
