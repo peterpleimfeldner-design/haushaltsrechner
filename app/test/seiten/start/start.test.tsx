@@ -3,6 +3,7 @@
  * dem Speichern an der neuen, schlichte Fassung) und U12 (leer, lädt, Fehler, offline).
  * Die Zahlen kommen aus `testdaten/erzeugt/erwartet.json` (zweite Rechnung).
  */
+import { aendereEinstellungen } from '../../../src/einstellungen/index';
 import { cleanup, fireEvent, render } from '@testing-library/preact';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { STANDARD_EINSTELLUNGEN, schreibeEinstellungen } from '../../../src/einstellungen/index';
@@ -173,6 +174,8 @@ describe('Start: Hinweiszeilen und „Zuletzt“', () => {
   });
 
   it('keine Hinweiszeile ohne Bedarf', async () => {
+    // Die Rückblick-Karte für November gilt als gesehen (sonst erscheint sie zu Recht am 01.12.).
+    aendereEinstellungen((e) => ({ ...e, zusatz: { ...e.zusatz, rueckblick_gesehen: ['2026-11'] } }));
     await mitAttrappe({ eintraege: [eintrag({ id: 'e1' })] });
     const c = zeige();
     expect(text(c)).not.toContain('Vielleicht doppelt');
