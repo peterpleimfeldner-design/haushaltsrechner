@@ -64,20 +64,32 @@ export function zeigeZeitpunkt(z: Zeitpunkt): { tag: string; zeit: string } | nu
   return { tag: `${t.day}.${t.month}.`, zeit: `${t.hour}:${t.minute}` };
 }
 
-/** Ziel nach dem Schließen: `?zurueck=/pruefen` im Hash, sonst `standard`. */
-export function zielAusHash(standard: string): string {
+function abfrage(): URLSearchParams {
   const h = typeof location === 'undefined' ? '' : location.hash;
   const frage = h.indexOf('?');
-  if (frage < 0) return standard;
-  const ziel = new URLSearchParams(h.slice(frage + 1)).get('zurueck');
-  return ziel && ziel.startsWith('/') ? ziel : standard;
+  return new URLSearchParams(frage < 0 ? '' : h.slice(frage + 1));
 }
 
-/** Wahr, wenn das Blatt über `?von=pruefen` geöffnet wurde („Speichern und nächster“). */
+/**
+ * Ziel nach dem Schließen: `?zurueck=/pruefen` oder `?zurueck=pruefen` (Übergabe „Nachtragen“ aus Prüfen) im Hash,
+ * sonst `standard`. Nur Pfade innerhalb der App (kein `//`).
+ */
+export function zielAusHash(standard: string): string {
+  const roh = abfrage().get('zurueck');
+  if (!roh) return standard;
+  const ziel = roh.startsWith('/') ? roh : `/${roh}`;
+  return /^\/[a-z0-9/_-]*$/i.test(ziel) && !ziel.startsWith('//') ? ziel : standard;
+}
+
+/** Wahr, wenn das Blatt aus Prüfen kommt (`?von=pruefen` oder Nachtragen mit `zurueck=pruefen`): „Speichern und nächster“. */
 export function vonPruefen(): boolean {
-  const h = typeof location === 'undefined' ? '' : location.hash;
-  const frage = h.indexOf('?');
-  return frage >= 0 && new URLSearchParams(h.slice(frage + 1)).get('von') === 'pruefen';
+  const q = abfrage();
+  return q.get('von') === 'pruefen' || zielAusHash('') === '/pruefen';
+}
+
+/** Kurzbefehl „Beleg fotografieren“ (`#/erfassen?foto=1`). */
+export function fotoZuerst(): boolean {
+  return abfrage().get('foto') === '1';
 }
 
 /**

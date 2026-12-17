@@ -32,6 +32,7 @@ import {
   type Wunsch,
   type Zahlungsart,
 } from '@haushalt/shared/typen';
+import { normalisiere } from '@haushalt/shared/vorschlaege';
 import { pruefeEintrag, pruefeGespeichertenFilter, pruefeKategorie, pruefeVorlage, pruefeZahlungsart } from '@haushalt/shared/validierung';
 import type { LokaleDb } from './db';
 
@@ -357,19 +358,26 @@ async function wende<A extends SchreibAktion>(aktion: A, roh: unknown, k: LokalK
       verlange(a.von_datum === '' || (istText(a.von_datum) && istGueltigesDatum(a.von_datum)), 'von_datum');
       verlange(a.bis_datum === '' || (istText(a.bis_datum) && istGueltigesDatum(a.bis_datum)), 'bis_datum');
       const alle = await k.db.alle<Anlass>('anlaesse');
-      const schluessel = name.toLocaleLowerCase('de');
-      verlange(a.geloescht || !alle.some((x) => x.id !== a.id && !x.geloescht && x.name.toLocaleLowerCase('de') === schluessel), 'name', 'doppelt');
+      const schluessel = normalisiere(name);
+      verlange(a.geloescht || !alle.some((x) => x.id !== a.id && !x.geloescht && normalisiere(x.name) === schluessel), 'name', 'doppelt');
       const alt = alle.find((x) => x.id === a.id);
       const neu: Anlass = { ...alt, ...a, rev: alt?.rev ?? 0, name, geaendert_von: k.person, geaendert_am: k.jetztIso };
       await k.db.lege('anlaesse', neu);
-      let geaendert_eintraege = 0;
+      // Wie der Server: Umbenennen trifft alle Einträge mit dem alten Namen (Vergleich über `normalisiere`, auch
+      // abgerechnete und gelöschte); `version` steigt, `rev` bekommt den nächsten lokalen Stand. Löschen ändert nichts.
+      let geaenderte_eintraege = 0;
       const alterName = d['alter_name'];
-      if (istText(alterName) && alterName !== '' && alterName !== name) {
-        const betroffen = (await k.db.alle<LokalerEintrag>('eintraege')).filter((e) => e.anlass === alterName);
-        geaendert_eintraege = betroffen.length;
-        await k.db.legeAlle('eintraege', betroffen.map((e) => ({ ...e, anlass: name })));
+      const aktuellerRev = await rev(k.db);
+      if (istText(alterName) && alterName.trim() !== '' && alterName !== name) {
+        const alt = normalisiere(alterName);
+        const betroffen = (await k.db.alle<LokalerEintrag>('eintraege')).filter((e) => normalisiere(e.anlass) === alt && e.anlass !== name);
+        geaenderte_eintraege = betroffen.length;
+        await k.db.legeAlle(
+          'eintraege',
+          betroffen.map((e) => ({ ...e, anlass: name, version: e.version + 1, rev: aktuellerRev + 1, geaendert_von: k.person, geaendert_am: k.jetztIso })),
+        );
       }
-      return { daten: { anlass: neu, geaendert_eintraege, rev: await rev(k.db) }, bezug: `anlass:${a.id}` };
+      return { daten: { anlass: neu, geaenderte_eintraege, rev: aktuellerRev }, bezug: `anlass:${a.id}` };
     }
     case 'abzeichen_pruefen':
       return { daten: { neu: [], rev: await rev(k.db) }, bezug: 'abzeichen_pruefen' };

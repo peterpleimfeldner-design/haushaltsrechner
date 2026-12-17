@@ -12,15 +12,16 @@ import { istGueltigesDatum, plusTage } from '@haushalt/shared/datum';
 import { betragAusEingabe, tippeBetrag, zeigeBetrag, type Taste } from '@haushalt/shared/geld';
 import type { Person } from '@haushalt/shared/typen';
 import { useEffect, useState } from 'preact/hooks';
-import { geheZu, type SeitenProps } from '../../router';
+import type { SeitenProps } from '../../router';
 import { melde } from '../../tipps/index';
 import { ANKER } from '../../tour/index';
 import { Band, Betragsfeld, Blatt, Gerippe, HilfeKnopf, Hinweis, Knopf, Symbol, Zeile, Ziffernblock } from '../../ui/index';
 import { setzeKontoGeprueft } from '../../zustand/aktionen';
-import { aktiveQuelle, eintraege, geladen, kategorien, namen, netz, person, pruefstand, zahlungsarten } from '../../zustand/index';
+import { aktiveQuelle, eintraege, geladen, kategorien, namen, netz, person, pruefstand, quelle, zahlungsarten } from '../../zustand/index';
 import { tagMonat, uhrzeit, zeileFuer } from './anzeige';
 import { nachtragenHash } from './nachtragen';
 import { abgeglichenUm, holeStand, standVeraltet } from './stand';
+import { oeffneHilfe } from '../hilfe/blatt';
 import './pruefen.css';
 
 /** Eingabe der Seite; überlebt das Verlassen. */
@@ -30,6 +31,15 @@ export const pruefZustand = {
   /** Buchungsdatum `JJJJ-MM-TT` oder leer (= heute). */
   buchung: signal(''),
 };
+
+// Wechselt die Datenquelle (Tour beginnt oder endet, Abmelden), gilt die Eingabe nicht mehr.
+let letzteQuelle = quelle.peek();
+quelle.subscribe((q) => {
+  if (q === letzteQuelle) return;
+  letzteQuelle = q;
+  pruefZustand.betrag.value = '';
+  pruefZustand.buchung.value = '';
+});
 
 function heute(): string {
   return aktiveQuelle()?.heute() ?? new Date().toISOString().slice(0, 10);
@@ -98,7 +108,7 @@ export default function PruefenSeite(_props: SeitenProps) {
     <section class="seite pruefen" aria-labelledby="pruefen-titel">
       <header class="pruefen-kopf">
         <h1 id="pruefen-titel">Schon erfasst?</h1>
-        <HilfeKnopf onClick={() => geheZu('/hilfe')} beschriftung="Hilfe zu „Schon erfasst?“" />
+        <HilfeKnopf onClick={oeffneHilfe} beschriftung="Hilfe zu „Schon erfasst?“" />
       </header>
 
       {offline ? (

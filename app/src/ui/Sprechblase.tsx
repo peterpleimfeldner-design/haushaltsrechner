@@ -42,6 +42,8 @@ export function Sprechblase({ titel, text, knoepfe, lage = 'auto', ziel, onSchli
   if (ziel) {
     stil['--zeiger-x'] = `${Math.round(ziel.x + ziel.breite / 2)}px`;
     if (wirklich === 'unten') stil.top = `${Math.round(ziel.y + ziel.hoehe + ABSTAND)}px`;
+    // Großes Ziel ohne Platz darüber (z. B. eine ganze Liste): Blase unten im Bild, über dem Ziel liegend.
+    else if (ziel.y < PLATZ) stil.bottom = `${ABSTAND * 8}px`;
     else stil.bottom = `${Math.round(hoehe - ziel.y + ABSTAND)}px`;
   }
   return (
@@ -50,7 +52,7 @@ export function Sprechblase({ titel, text, knoepfe, lage = 'auto', ziel, onSchli
       role="dialog"
       aria-labelledby={titelId}
       aria-describedby={textId}
-      data-lage={wirklich}
+      data-lage={ziel && wirklich === 'oben' && ziel.y < PLATZ ? 'innen' : wirklich}
       data-frei={ziel ? undefined : 'ja'}
       style={stil}
       onKeyDown={(e) => {

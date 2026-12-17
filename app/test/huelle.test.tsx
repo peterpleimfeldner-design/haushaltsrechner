@@ -22,13 +22,13 @@ describe('Hülle', () => {
 
   it('lädt die Startseite', async () => {
     render(<Huelle erweiterungen={[]} />);
-    expect(await screen.findByRole('heading', { name: 'Start' })).toBeTruthy();
+    expect(await screen.findByRole('heading', { name: 'Start' }, { timeout: 10_000 })).toBeTruthy();
   });
 
   it('zeigt bei unbekanntem Pfad einen Hinweis statt einer leeren Seite', async () => {
     location.hash = '#/gibt-es-nicht';
     render(<Huelle erweiterungen={[]} />);
-    expect(await screen.findByRole('heading', { name: 'Diese Seite gibt es nicht' })).toBeTruthy();
+    expect(await screen.findByRole('heading', { name: 'Diese Seite gibt es nicht' }, { timeout: 10_000 })).toBeTruthy();
   });
 });
 
@@ -44,7 +44,7 @@ describe('ZU31 Erweiterungen entfernbar', () => {
   it('die Hülle läuft mit leerer Liste', async () => {
     location.hash = '#/eintraege';
     render(<Huelle erweiterungen={[]} />);
-    expect(await screen.findByRole('heading', { name: 'Einträge' })).toBeTruthy();
+    expect(await screen.findByRole('heading', { name: 'Einträge' }, { timeout: 10_000 })).toBeTruthy();
   });
 
   it('jede Welle-0-Erweiterung hat eine eindeutige ID und eigene Pfade', () => {

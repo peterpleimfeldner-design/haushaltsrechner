@@ -25,6 +25,7 @@ import { eintraege, gemeinsameEinstellungen, geladen, gleicheAb, entferneHinweis
 import { warteStand, zeilenDaten, zuletztErfasst } from '../eintraege/liste';
 import { bestandAusZustand, heute, useGeraeteEinstellungen } from '../eintraege/umfeld';
 import { hinweisZeilen, type HinweisZeile } from './hinweise';
+import { oeffneHilfe } from '../hilfe/blatt';
 import './start.css';
 
 function Kopf() {
@@ -34,7 +35,7 @@ function Kopf() {
     <header class="start-kopf">
       <Avatar person={ich} name={name} kennung={gemeinsameEinstellungen.value[ich === 'A' ? 'avatar_A' : 'avatar_B']} groesse={40} />
       <p class="start-hallo">Hallo {name}</p>
-      <HilfeKnopf data-tour={ANKER.hilfe} onClick={() => geheZu('/hilfe')} />
+      <HilfeKnopf data-tour={ANKER.hilfe} onClick={oeffneHilfe} />
       <a class="symbolknopf" href="#/mehr" aria-label="Mehr">
         <Symbol name="einstellungen" />
       </a>

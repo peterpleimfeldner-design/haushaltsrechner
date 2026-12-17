@@ -87,8 +87,12 @@ export function welcheBaender(lage: BandLage, handlungen: {
   return liste;
 }
 
-/** Die Bänder der App; liest Zustand, Netz und Service Worker selbst. */
-export function Baender() {
+/**
+ * Die Bänder der App; liest Zustand, Netz und Service Worker selbst.
+ * `ohneVorfuehrung`: Die Tour zeigt ihr eigenes Vorführ-Band (mit „Überspringen“); dann hier keines, damit es nur
+ * ein Vorführ-Band gibt. Die übrigen Bänder fallen in der Vorführung ohnehin weg.
+ */
+export function Baender({ ohneVorfuehrung = false }: { ohneVorfuehrung?: boolean } = {}) {
   const lage: BandLage = {
     vorfuehrung: quellenArt.value === 'vorfuehrung',
     online: geraetOnline.value && netz.value === 'online',
@@ -102,6 +106,10 @@ export function Baender() {
     zuAnmelden: () => geheZu('/anmelden'),
     ladeNeu: () => void ladeNeueVersion(),
   });
+  if (ohneVorfuehrung) {
+    const i = liste.findIndex((b) => b.id === 'vorfuehrung');
+    if (i >= 0) liste.splice(i, 1);
+  }
   const offline = liste.some((b) => b.id === 'offline');
   useEffect(() => {
     if (offline) melde('offline_band');

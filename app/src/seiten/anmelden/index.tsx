@@ -19,6 +19,9 @@ import { meldeAnUndStarte, zugriff } from '../../zustand/start';
 import { TEXT } from './texte';
 import './anmelden.css';
 
+/** Nur unter `vite dev` gegen `server/dev` (Port 8787): Anmeldung mit `dev:A` / `dev:B` ohne Google. */
+const LOKALER_SERVER = import.meta.env.DEV && /^http:\/\/(127\.0\.0\.1|localhost):8787/.test(konfig.apiUrl);
+
 type Lage = 'laedt' | 'bereit' | 'meldet_an' | 'fehler' | 'kein_zugriff' | 'gedrosselt' | 'nicht_eingerichtet';
 
 /** Zeichnet den Knopf von Google in `element`; `beiToken` bekommt das ID-Token. */
@@ -172,6 +175,26 @@ export default function AnmeldenSeite(_props: SeitenProps) {
         ) : null}
 
         <p class="nebentext">{TEXT.nurZwei}</p>
+
+        {LOKALER_SERVER ? (
+          <div class="anmelden-entwicklung">
+            <p class="nebentext">Lokaler Server (nur Entwicklung):</p>
+            {(['A', 'B'] as const).map((p) => (
+              <Knopf
+                key={p}
+                art="neben"
+                breit
+                onClick={async () => {
+                  const e = await meldeAnUndStarte(`dev:${p}`);
+                  if (e.ok) geheZu('/', {}, { ersetzen: true });
+                  else lage.value = e.code === 'NICHT_ERLAUBT' ? 'kein_zugriff' : 'fehler';
+                }}
+              >
+                {`Als ${p} anmelden`}
+              </Knopf>
+            ))}
+          </div>
+        ) : null}
 
         <div class="anmelden-ansehen">
           <button type="button" class="textknopf" onClick={() => void ansehen()}>

@@ -63,7 +63,8 @@ export function ladeGis(dok: Document = document): Promise<GoogleAccountsId> {
 }
 
 /**
- * Holt still ein ID-Token über One Tap (`auto_select`, in Chrome über FedCM).
+ * Holt ein ID-Token über One Tap (in Chrome über FedCM). Bewusst ohne `auto_select` (Koordination, Sicherheit):
+ * Google fragt mit einem Tipp nach, damit sich ein verlorenes Handy nicht still neu anmeldet.
  * Liefert `null`, wenn Google nichts liefert (abgelehnt, gesperrt, kein Netz) oder die Zeit abläuft.
  */
 export async function holeIdTokenStill(clientId: string, opt: { zeitgrenze_ms?: number } = {}): Promise<string | null> {
@@ -94,7 +95,7 @@ export async function holeIdTokenStill(clientId: string, opt: { zeitgrenze_ms?: 
       id.initialize({
         client_id: clientId,
         callback: (a) => ende(a?.credential || null),
-        auto_select: true,
+        auto_select: false,
         cancel_on_tap_outside: false,
         use_fedcm_for_prompt: true,
         itp_support: true,

@@ -37,9 +37,14 @@ export function TourEbene() {
     const neu = () => setzeTakt((t) => t + 1);
     window.addEventListener('resize', neu);
     window.addEventListener('scroll', neu, true);
+    // Blätter fahren herein (M4): Das Ziel bewegt sich ohne Scroll-Ereignis, also nach Ende neu messen.
+    document.addEventListener('animationend', neu, true);
+    document.addEventListener('transitionend', neu, true);
     return () => {
       window.removeEventListener('resize', neu);
       window.removeEventListener('scroll', neu, true);
+      document.removeEventListener('animationend', neu, true);
+      document.removeEventListener('transitionend', neu, true);
     };
   }, [tour]);
 
@@ -48,9 +53,12 @@ export function TourEbene() {
     if (!tour || !istBereit) return;
     if (el && typeof el.scrollIntoView === 'function') el.scrollIntoView({ block: 'center' });
     setzeTakt((t) => t + 1);
+    // Sicherheitsnetz, falls kein Ereignis kommt (z. B. Bewegung aus, Übergang ohne Ende-Ereignis).
+    const uhren = [120, 300, 600].map((ms) => setTimeout(() => setzeTakt((t) => t + 1), ms));
     const imZiel = el ? (el.tabIndex >= 0 && el.matches('button, a, input, [tabindex]') ? el : fokussierbare(el)[0]) : undefined;
     const ersatz = blase.current ? fokussierbare(blase.current)[0] : undefined;
     (frage ? ersatz : (imZiel ?? ersatz))?.focus();
+    return () => uhren.forEach(clearTimeout);
   }, [tour, istBereit, el, nr, frage]);
 
   if (!tour && !frei) return null;

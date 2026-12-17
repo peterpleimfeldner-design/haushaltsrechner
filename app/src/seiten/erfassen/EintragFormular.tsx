@@ -23,7 +23,6 @@ import {
 } from '@haushalt/shared/vorschlaege';
 import { bewegungErlaubt, haptik } from '../../bewegung/index';
 import { aktiveErweiterungen, erweiterungen, type EintragEntwurf } from '../../erweiterungen/index';
-import { geheZu } from '../../router';
 import { melde } from '../../tipps/index';
 import { ANKER } from '../../tour/anker';
 import {
@@ -60,6 +59,7 @@ import {
   type Feld,
   type Formular,
 } from './formular';
+import { oeffneHilfe } from '../hilfe/blatt';
 import { bestandAusZustand, heute as heuteJetzt, zeigeTag } from './hilfen';
 
 /** So lange steht das Häkchen (M1), bevor das Blatt schließt. */
@@ -78,6 +78,8 @@ export interface EintragFormularProps {
   speichernText?: string;
   /** Zeigt „Speichern und nächster“ (aus „Prüfen“). */
   mitNaechster?: boolean;
+  /** Kurzbefehl „Beleg fotografieren“ (`?foto=1`): Kamera gleich öffnen, sonst den Knopf „Foto“ in den Fokus. */
+  fotoZuerst?: boolean;
   onSpeichern: (f: Formular) => Promise<SpeicherErgebnis>;
   /** Nach der Bestätigung; `naechster` = Blatt bleibt offen und wird geleert. */
   onFertig: (f: Formular, naechster: boolean) => void;
@@ -149,6 +151,15 @@ export function EintragFormular(props: EintragFormularProps) {
   const [fokus, setzeFokus] = useState<null | 'haendler' | 'notiz' | 'anlass'>(null);
   const [datumOffen, setzeDatumOffen] = useState(false);
   const [mehrOffen, setzeMehrOffen] = useState(start.notiz !== '' || start.anlass !== '' || start.gutschrift);
+  // „Mehr Angaben“ öffnet auch, wenn Anlass, Notiz oder Gutschrift erst später gefüllt werden (z. B. Anlass
+  // aus der Vorbelegung im Zeitraum, Beleg, Vorschlag). Zugeklappt von Hand bleibt es, solange sich nichts ändert.
+  const mehrWerte = `${f.anlass}\u0000${f.notiz}\u0000${f.gutschrift ? 1 : 0}`;
+  const mehrVorher = useRef(mehrWerte);
+  useEffect(() => {
+    if (mehrVorher.current === mehrWerte) return;
+    mehrVorher.current = mehrWerte;
+    if (f.anlass !== '' || f.notiz !== '' || f.gutschrift) setzeMehrOffen(true);
+  }, [mehrWerte]);
   const [alleKategorien, setzeAlleKategorien] = useState(false);
   const [knopf, setzeKnopf] = useState<'normal' | 'laedt' | 'bestaetigt'>('normal');
   const [duplikat, setzeDuplikat] = useState<Eintrag | null>(null);
@@ -174,6 +185,21 @@ export function EintragFormular(props: EintragFormularProps) {
 
   useEffect(() => {
     if (neu) melde('erfassen_offen');
+  }, []);
+  // Kurzbefehl „Beleg fotografieren“: Ohne Tipp des Menschen darf der Browser die Kamera verweigern;
+  // dann steht wenigstens der Fokus auf „Foto“.
+  useEffect(() => {
+    if (!neu || !props.fotoZuerst) return;
+    const uhr = setTimeout(() => {
+      const knopf = document.querySelector<HTMLElement>(`[data-tour="${ANKER.foto}"]`);
+      knopf?.focus();
+      try {
+        fotoEingabe.current?.click();
+      } catch {
+        // ohne Nutzergeste gesperrt
+      }
+    }, 0);
+    return () => clearTimeout(uhr);
   }, []);
   useEffect(() => () => {
     if (vorschau) URL.revokeObjectURL(vorschau);
@@ -537,7 +563,7 @@ export function EintragFormular(props: EintragFormularProps) {
         titel={titel}
         hoehe="voll"
         onSchliessen={schliessen}
-        onHilfe={() => geheZu('/hilfe/:thema', { thema: 'erfassen' })}
+        onHilfe={oeffneHilfe}
         fuss={fuss}
       >
         <div class="erfassen">

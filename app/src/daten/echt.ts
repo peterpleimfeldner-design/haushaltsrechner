@@ -27,7 +27,12 @@ export interface Hinweis {
   ids?: string[];
 }
 
-/** Eine Aktion im Zustand `KONFLIKT` mit beiden Fassungen (Auswahl „Meine Fassung“ / „Fassung des anderen“). */
+/**
+ * Eine Aktion im Zustand `KONFLIKT` mit beiden Fassungen (Auswahl „Meine Fassung“ / „Fassung des anderen“).
+ * Form (Festlegung Welle 4): `meine` = die gesendete Zeile (`daten.eintrag`, `daten.vorlage` oder die ganze
+ * Nutzlast), `andere` = die Zeile des Servers aus `details.aktuell` (gleiche Felder wie `Eintrag` bzw.
+ * `Vorlage`) oder `null`, wenn der Server keine mitschickt.
+ */
 export interface Konflikt {
   op_id: string;
   aktion: SchreibAktion;
@@ -56,6 +61,12 @@ export interface EchteQuelle extends Datenquelle {
   readonly konflikte: ReadonlySignal<Konflikt[]>;
   /** Sitzung abgelaufen und still nicht erneuerbar. */
   readonly anmeldungNoetig: ReadonlySignal<boolean>;
+  /** Zeitpunkt (ms seit 1970) des letzten erfolgreichen Abgleichs in dieser Sitzung, sonst `null`. */
+  readonly abgeglichenAm: ReadonlySignal<number | null>;
+  /** Letzter Abgleich scheiterte nicht am Netz, sondern am Server (Code), sonst `null`. */
+  readonly abgleichFehler: ReadonlySignal<string | null>;
+  /** Abgleich; `voll` holt den ganzen Bestand neu („Alles neu laden“). */
+  gleicheAb(opt?: { voll?: boolean }): Promise<void>;
   /** Sendet, was wartet, und wartet auf das Ende. */
   sendeJetzt(): Promise<void>;
   /** Eine Aktion im Fehler erneut versuchen (wahlweise mit neuer Nutzlast, „Bearbeiten“). */
@@ -73,6 +84,8 @@ export interface EchteQuelle extends Datenquelle {
 }
 
 const LOKAL = 'lokal:';
+export const ABGLEICH_FEHLER_ID = 'abgleich-fehler';
+export const ABGLEICH_FEHLER_TEXT = 'Der Abgleich hat nicht geklappt. Deine Einträge bleiben am Handy und gehen beim nächsten Versuch mit.';
 const ALLE_30_S = 30_000;
 const istLokaleBelegId = (id: unknown): id is string => typeof id === 'string' && id.startsWith(LOKAL);
 
@@ -132,6 +145,8 @@ class Echt implements EchteQuelle {
   readonly art = 'echt' as const;
   readonly netz = signal<Netzlage>('online');
   readonly hinweise = signal<Hinweis[]>([]);
+  readonly abgeglichenAm = signal<number | null>(null);
+  readonly abgleichFehler = signal<string | null>(null);
   readonly wartende: ReadonlySignal<WarteAktion[]>;
   readonly konflikte: ReadonlySignal<Konflikt[]>;
   readonly anmeldungNoetig: ReadonlySignal<boolean>;
@@ -246,9 +261,13 @@ class Echt implements EchteQuelle {
       const e = await this.rufe('sync', { seit_rev });
       if (!e.ok) {
         if (e.code === 'NETZ') this.netz.value = 'offline';
+        else if (e.code !== 'NICHT_ANGEMELDET' && e.code !== 'VORFUEHRUNG') this.meldeAbgleichFehler(e.code);
         return;
       }
       this.netz.value = 'online';
+      this.abgleichFehler.value = null;
+      this.hinweise.value = this.hinweise.value.filter((h) => h.id !== ABGLEICH_FEHLER_ID);
+      this.abgeglichenAm.value = Date.now();
       await mischeSync(this.db, e.daten as SyncAntwort, this.gesperrteZeilen());
       const neu = e.daten.neu_gebucht ?? [];
       if (neu.length) {
@@ -380,6 +399,13 @@ class Echt implements EchteQuelle {
   private stosseAn(): void {
     if (this.beendet) return;
     void this.ws.sende().then(() => this.melde());
+  }
+
+  /** Ein Fehlerhinweis „Abgleich“ steht höchstens einmal da. */
+  private meldeAbgleichFehler(code: string): void {
+    this.abgleichFehler.value = code;
+    if (this.hinweise.value.some((h) => h.id === ABGLEICH_FEHLER_ID)) return;
+    this.hinweise.value = [...this.hinweise.value, { id: ABGLEICH_FEHLER_ID, art: 'fehler', text: ABGLEICH_FEHLER_TEXT }];
   }
 
   private fuegeHinweisHinzu(h: Omit<Hinweis, 'id'>): void {

@@ -9,12 +9,13 @@ import type { ZeitraumWahl as Wahl } from '@haushalt/shared/typen';
 import { useState } from 'preact/hooks';
 import type { Ausgabe } from '../../export';
 import { eintraegeIm } from '../../export/zeilen';
-import { geheZu, type SeitenProps } from '../../router';
+import type { SeitenProps } from '../../router';
 import { Gerippe, HilfeKnopf, Knopf, Leer, ZeitraumBlatt, ZeitraumWahl } from '../../ui';
 import * as z from '../../zustand';
 import { artVon, blaettere, vorGesperrt, wechsleArt, zeitraumName, zurueckGesperrt } from '../auswertung/kopf';
 import { bestandAusZustand, ladeStand } from '../auswertung/stand';
 import { ausgabeText, speichereZeitraumAlsCsv, speichereZeitraumAlsExcel } from './speichern';
+import { oeffneHilfe } from '../hilfe/blatt';
 import '../auswertung/auswertung.css';
 import './export.css';
 
@@ -48,7 +49,7 @@ export default function ExportSeite(_props: SeitenProps) {
     <section class="seite export-seite">
       <div class="auswertung-titelzeile">
         <h1>Daten speichern</h1>
-        <HilfeKnopf onClick={() => geheZu('/hilfe/:thema', { thema: 'export' })} />
+        <HilfeKnopf onClick={oeffneHilfe} />
       </div>
       <p class="nebentext">Speichere alle Einträge eines Zeitraums als Datei, zum Beispiel für Excel oder für eure Unterlagen.</p>
 

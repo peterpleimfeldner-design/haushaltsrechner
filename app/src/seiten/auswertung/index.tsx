@@ -56,6 +56,7 @@ import {
 import { ansichtenListe, ladeAnsichten, type AnsichtEintrag } from './register';
 import { bestandAusZustand, ladeStand, merkeStand } from './stand';
 import type { AnsichtProps } from './vertrag';
+import { oeffneHilfe } from '../hilfe/blatt';
 import './auswertung.css';
 
 function heuteVonQuelle(): string {
@@ -157,10 +158,13 @@ export default function AuswertungSeite(_props: SeitenProps) {
     };
   }, []);
 
-  // Stand am Gerät merken.
-  useSignalEffect(() => {
-    merkeStand({ filter: filter.value, ansicht: ansicht.value });
-  });
+  // Stand am Gerät merken: sofort bei jeder Änderung (nicht über useSignalEffect, das bis nach dem Zeichnen wartet).
+  const merke = () => merkeStand({ filter: filter.value, ansicht: ansicht.value });
+  useEffect(merke, []);
+  const waehleAnsicht = (id: string) => {
+    ansicht.value = id;
+    merke();
+  };
 
   // Tipp „filter-stern“: sobald ein Kriterium aktiv ist.
   const aktivKriterien = useComputed(() => hatKriterien(filter.value));
@@ -186,6 +190,7 @@ export default function AuswertungSeite(_props: SeitenProps) {
 
   const setzeFilter = (neu: Filter) => {
     filter.value = { ...neu, geloeschte_zeigen: false };
+    merke();
   };
   const setzeZeitraum = (zeitraum: Wahl) => setzeFilter({ ...filter.value, zeitraum });
 
@@ -206,7 +211,7 @@ export default function AuswertungSeite(_props: SeitenProps) {
       return;
     }
     setzeFilter(neu);
-    if (liste.some((a) => a.id === g.ansicht)) ansicht.value = g.ansicht;
+    if (liste.some((a) => a.id === g.ansicht)) waehleAnsicht(g.ansicht);
   };
 
   const zeitraum = zahlen.value.kennzahlen.zeitraum;
@@ -246,7 +251,7 @@ export default function AuswertungSeite(_props: SeitenProps) {
     <section class="seite auswertung">
       <div class="auswertung-titelzeile">
         <h1>Auswertung</h1>
-        <HilfeKnopf onClick={() => geheZu('/hilfe/:thema', { thema: 'auswertung' })} />
+        <HilfeKnopf onClick={oeffneHilfe} />
         <button type="button" class="symbolknopf" aria-label="Speichern als Datei" aria-haspopup="dialog" onClick={() => setzeBlatt('export')}>
           {/* Symbol „Herunterladen“ fehlt in ui/Symbol (Bedarf an 1D gemeldet). */}
           <Download size={24} strokeWidth={2} class="symbol" aria-hidden="true" focusable="false" />
@@ -307,7 +312,7 @@ export default function AuswertungSeite(_props: SeitenProps) {
             optionen={liste.map((a) => ({ wert: a.id, name: a.name }))}
             gewaehlt={[gewaehlt.id]}
             onWahl={(w) => {
-              if (w[0]) ansicht.value = w[0];
+              if (w[0]) waehleAnsicht(w[0]);
             }}
           />
           <div class="auswertung-ansicht">{Ansicht ? <Ansicht {...ansichtProps} /> : <Platzhalter name={gewaehlt.name} />}</div>

@@ -47,6 +47,7 @@ export function Blatt({ offen, titel, onSchliessen, hoehe = 'inhalt', fuss, onHi
     const nummer = naechsteNummer;
     let perZurueck = false;
     ausloeser.current = document.activeElement as HTMLElement | null;
+    const hashBeimOeffnen = location.hash;
     history.pushState({ ...(history.state ?? {}), blatt: nummer }, '');
     const zurueck = () => {
       perZurueck = true;
@@ -62,7 +63,16 @@ export function Blatt({ offen, titel, onSchliessen, hoehe = 'inhalt', fuss, onHi
     }
     return () => {
       window.removeEventListener('popstate', zurueck);
-      if (!perZurueck && (history.state as { blatt?: number } | null)?.blatt === nummer) history.back();
+      const eigenerEintrag = (history.state as { blatt?: number } | null)?.blatt === nummer;
+      if (!perZurueck && eigenerEintrag) {
+        // Hat jemand die Seite inzwischen ersetzt (Tour, `geheZu(…, { ersetzen: true })`), führte `back()` zurück
+        // auf die alte Seite. Dann nur die Markierung entfernen.
+        if (location.hash === hashBeimOeffnen) history.back();
+        else {
+          const { blatt: _weg, ...rest } = (history.state ?? {}) as Record<string, unknown>;
+          history.replaceState(rest, '');
+        }
+      }
       const zurueckZu = ausloeser.current;
       if (zurueckZu && document.contains(zurueckZu)) zurueckZu.focus();
     };
@@ -146,4 +156,27 @@ export function Blatt({ offen, titel, onSchliessen, hoehe = 'inhalt', fuss, onHi
       </div>
     </div>
   );
+}
+
+/**
+ * Führt `fn` aus, nachdem ein gerade geschlossenes Blatt seinen Verlaufseintrag zurückgenommen hat
+ * (`history.back()` meldet sich mit `popstate`). Sonst hielte z. B. die Tour dieses `popstate` für die
+ * Zurück-Taste. Höchstens `ms` warten.
+ */
+export function nachDemSchliessen(fn: () => void, ms = 400): void {
+  if (typeof window === 'undefined') {
+    fn();
+    return;
+  }
+  let fertig = false;
+  const los = () => {
+    if (fertig) return;
+    fertig = true;
+    window.removeEventListener('popstate', los);
+    clearTimeout(uhr);
+    // Erst nach den übrigen Empfängern dieses Ereignisses.
+    setTimeout(fn, 0);
+  };
+  window.addEventListener('popstate', los);
+  const uhr = setTimeout(los, ms);
 }

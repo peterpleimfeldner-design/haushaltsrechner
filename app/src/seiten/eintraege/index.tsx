@@ -31,6 +31,7 @@ import { kriterienDerLeiste, ohneKriterium, gleicherFilter } from './kriterien';
 import { nachMonat, sortiereListe, summeCent, warteStand, zeilenDaten, type MonatsGruppe, type ZeilenUmfeld } from './liste';
 import { bestandAusZustand, heute } from './umfeld';
 import { listenFilter, setzeListenFilter, STANDARD_LISTENFILTER } from './zustand';
+import { oeffneHilfe } from '../hilfe/blatt';
 import './eintraege.css';
 
 /** So viele Zeilen stehen zuerst im DOM; „Weitere“ hängt je so viele an. */
@@ -283,7 +284,7 @@ export default function EintraegeSeite(_props: SeitenProps) {
         >
           <Symbol name="suche" />
         </button>
-        <HilfeKnopf onClick={() => geheZu('/hilfe')} />
+        <HilfeKnopf onClick={oeffneHilfe} />
       </header>
 
       {suche ? (
@@ -387,7 +388,7 @@ export default function EintraegeSeite(_props: SeitenProps) {
         zahlungsarten={zahlungsarten.value.filter((z) => z.aktiv || filter.zahlungsarten.includes(z.id))}
         anlaesse={anlassNamen}
         haendlerVorschlaege={(anfang) => haendlerVorschlaege(alle, anfang, tag, { stamm: stamm.value }).map((v) => v.haendler)}
-        onHilfe={() => geheZu('/hilfe')}
+        onHilfe={oeffneHilfe}
       />
 
       <SpeichernBlatt

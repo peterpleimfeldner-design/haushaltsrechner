@@ -5,7 +5,7 @@
  * Die Hülle zeigt `<Willkommen />` über der Startseite, sobald jemand angemeldet ist (Welle 4).
  */
 import { useState } from 'preact/hooks';
-import { Blatt } from '../ui/Blatt';
+import { Blatt, nachDemSchliessen } from '../ui/Blatt';
 import { Knopf } from '../ui/Knopf';
 import { sollWillkommenZeigen, spaeter, starte } from './index';
 import './tour.css';
@@ -27,7 +27,7 @@ export function Willkommen() {
           breit
           onClick={() => {
             setzeOffen(false);
-            void starte();
+            nachDemSchliessen(() => void starte());
           }}
         >
           Tour starten

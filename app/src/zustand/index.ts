@@ -98,6 +98,10 @@ export const nichtGesendet = computed(() => wartende.value.filter((w) => w.zusta
 export const netz = computed<Netzlage>(() => alsEcht(aktiv.value)?.netz.value ?? 'online');
 export const konflikte = computed<Konflikt[]>(() => alsEcht(aktiv.value)?.konflikte.value ?? []);
 export const anmeldungNoetig = computed(() => alsEcht(aktiv.value)?.anmeldungNoetig.value ?? false);
+/** Letzter erfolgreicher Abgleich mit dem Server (ms seit 1970) in dieser Sitzung, sonst `null`. */
+export const abgeglichenAm = computed<number | null>(() => alsEcht(aktiv.value)?.abgeglichenAm.value ?? null);
+/** Code des letzten gescheiterten Abgleichs (nicht Netz), sonst `null`. Der Hinweis dazu steht in `hinweise`. */
+export const abgleichFehler = computed<string | null>(() => alsEcht(aktiv.value)?.abgleichFehler.value ?? null);
 export const hinweise = computed<Hinweis[]>(() => [...eigeneHinweise.value, ...(alsEcht(aktiv.value)?.hinweise.value ?? [])]);
 
 // ───────────── Laden ─────────────
@@ -180,12 +184,14 @@ export async function setzeAktiveQuelle(q: Datenquelle | null): Promise<void> {
   await ladeAusQuelle();
 }
 
-/** Abgleich mit dem Server (echt) und neu laden. Wirft nie. */
-export async function gleicheAb(): Promise<void> {
+/** Abgleich mit dem Server (echt) und neu laden. `voll`: ganzen Bestand neu holen („Alles neu laden“). Wirft nie. */
+export async function gleicheAb(opt: { voll?: boolean } = {}): Promise<void> {
   const q = aktiv.value;
   if (!q) return;
   try {
-    await q.gleicheAb();
+    const echt = alsEcht(q);
+    if (echt) await echt.gleicheAb(opt);
+    else await q.gleicheAb();
   } catch {
     // Vertrag: wirft nicht; trotzdem abgesichert.
   }
