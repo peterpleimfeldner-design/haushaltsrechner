@@ -1,0 +1,310 @@
+/* Erfassen (B2), Duplikat (B2a) und Eintrag (B3a). Nur Tokens, keine Farbwerte. */
+
+.erfassen {
+  display: flex;
+  flex-direction: column;
+  gap: var(--abstand-4);
+}
+
+.erfassen-oben {
+  display: flex;
+  align-items: center;
+  gap: var(--abstand-2);
+}
+
+.erfassen-vorlagen {
+  flex: 1;
+  min-width: 0;
+}
+
+.erfassen-foto-eingabe {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.erfassen-betrag {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--abstand-2);
+  border-radius: var(--rund-feld);
+  cursor: pointer;
+}
+
+.erfassen-betrag .betragsfeld-block {
+  flex: 1;
+  min-width: 0;
+}
+
+.erfassen-vorschau {
+  flex: none;
+  width: 44px;
+  height: 56px;
+  object-fit: cover;
+  border-radius: var(--abstand-2);
+  border: 1px solid var(--linie);
+}
+
+/* Vorbelegt ohne eigenes Tippen: einmal kurz in --a-zart (bei wenig Bewegung bleibt nur das Häkchen-Zeichen). */
+[data-gefuellt='ja'] {
+  border-radius: var(--rund-feld);
+  animation: erfassen-aufleuchten var(--dauer-lang) var(--weich) 2 alternate;
+}
+
+:root[data-bewegung='aus'] [data-gefuellt='ja']::after {
+  content: '✓';
+  margin-left: var(--abstand-1);
+  color: var(--tinte-2);
+  font-size: var(--schrift-klein);
+}
+
+@keyframes erfassen-aufleuchten {
+  to {
+    background: var(--a-zart);
+  }
+}
+
+[data-unsicher='ja'] {
+  border-radius: var(--rund-feld);
+  background: var(--warnung-fl);
+}
+
+.erfassen-unsicher {
+  display: flex;
+  align-items: center;
+  gap: var(--abstand-1);
+  margin: 0;
+  color: var(--warnung-text);
+  font-size: var(--schrift-klein);
+}
+
+.erfassen-beleg {
+  position: relative;
+  overflow: hidden;
+  padding: var(--abstand-2) var(--abstand-3);
+  border-radius: var(--rund-feld);
+  background: var(--flaeche-2);
+  color: var(--tinte);
+  font-size: var(--schrift-klein);
+  line-height: var(--zeile-klein);
+}
+
+.erfassen-beleg-balken {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 3px;
+  width: 40%;
+  background: var(--a);
+  animation: erfassen-lesen calc(var(--dauer-lang) * 4) linear infinite;
+}
+
+:root[data-bewegung='aus'] .erfassen-beleg-balken {
+  width: 100%;
+  animation: none;
+  opacity: 0.5;
+}
+
+@keyframes erfassen-lesen {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(250%);
+  }
+}
+
+.erfassen-zeile {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--abstand-2);
+  align-items: start;
+}
+
+@media (max-width: 340px) {
+  .erfassen-zeile {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.erfassen-datum-knopf {
+  display: flex;
+  align-items: center;
+  gap: var(--abstand-2);
+  width: 100%;
+  min-height: var(--treffer);
+  text-align: left;
+  cursor: pointer;
+}
+
+.erfassen-datum-knopf span {
+  flex: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.erfassen-haendler .feld-eingabe {
+  width: 100%;
+  min-height: var(--treffer);
+}
+
+.erfassen-datumwahl {
+  display: flex;
+  flex-direction: column;
+  gap: var(--abstand-3);
+}
+
+.erfassen-mehr {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: var(--treffer);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--tinte);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.erfassen-mehr[aria-expanded='true'] .symbol {
+  transform: rotate(180deg);
+}
+
+.erfassen-mehr-inhalt {
+  display: flex;
+  flex-direction: column;
+  gap: var(--abstand-4);
+}
+
+.erfassen-schalter-zusatz {
+  display: block;
+  font-weight: 400;
+}
+
+.erfassen-gesperrt {
+  display: flex;
+  flex-direction: column;
+  gap: var(--abstand-2);
+}
+
+.erfassen-gesperrt-wert {
+  display: flex;
+  align-items: center;
+  gap: var(--abstand-2);
+  margin: 0;
+  color: var(--tinte-2);
+}
+
+.erfassen-fuss {
+  display: flex;
+  flex-direction: column;
+  gap: var(--abstand-3);
+}
+
+.erfassen-knoepfe {
+  display: flex;
+  gap: var(--abstand-2);
+}
+
+.erfassen-knoepfe .knopf[data-art='haupt'] {
+  flex: 1;
+  min-height: var(--hauptknopf-hoehe);
+}
+
+.erfassen-zusatz {
+  margin: 0;
+  text-align: center;
+}
+
+/* ───── B2a Duplikat ───── */
+
+.duplikat {
+  display: flex;
+  flex-direction: column;
+  gap: var(--abstand-4);
+}
+
+.duplikat-warnung {
+  display: flex;
+  gap: var(--abstand-2);
+  margin: 0;
+  padding: var(--abstand-3);
+  border-radius: var(--rund-feld);
+  background: var(--warnung-fl);
+  color: var(--warnung-text);
+}
+
+.duplikat-eintrag {
+  display: flex;
+  align-items: center;
+  gap: var(--abstand-3);
+  padding: var(--abstand-3);
+  border: 1px solid var(--linie);
+  border-radius: var(--rund-feld);
+}
+
+.duplikat-text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--abstand-1);
+  min-width: 0;
+}
+
+.betrag-zahl {
+  font-family: var(--schrift-text);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.duplikat-knoepfe {
+  display: flex;
+  flex-direction: column;
+  gap: var(--abstand-2);
+}
+
+/* ───── B3a Eintrag ───── */
+
+.eintrag-hinweis {
+  display: flex;
+  gap: var(--abstand-2);
+  margin: 0;
+  padding: var(--abstand-3);
+  border-radius: var(--rund-feld);
+  background: var(--flaeche-2);
+  color: var(--tinte);
+  font-size: var(--schrift-klein);
+}
+
+.eintrag-meta {
+  margin: 0;
+  color: var(--tinte-2);
+  font-size: var(--schrift-klein);
+}
+
+.eintrag-foto {
+  display: block;
+  max-width: 100%;
+  border-radius: var(--rund-feld);
+}
+
+.eintrag-vergleich {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--abstand-1) var(--abstand-3);
+  margin: 0;
+  font-size: var(--schrift-klein);
+}
+
+.eintrag-vergleich [data-anders='ja'] {
+  background: var(--warnung-fl);
+  color: var(--warnung-text);
+  border-radius: var(--abstand-1);
+  padding: 0 var(--abstand-1);
+}
