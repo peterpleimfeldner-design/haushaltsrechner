@@ -1,0 +1,335 @@
+/* B7 Mehr: Listen ohne Karten (Zeilen mit Trennlinie auf --flaeche), Titelzeile mit Zurück und „?“. */
+.mehr {
+  display: flex;
+  flex-direction: column;
+  gap: var(--abstand-4);
+}
+
+.mehr-kopf {
+  display: flex;
+  align-items: center;
+  gap: var(--abstand-2);
+  margin-left: calc(-1 * var(--abstand-2));
+}
+
+.mehr-kopf h1 {
+  flex: 1;
+  margin: 0;
+}
+
+.mehr-kopf .symbolknopf {
+  color: var(--tinte);
+}
+
+.mehr-satz {
+  margin: 0;
+}
+
+.mehr-liste {
+  margin: 0 calc(-1 * var(--seitenrand));
+  border-top: 1px solid var(--linie);
+}
+
+.mehr-liste > li {
+  border-bottom: 1px solid var(--linie);
+}
+
+.mehr-zeile,
+.mehr-stamm-name {
+  display: flex;
+  align-items: center;
+  gap: var(--abstand-3);
+  width: 100%;
+  min-height: 56px;
+  padding: var(--abstand-2) var(--seitenrand);
+  border: 0;
+  background: transparent;
+  color: var(--tinte);
+  text-align: left;
+  text-decoration: none;
+}
+
+.mehr-zeile > .symbol:last-child {
+  color: var(--tinte-2);
+}
+
+.mehr-symbol {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--flaeche-2);
+  color: var(--tinte);
+}
+
+.mehr-zeile-text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.mehr-zeile-titel {
+  margin: 0;
+  font-weight: 700;
+}
+
+/* Kategorien, Zahlungsarten, Filter: Name, Schalter, Reihenfolge in einer Zeile */
+.mehr-stamm {
+  display: flex;
+  align-items: center;
+  gap: var(--abstand-1);
+  padding-right: var(--abstand-2);
+}
+
+.mehr-stamm .mehr-stamm-name {
+  flex: 1;
+  min-width: 0;
+  padding-right: 0;
+}
+
+.mehr-stamm .mehr-schalter {
+  flex: none;
+  width: auto;
+}
+
+.mehr-stamm .mehr-schalter .mehr-schalter-text {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.mehr-stamm[data-aktiv='nein'] .mehr-zeile-titel {
+  color: var(--tinte-2);
+}
+
+.mehr-reihe {
+  display: flex;
+  flex-direction: column;
+}
+
+.mehr-reihe .symbolknopf {
+  min-height: 32px;
+  min-width: var(--treffer);
+}
+
+/* Schalter mit Satz */
+.mehr-schalter {
+  padding: var(--abstand-2) 0;
+}
+
+.mehr-schalter:disabled {
+  opacity: 0.55;
+}
+
+.mehr-schalter-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.mehr-schalter-name {
+  font-weight: 700;
+}
+
+.mehr-zusatz > li {
+  padding: 0 var(--seitenrand);
+}
+
+.mehr-zusatz > li[data-unter='ja'] {
+  padding-left: calc(var(--seitenrand) + var(--abstand-5));
+}
+
+.mehr-unterzeile {
+  margin: 0 0 var(--abstand-2);
+  padding-left: 0;
+  padding-right: 0;
+  min-height: var(--treffer);
+}
+
+.mehr-schalterliste {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--linie);
+}
+
+.mehr-schalterliste > .schalter {
+  border-bottom: 1px solid var(--linie);
+}
+
+.mehr-aktionen {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--abstand-2);
+}
+
+.mehr-aktionen .nebentext {
+  margin: 0;
+}
+
+.mehr-knoepfe {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--abstand-2);
+}
+
+.mehr-knoepfe > .knopf {
+  flex: 1 1 auto;
+}
+
+.mehr-meldung {
+  margin: 0;
+  padding: var(--abstand-2) var(--abstand-3);
+  border-radius: var(--rund-feld);
+  background: var(--flaeche-2);
+  font-size: var(--schrift-klein);
+  line-height: var(--zeile-klein);
+}
+
+.mehr-meldung[data-art='gut'] {
+  color: var(--gut);
+  background: var(--flaeche);
+}
+
+.mehr-meldung[data-art='fehler'] {
+  color: var(--fehler);
+  background: var(--flaeche);
+}
+
+.mehr-meldung[data-art='hinweis'] {
+  background: var(--warnung-fl);
+  color: var(--warnung-text);
+}
+
+.mehr-meldung-zeile {
+  display: flex;
+  align-items: center;
+  gap: var(--abstand-2);
+}
+
+.mehr-meldung-zeile .mehr-meldung {
+  flex: 1;
+}
+
+.mehr-formular {
+  display: flex;
+  flex-direction: column;
+  gap: var(--abstand-4);
+}
+
+/* Nicht gesendet */
+.mehr-fehler {
+  display: flex;
+  flex-direction: column;
+  gap: var(--abstand-2);
+  padding: var(--abstand-3) var(--seitenrand);
+}
+
+.mehr-fehler .nebentext {
+  margin: 0;
+}
+
+/* Aussehen */
+.mehr-themen {
+  display: flex;
+  flex-direction: column;
+  gap: var(--abstand-3);
+}
+
+.mehr-thema {
+  display: flex;
+  flex-direction: column;
+  gap: var(--abstand-1);
+}
+
+.mehr-thema > .nebentext {
+  margin: 0 var(--abstand-1);
+}
+
+/* Avatare: Raster 4 × 3 */
+.mehr-avatare {
+  display: flex;
+  flex-direction: column;
+  gap: var(--abstand-2);
+}
+
+.mehr-avatare-name {
+  margin: 0;
+  font-size: var(--schrift-mittel);
+  line-height: var(--zeile-mittel);
+}
+
+.mehr-avatare-name.betrag-a {
+  color: var(--a-text);
+}
+
+.mehr-avatare-name.betrag-b {
+  color: var(--b-text);
+}
+
+.mehr-avatar-raster {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--abstand-2);
+}
+
+.mehr-avatar-wahl {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--abstand-1);
+  min-height: 72px;
+  padding: var(--abstand-2) var(--abstand-1);
+  border: 2px solid transparent;
+  border-radius: var(--rund-feld);
+  background: transparent;
+  color: var(--tinte);
+}
+
+.mehr-avatar-wahl[aria-checked='true'] {
+  border-color: var(--tinte);
+}
+
+.mehr-avatar-text {
+  font-size: var(--schrift-klein);
+  line-height: var(--zeile-klein);
+  overflow-wrap: anywhere;
+}
+
+/* Über */
+.mehr-ueber {
+  display: flex;
+  align-items: center;
+  gap: var(--abstand-3);
+}
+
+.mehr-angaben {
+  margin: 0;
+  border-top: 1px solid var(--linie);
+}
+
+.mehr-angaben > div {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--abstand-3);
+  padding: var(--abstand-3) 0;
+  border-bottom: 1px solid var(--linie);
+}
+
+.mehr-angaben dt {
+  color: var(--tinte-2);
+}
+
+.mehr-angaben dd {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+}

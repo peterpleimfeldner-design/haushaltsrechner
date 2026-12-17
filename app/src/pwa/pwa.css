@@ -1,0 +1,7 @@
+/* Bänder unter dem Titel (Teil 3, „Überall gleich“). */
+.baender {
+  display: flex;
+  flex-direction: column;
+  gap: var(--abstand-2);
+  margin: 0 0 var(--abstand-3);
+}

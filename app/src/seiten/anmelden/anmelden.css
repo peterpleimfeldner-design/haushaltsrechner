@@ -1,0 +1,88 @@
+/* B0 Anmelden: Zeichen und Name oben, alles zum Antippen unten (Teil 3, 3.6). */
+.anmelden {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--abstand-7);
+  min-height: calc(100dvh - 2 * var(--abstand-4) - 80px);
+  padding-top: var(--abstand-7);
+}
+
+.anmelden-kopf {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--abstand-4);
+}
+
+.anmelden-kopf h1 {
+  margin: 0;
+  font-size: var(--schrift-gross);
+}
+
+.anmelden-satz {
+  margin: 0;
+  max-width: 22ch;
+  font-size: var(--schrift-mittel);
+  line-height: var(--zeile-mittel);
+}
+
+.anmelden-fuss {
+  display: flex;
+  flex-direction: column;
+  gap: var(--abstand-3);
+}
+
+.anmelden-google {
+  display: flex;
+  flex-direction: column;
+  gap: var(--abstand-2);
+  min-height: var(--hauptknopf-hoehe);
+}
+
+.anmelden-knopf {
+  min-height: 44px;
+}
+
+.anmelden-knopf[data-sichtbar='nein'] {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.anmelden-meldung {
+  display: flex;
+  flex-direction: column;
+  gap: var(--abstand-3);
+  margin: 0;
+}
+
+.anmelden-meldung p {
+  margin: 0;
+}
+
+.anmelden-meldung[data-art='kein_zugriff'],
+.anmelden-meldung[data-art='fehler'],
+.anmelden-meldung[data-art='vorfuehrung'] {
+  color: var(--fehler);
+}
+
+.anmelden-fuss > .nebentext,
+.anmelden-ansehen .nebentext {
+  margin: 0;
+}
+
+.anmelden-ansehen {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--abstand-1);
+  padding-top: var(--abstand-4);
+}
+
+.anmelden-ansehen .textknopf {
+  padding-left: 0;
+  font-size: var(--schrift-normal);
+}
