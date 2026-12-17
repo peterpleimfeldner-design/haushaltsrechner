@@ -17,3 +17,6 @@ testdaten/belege-privat/
 # Pläne mit Vornamen und lokalen Pfaden bleiben lokal (Befund B15, offene Frage 10)
 docs/
 .claude/
+
+# Deployment-ID für npm run bereitstellen (nur lokal)
+server/.bereitstellung.json

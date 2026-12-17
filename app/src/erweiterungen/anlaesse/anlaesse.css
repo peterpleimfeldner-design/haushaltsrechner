@@ -1,0 +1,145 @@
+/* Anlässe (Teil 3, 3.13): Liste ohne Karten, Seite mit großer Summe; nur Tokens. */
+.anlass-kopf {
+  display: flex;
+  align-items: center;
+  gap: var(--abstand-2);
+  margin-left: calc(-1 * var(--abstand-2));
+}
+
+.anlass-kopf h1 {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.anlass-kopf .symbolknopf {
+  color: var(--tinte);
+}
+
+.anlaesse,
+.anlass {
+  display: flex;
+  flex-direction: column;
+  gap: var(--abstand-3);
+}
+
+.anlaesse-satz,
+.anlass-neben {
+  margin: 0;
+}
+
+.anlass-liste,
+.anlass-bezahlt-mit,
+.anlass-eintraege {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.anlass-liste,
+.anlass-eintraege {
+  margin: 0 calc(-1 * var(--seitenrand));
+  border-top: 1px solid var(--linie);
+}
+
+.anlass-liste > li {
+  border-bottom: 1px solid var(--linie);
+}
+
+.anlass-zeile {
+  display: flex;
+  align-items: center;
+  gap: var(--abstand-3);
+  min-height: var(--treffer);
+  padding: var(--abstand-3) var(--seitenrand);
+  color: var(--tinte);
+  text-decoration: none;
+}
+
+.anlass-zeile:focus-visible {
+  outline: 2px solid var(--tinte);
+  outline-offset: -2px;
+}
+
+.anlass-zeile-text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.anlass-zeile-name {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.anlass-zeile-betrag,
+.anlass-betrag {
+  font-family: var(--schrift-zahl);
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.anlass-summe {
+  margin: 0;
+  font-family: var(--schrift-zahl);
+  font-size: var(--schrift-riesig);
+  line-height: var(--zeile-riesig);
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.anlass-abschnitt {
+  display: flex;
+  flex-direction: column;
+  gap: var(--abstand-2);
+  padding-top: var(--abstand-3);
+  border-top: 1px solid var(--linie);
+}
+
+.anlass-abschnitt h2,
+.anlass-unter {
+  margin: 0;
+  font-size: var(--schrift-mittel);
+  line-height: var(--zeile-mittel);
+}
+
+.anlass-unter {
+  margin-top: var(--abstand-2);
+}
+
+.anlass-abschnitt .nebentext {
+  margin: 0;
+}
+
+.anlass-bezahlt-mit > li {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--abstand-3);
+  padding: var(--abstand-1) 0;
+}
+
+.anlass-knoepfe {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--abstand-2);
+}
+
+.anlass-formular {
+  display: flex;
+  flex-direction: column;
+  gap: var(--abstand-3);
+}
+
+.anlass-schalter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--abstand-3);
+  width: 100%;
+  min-height: var(--treffer);
+  text-align: left;
+}

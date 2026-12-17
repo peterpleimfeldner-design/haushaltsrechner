@@ -1,0 +1,98 @@
+/* Fixkosten (Teil 3, 3.13) – nur Tokens. Laut ist nur die Monatssumme. */
+
+.fixkosten-seite {
+  display: flex;
+  flex-direction: column;
+  gap: var(--abstand-4);
+}
+
+.fixkosten-kopf {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--abstand-2);
+}
+
+.fixkosten-kopf h1 {
+  margin: 0;
+}
+
+.fixkosten {
+  display: flex;
+  flex-direction: column;
+  gap: var(--abstand-4);
+}
+
+.fixkosten p {
+  margin: 0;
+}
+
+.fixkosten-summen {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--abstand-2) var(--abstand-5, 24px);
+}
+
+.fixkosten-summe {
+  display: flex;
+  flex-direction: column;
+}
+
+.fixkosten-zahl {
+  font-family: var(--schrift-zahl);
+  font-size: var(--schrift-gross);
+  line-height: var(--zeile-gross);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.fixkosten-summe:first-child .fixkosten-zahl {
+  font-size: calc(var(--schrift-gross) * 1.25);
+}
+
+.fixkosten-summe-jahr .fixkosten-zahl {
+  font-weight: 700;
+}
+
+.fixkosten-anteile {
+  display: flex;
+  flex-direction: column;
+  gap: var(--abstand-1);
+}
+
+.fixkosten-liste {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--linie);
+}
+
+.fixkosten-zeile {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--abstand-3);
+  padding: var(--abstand-3) 0;
+  border-bottom: 1px solid var(--linie);
+}
+
+.fixkosten-mitte,
+.fixkosten-betraege {
+  display: flex;
+  flex-direction: column;
+}
+
+.fixkosten-name {
+  font-weight: 700;
+}
+
+.fixkosten-betraege {
+  align-items: flex-end;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.fixkosten-monat {
+  font-weight: 700;
+}

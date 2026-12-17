@@ -16,9 +16,11 @@
     "test": "vitest run",
     "test:beobachten": "vitest",
     "pruefe-typen": "tsc -p shared && tsc -p server && tsc -p app && tsc -p testdaten",
-    "build": "npm run pruefe-typen && npm run build -w server && npm run build -w app",
+    "build": "npm run pruefe-typen && npm run build -w server && npm run build -w app && vitest run --project sicherheit",
     "dev": "npm run dev -w app",
-    "testdaten": "node -e \"process.env.TESTDATEN_SCHREIBEN='1';require('child_process').execSync('npx vitest run --project testdaten',{stdio:'inherit'})\""
+    "testdaten": "node -e \"process.env.TESTDATEN_SCHREIBEN='1';require('child_process').execSync('npx vitest run --project testdaten',{stdio:'inherit'})\"",
+    "bereitstellen": "npm run bereitstellen -w server",
+    "bereitstellen:trocken": "npm run bereitstellen:trocken -w server"
   },
   "devDependencies": {
     "@types/node": "^24.0.0",
