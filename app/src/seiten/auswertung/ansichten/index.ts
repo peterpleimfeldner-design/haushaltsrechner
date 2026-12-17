@@ -28,3 +28,6 @@ export const ANSICHTEN: readonly AnsichtEintrag[] = [
 ];
 
 export { Haendler, Kategorien, Liste, Ueberblick, Verlauf };
+
+/** Koordination Welle 3: Form, die der Rahmen (3D, `../register.ts`) erwartet. */
+export const ansichten = ANSICHTEN.map((a) => ({ id: a.id, name: a.titel, ansicht: a.Komponente }));
