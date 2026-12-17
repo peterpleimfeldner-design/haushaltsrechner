@@ -1,4 +1,4 @@
-# Nur das Bündel und das Manifest werden hochgeladen.
+# Nur das Bündel und das Manifest werden hochgeladen (rootDir ist dist).
 **/**
-!dist/Code.js
 !appsscript.json
+!Code.js
