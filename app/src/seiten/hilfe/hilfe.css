@@ -1,0 +1,98 @@
+/* B8 Hilfe. Nur Tokens. Lesetext höchstens etwa 60 Zeichen breit. */
+
+.hilfe-kopf {
+  display: flex;
+  align-items: center;
+  gap: var(--abstand-2);
+  margin-bottom: var(--abstand-4);
+}
+
+.hilfe-titel {
+  margin: 0;
+}
+
+.hilfe-zurueck {
+  display: inline-grid;
+  place-items: center;
+  min-width: var(--treffer);
+  min-height: var(--treffer);
+  color: inherit;
+  border-radius: var(--rund-feld);
+}
+
+.hilfe-zurueck:focus-visible,
+.hilfe-eintrag:focus-visible {
+  outline: 2px solid var(--tinte);
+  outline-offset: 2px;
+}
+
+.hilfe-tour {
+  display: flex;
+  flex-direction: column;
+  gap: var(--abstand-2);
+  margin-bottom: var(--abstand-5);
+}
+
+.hilfe-liste {
+  list-style: none;
+  margin: 0 0 var(--abstand-5);
+  padding: 0;
+  border-top: 1px solid var(--linie);
+}
+
+.hilfe-liste li {
+  border-bottom: 1px solid var(--linie);
+}
+
+.hilfe-eintrag {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--abstand-3);
+  min-height: var(--treffer);
+  padding: var(--abstand-3) var(--abstand-1);
+  color: inherit;
+  text-decoration: none;
+}
+
+.hilfe-text {
+  max-width: 60ch;
+  margin-bottom: var(--abstand-5);
+}
+
+.hilfe-text p {
+  margin: 0 0 var(--abstand-3);
+}
+
+.hilfe-hinweis {
+  margin-top: var(--abstand-2);
+  color: var(--tinte-2);
+}
+
+.hilfe-tipps {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--abstand-2);
+}
+
+.hilfe-schalter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--abstand-3);
+  align-self: stretch;
+  min-height: var(--treffer);
+}
+
+.hilfe-schalter input {
+  width: 24px;
+  height: 24px;
+  accent-color: var(--tinte);
+}
+
+.hilfe-blatt-knoepfe {
+  display: flex;
+  flex-direction: column;
+  gap: var(--abstand-2);
+}
