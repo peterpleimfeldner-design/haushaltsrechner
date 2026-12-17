@@ -75,6 +75,14 @@ describe('K8 sync', () => {
     expect(antwort.einstellungen).toEqual({ ...EINSTELLUNGEN_STANDARD, funktion_budget: 'an' });
   });
 
+  it('ein von Hand verstellter, ungültiger Wert im Blatt Einstellungen fällt auf den Standard zurück', () => {
+    const u = umgebungMitStart();
+    const zeilen = u.tabellen.daten.get('Einstellungen')!;
+    zeilen.find((z) => z.schluessel === 'funktion_budget')!.wert = 'vielleicht';
+    zeilen.find((z) => z.schluessel === 'erinnerung_tag')!.wert = '31';
+    expect(sync(kontext(u), { seit_rev: 0 }).einstellungen).toEqual(EINSTELLUNGEN_STANDARD);
+  });
+
   it('nur Neueres bei seit_rev; Einstellungen trotzdem vollständig', () => {
     const u = umgebungMitStart();
     lege(u);

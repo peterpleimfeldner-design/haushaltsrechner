@@ -17,8 +17,8 @@ import type {
   Wunsch,
   Zahlungsart,
 } from '@haushalt/shared/typen';
-import { EINSTELLUNGEN_STANDARD } from '@haushalt/shared/typen';
 import { buchungslauf } from '../buchungslauf';
+import { einstellungenAus } from './einstellungen_speichern';
 import { aktuelleRev, liesBlatt } from '../tabellenzugriff';
 import { META, SPALTEN, type AktionsKontext, type BlattName, type Tabellen } from '../umgebung';
 import { fuerAntwort, liesEintraege, liesZeilenAls, ohneOpId, personAus, ungueltig } from './eintrag_speichern';
@@ -54,13 +54,9 @@ function zeilen<T>(tabellen: Tabellen, blatt: BlattName, seit: number): T[] {
     .map((z) => ohneOpId(z) as T);
 }
 
+/** Nur bekannte Schlüssel mit gültigen Werten; alles andere fällt auf den Standard zurück (wie `einstellungen_speichern`). */
 function einstellungen(tabellen: Tabellen): Einstellungen {
-  const werte: Record<string, string> = { ...EINSTELLUNGEN_STANDARD };
-  for (const z of liesBlatt(tabellen, 'Einstellungen')) {
-    const s = String(z['schluessel'] ?? '');
-    if (Object.prototype.hasOwnProperty.call(EINSTELLUNGEN_STANDARD, s)) werte[s] = String(z['wert'] ?? '');
-  }
-  return werte as Einstellungen;
+  return einstellungenAus(liesBlatt(tabellen, 'Einstellungen'));
 }
 
 export function sync(kontext: AktionsKontext, daten: Anfrage['sync']): Antwort['sync'] {
