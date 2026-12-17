@@ -1,0 +1,47 @@
+/* Theme „Schiefer und Kupfer“. Die leise Fassung: Schiefergrau, Blaugrau und Kupfer, breite Ziffern.
+   Werte aus Teil 3, 3.3; verbindlich ist der Kontrast-Test app/test/kontrast.test.ts. */
+[data-thema='schiefer'][data-modus='hell'] {
+  --grund: #eff0f1;
+  --flaeche: #fafafa;
+  --flaeche-2: #e2e4e6;
+  --tinte: #22262b;
+  --tinte-2: #5b626b;
+  --linie: #cdd1d6;
+  --a: #4a6a8a;
+  --a-text: #3d5b79;
+  --a-zart: #e1e8ef;
+  --auf-a: #ffffff;
+  --b: #a85c26;
+  --b-text: #87481b;
+  --b-zart: #f4e6da;
+  --auf-b: #ffffff;
+  --gut: #2f7556;
+  --fehler: #a8322a;
+  --warnung-fl: #f6edbe;
+  --warnung-text: #554300;
+  --schrift-zahl: 'HR Archivo Breit', 'HR Archivo', system-ui, sans-serif;
+  --schrift-text: 'HR Archivo', system-ui, sans-serif;
+}
+
+[data-thema='schiefer'][data-modus='dunkel'] {
+  --grund: #15181b;
+  --flaeche: #1e2226;
+  --flaeche-2: #2a2f35;
+  --tinte: #eceef0;
+  --tinte-2: #a5acb4;
+  --linie: #3a4149;
+  --a: #8faecb;
+  --a-text: #a9c3db;
+  --a-zart: #223242;
+  --auf-a: #15181b;
+  --b: #d9935e;
+  --b-text: #e8ae82;
+  --b-zart: #44301f;
+  --auf-b: #15181b;
+  --gut: #6cc7a0;
+  --fehler: #ff9288;
+  --warnung-fl: #453c12;
+  --warnung-text: #f5e08a;
+  --schrift-zahl: 'HR Archivo Breit', 'HR Archivo', system-ui, sans-serif;
+  --schrift-text: 'HR Archivo', system-ui, sans-serif;
+}

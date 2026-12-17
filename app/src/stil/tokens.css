@@ -3,14 +3,18 @@
  * Die Farben setzt je Theme und Modus `themes/<thema>.css` am Element <html>.
  * Nach Welle 0 ändert die Namen nur die Koordination; Werte dürfen die Bau-Agenten anpassen.
  */
+@import './schriften.css';
 @import './themes/enzian.css';
+@import './themes/petrol.css';
+@import './themes/schiefer.css';
+@import './themes/kobalt.css';
 
 :root {
   /* Farben (Werte aus themes/*.css). Liste der Namen zur Übersicht:
      --grund --flaeche --flaeche-2 --tinte --tinte-2 --linie
      --a --a-text --a-zart --auf-a --b --b-text --b-zart --auf-b
      --gut --fehler --warnung-fl --warnung-text
-     Schriften je Theme: --schrift-zahl --schrift-text */
+     Schriften je Theme: --schrift-zahl (Beträge, Überschriften) --schrift-text (Lesetext) */
 
   /* Abgeleitete Tonstufen für gestapelte Balken (bewusst ohne Buntfarben). */
   --stufe-1: color-mix(in srgb, var(--tinte) 88%, var(--flaeche));
@@ -19,9 +23,8 @@
   --stufe-4: color-mix(in srgb, var(--tinte) 30%, var(--flaeche));
   --stufe-5: color-mix(in srgb, var(--tinte) 18%, var(--flaeche));
 
-  /* Ersatzschriften, bis Agent 1I die Schriften des Themes einbindet. */
-  --schrift-zahl: system-ui, sans-serif;
-  --schrift-text: system-ui, sans-serif;
+  /* Schriften setzt jedes Theme selbst (--schrift-zahl, --schrift-text), siehe themes/*.css
+     und schriften.css. Ohne data-thema gilt Enzian hell (:root in themes/enzian.css). */
 
   /* Schriftgrade (Größe / Zeilenhöhe). */
   --schrift-riesig: 3.5rem;
@@ -76,4 +79,13 @@
   --dauer-zaehlen: 0ms;
   --dauer-haekchen: 0ms;
   --dauer-feier: 0ms;
+}
+
+/* Bedienelemente des Browsers (Bildlaufleiste, Formularfelder) passend zum wirksamen Modus. */
+[data-modus='hell'] {
+  color-scheme: light;
+}
+
+[data-modus='dunkel'] {
+  color-scheme: dark;
 }

@@ -1,5 +1,5 @@
-/* Theme „Enzian und Marille“ (Teil 3, 3.3). Richtwerte; verbindlich ist der Kontrast-Test (Agent 1I).
-   Welle 0 legt nur dieses Theme an, damit die Hülle Farben hat; die drei anderen folgen in Welle 1. */
+/* Theme „Enzian und Marille“ (Standard). Kühles, helles Papier, klares Enzianblau, reife Marille.
+   Werte aus Teil 3, 3.3; verbindlich ist der Kontrast-Test app/test/kontrast.test.ts. */
 :root,
 [data-thema='enzian'][data-modus='hell'] {
   --grund: #f4f6f8;
@@ -20,6 +20,8 @@
   --fehler: #b3261e;
   --warnung-fl: #fff1b8;
   --warnung-text: #5c4400;
+  --schrift-zahl: 'HR Bricolage', 'HR Atkinson', system-ui, sans-serif;
+  --schrift-text: 'HR Atkinson', system-ui, sans-serif;
 }
 
 [data-thema='enzian'][data-modus='dunkel'] {
@@ -41,4 +43,6 @@
   --fehler: #ff8a80;
   --warnung-fl: #4a3f12;
   --warnung-text: #ffe58a;
+  --schrift-zahl: 'HR Bricolage', 'HR Atkinson', system-ui, sans-serif;
+  --schrift-text: 'HR Atkinson', system-ui, sans-serif;
 }
