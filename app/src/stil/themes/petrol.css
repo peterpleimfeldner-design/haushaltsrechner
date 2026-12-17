@@ -1,0 +1,49 @@
+/* Theme „Petrol und Honig“. Das Kassabuch am Küchentisch: mattes Papier, dunkles Petrol, Honiggelb.
+   Gelb gehört Sabine, der Hinweisgrund ist deshalb kühl. Ziffern kommen aus Source Sans 3, weil
+   Fraunces keine gleich breiten Ziffern hat (Teil 3, 3.4; Gesicht „HR Ziffern Petrol“ in schriften.css).
+   Werte aus Teil 3, 3.3; verbindlich ist der Kontrast-Test app/test/kontrast.test.ts. */
+[data-thema='petrol'][data-modus='hell'] {
+  --grund: #f3f2ee;
+  --flaeche: #fcfbf8;
+  --flaeche-2: #e8e6df;
+  --tinte: #1e2422;
+  --tinte-2: #5a625e;
+  --linie: #d6d3ca;
+  --a: #0e6f78;
+  --a-text: #0b5f67;
+  --a-zart: #dceeef;
+  --auf-a: #ffffff;
+  --b: #b67c00;
+  --b-text: #765000;
+  --b-zart: #f8ebcb;
+  --auf-b: #161b19;
+  --gut: #1f7a4d;
+  --fehler: #b3261e;
+  --warnung-fl: #e6e9f5;
+  --warnung-text: #27305e;
+  --schrift-zahl: 'HR Ziffern Petrol', 'HR Fraunces', Georgia, serif;
+  --schrift-text: 'HR Source Sans', system-ui, sans-serif;
+}
+
+[data-thema='petrol'][data-modus='dunkel'] {
+  --grund: #121615;
+  --flaeche: #1b211f;
+  --flaeche-2: #27302d;
+  --tinte: #eef1ee;
+  --tinte-2: #a6b0ab;
+  --linie: #36423e;
+  --a: #4fc1cb;
+  --a-text: #7ad3db;
+  --a-zart: #12383c;
+  --auf-a: #121615;
+  --b: #e5b040;
+  --b-text: #f0c467;
+  --b-zart: #45360f;
+  --auf-b: #121615;
+  --gut: #62cc9a;
+  --fehler: #ff8a80;
+  --warnung-fl: #2a2f52;
+  --warnung-text: #c9d0ff;
+  --schrift-zahl: 'HR Ziffern Petrol', 'HR Fraunces', Georgia, serif;
+  --schrift-text: 'HR Source Sans', system-ui, sans-serif;
+}

@@ -1,25 +1,140 @@
 /**
  * Einzige Stelle für Bewegung und Haptik (Teil 3, 3.5). Kein Bildschirm ruft `startViewTransition`
- * oder `vibrate` direkt auf (Test BW5). Welle 1, Agent 1I.
+ * oder `vibrate` direkt auf (Test BW5). So gibt es genau eine Stelle zum Abschalten und zum Testen.
  */
-import { nichtUmgesetzt } from '@haushalt/shared/nicht-umgesetzt';
+import { beobachteEinstellungen, leseEinstellungen } from '../einstellungen/index';
+
+const ABFRAGE_WENIG_BEWEGUNG = '(prefers-reduced-motion: reduce)';
+
+/** Dauer des Hochzählens (M3), gleich `--dauer-zaehlen`. */
+export const DAUER_ZAEHLEN_MS = 500;
+
+function medium(abfrage: string): MediaQueryList | null {
+  return typeof matchMedia === 'function' ? matchMedia(abfrage) : null;
+}
 
 /** Falsch bei `prefers-reduced-motion` oder der Einstellung „Bewegung reduzieren“. */
 export function bewegungErlaubt(): boolean {
-  return nichtUmgesetzt('bewegungErlaubt');
+  if (medium(ABFRAGE_WENIG_BEWEGUNG)?.matches) return false;
+  return !leseEinstellungen().bewegung_reduzieren;
 }
 
-/** Läuft von `von` nach `bis` (M3) und ruft `schritt` je Bild; ohne Bewegung sofort mit dem Endwert. Liefert eine Abbruchfunktion. */
-export function zaehleHoch(_von: number, _bis: number, _schritt: (wert: number) => void, _dauer_ms?: number): () => void {
-  return nichtUmgesetzt('zaehleHoch');
+/** Wünscht das Handy selbst wenig Bewegung? (Für den Satz unter „Mehr → Darstellung“.) */
+export function handyWillWenigBewegung(): boolean {
+  return medium(ABFRAGE_WENIG_BEWEGUNG)?.matches === true;
 }
 
-/** Führt `aenderung` genau einmal aus, mit View Transition, wenn vorhanden und erlaubt (M4). */
-export function uebergang(_aenderung: () => void): Promise<void> {
-  return nichtUmgesetzt('uebergang');
+/** Setzt `data-bewegung="an"` oder `"aus"` am `<html>`; die Dauer-Tokens hängen daran. */
+export function wendeBewegungAn(): void {
+  if (typeof document === 'undefined') return;
+  document.documentElement.setAttribute('data-bewegung', bewegungErlaubt() ? 'an' : 'aus');
 }
 
-/** Kurzes Vibrieren (M5): `speichern` = 12 ms, `abschliessen` = [12, 60, 12]. */
-export function haptik(_art: 'speichern' | 'abschliessen'): void {
-  nichtUmgesetzt('haptik');
+/**
+ * Wendet die Bewegung an und folgt danach dem Handy und den Einstellungen.
+ * Liefert eine Funktion zum Beenden.
+ */
+export function starteBewegung(): () => void {
+  wendeBewegungAn();
+  const mq = medium(ABFRAGE_WENIG_BEWEGUNG);
+  const folge = (): void => wendeBewegungAn();
+  mq?.addEventListener?.('change', folge);
+  const stoppEinstellungen = beobachteEinstellungen(folge);
+  return () => {
+    mq?.removeEventListener?.('change', folge);
+    stoppEinstellungen();
+  };
+}
+
+const BILD_MS = 1000 / 60;
+
+/** „Am Ende langsamer“: kubisches Ausklingen. */
+function ausklingen(t: number): number {
+  return 1 - (1 - t) ** 3;
+}
+
+/**
+ * Läuft von `von` nach `bis` (M3) und ruft `schritt` je Bild mit ganzen Zahlen (Cent); der letzte
+ * Aufruf ist genau `bis`. Ohne Bewegung oder bei gleichem Wert kommt sofort nur der Endwert.
+ * `ansage` bekommt sofort und genau einmal den Endwert, für eine `aria-live`-Zone: Vorleseprogramme
+ * hören nie die Zwischenwerte. Liefert eine Abbruchfunktion.
+ */
+export function zaehleHoch(
+  von: number,
+  bis: number,
+  schritt: (wert: number) => void,
+  dauer_ms: number = DAUER_ZAEHLEN_MS,
+  ansage?: (endwert: number) => void,
+): () => void {
+  ansage?.(bis);
+  if (von === bis || dauer_ms <= 0 || !bewegungErlaubt() || typeof requestAnimationFrame !== 'function') {
+    schritt(bis);
+    return () => undefined;
+  }
+  let start: number | null = null;
+  let kennung: number | null = null;
+  const bild = (jetzt: number): void => {
+    // Das erste gezeichnete Bild zeigt schon einen Schritt (ein Bild ≈ 16 ms).
+    if (start === null) start = jetzt - BILD_MS;
+    const t = Math.min(1, (jetzt - start) / dauer_ms);
+    if (t >= 1) {
+      kennung = null;
+      schritt(bis);
+      return;
+    }
+    schritt(Math.round(von + (bis - von) * ausklingen(t)));
+    kennung = requestAnimationFrame(bild);
+  };
+  kennung = requestAnimationFrame(bild);
+  return () => {
+    if (kennung !== null) cancelAnimationFrame(kennung);
+    kennung = null;
+  };
+}
+
+interface MitViewTransition {
+  startViewTransition?: (aenderung: () => void) => { updateCallbackDone: Promise<void> };
+}
+
+/**
+ * Führt `aenderung` genau einmal aus (M4), mit View Transition, wenn vorhanden und erlaubt.
+ * Das Versprechen erfüllt sich, sobald die Änderung geschehen ist, nicht erst nach dem Überblenden;
+ * so verzögert der Übergang keine Eingabe.
+ */
+export async function uebergang(aenderung: () => void): Promise<void> {
+  let erledigt = false;
+  const einmal = (): void => {
+    if (erledigt) return;
+    erledigt = true;
+    aenderung();
+  };
+  const doc = typeof document === 'undefined' ? undefined : (document as unknown as MitViewTransition);
+  if (!doc?.startViewTransition || !bewegungErlaubt()) {
+    einmal();
+    return;
+  }
+  try {
+    const vt = doc.startViewTransition.call(document, einmal);
+    await vt.updateCallbackDone;
+  } catch (fehler) {
+    // Läuft schon ein Übergang oder lehnt der Browser ab: Änderung ohne Übergang.
+    if (erledigt) throw fehler;
+    einmal();
+  }
+}
+
+const MUSTER: Record<'speichern' | 'abschliessen', number | number[]> = {
+  speichern: 12,
+  abschliessen: [12, 60, 12],
+};
+
+/** Kurzes Vibrieren (M5): `speichern` = 12 ms, `abschliessen` = [12, 60, 12]. Fehlt die Funktion, passiert nichts. */
+export function haptik(art: 'speichern' | 'abschliessen'): void {
+  if (typeof navigator === 'undefined' || typeof navigator.vibrate !== 'function') return;
+  if (!bewegungErlaubt()) return;
+  try {
+    navigator.vibrate(MUSTER[art]);
+  } catch {
+    // Manche Browser verweigern das Vibrieren ohne vorherige Berührung; das ist kein Fehler.
+  }
 }
