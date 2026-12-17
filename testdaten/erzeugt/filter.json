@@ -1,0 +1,46 @@
+[
+  {
+    "id": "f-monat",
+    "name": "Dieser Monat",
+    "definition": "{\"zeitraum\":{\"art\":\"relativ\",\"was\":\"dieser_monat\"},\"kategorien\":[],\"bezahlt_von\":null,\"zahlungsarten\":[],\"haendler\":[],\"anlaesse\":[],\"text\":\"\",\"status\":\"alle\",\"betrag_von_cent\":null,\"betrag_bis_cent\":null,\"erfasst_von\":null,\"nur_mit_foto\":false,\"geloeschte_zeigen\":false}",
+    "ansicht": "ueberblick",
+    "reihenfolge": 1,
+    "geloescht": false,
+    "geaendert_von": "A",
+    "geaendert_am": "2026-06-01T08:00:00Z",
+    "rev": 1
+  },
+  {
+    "id": "f-lebensmittel-jahr",
+    "name": "Lebensmittel dieses Jahr",
+    "definition": "{\"zeitraum\":{\"art\":\"relativ\",\"was\":\"dieses_jahr\"},\"kategorien\":[\"lebensmittel\"],\"bezahlt_von\":null,\"zahlungsarten\":[],\"haendler\":[],\"anlaesse\":[],\"text\":\"\",\"status\":\"alle\",\"betrag_von_cent\":null,\"betrag_bis_cent\":null,\"erfasst_von\":null,\"nur_mit_foto\":false,\"geloeschte_zeigen\":false}",
+    "ansicht": "verlauf",
+    "reihenfolge": 2,
+    "geloescht": false,
+    "geaendert_von": "A",
+    "geaendert_am": "2026-06-01T08:00:00Z",
+    "rev": 2
+  },
+  {
+    "id": "f-pluxee-jahr",
+    "name": "Mit Pluxee bezahlt, dieses Jahr",
+    "definition": "{\"zeitraum\":{\"art\":\"relativ\",\"was\":\"dieses_jahr\"},\"kategorien\":[],\"bezahlt_von\":null,\"zahlungsarten\":[\"pluxee\"],\"haendler\":[],\"anlaesse\":[],\"text\":\"\",\"status\":\"alle\",\"betrag_von_cent\":null,\"betrag_bis_cent\":null,\"erfasst_von\":null,\"nur_mit_foto\":false,\"geloeschte_zeigen\":false}",
+    "ansicht": "liste",
+    "reihenfolge": 3,
+    "geloescht": false,
+    "geaendert_von": "A",
+    "geaendert_am": "2026-06-01T08:00:00Z",
+    "rev": 3
+  },
+  {
+    "id": "f-geloescht-test",
+    "name": "Tanken im Sommer",
+    "definition": "{\"zeitraum\":{\"art\":\"quartal\",\"jahr\":2026,\"quartal\":3},\"kategorien\":[\"tanken\"],\"bezahlt_von\":null,\"zahlungsarten\":[],\"haendler\":[],\"anlaesse\":[],\"text\":\"\",\"status\":\"alle\",\"betrag_von_cent\":null,\"betrag_bis_cent\":null,\"erfasst_von\":null,\"nur_mit_foto\":false,\"geloeschte_zeigen\":false}",
+    "ansicht": "liste",
+    "reihenfolge": 4,
+    "geloescht": true,
+    "geaendert_von": "A",
+    "geaendert_am": "2026-06-01T08:00:00Z",
+    "rev": 4
+  }
+]

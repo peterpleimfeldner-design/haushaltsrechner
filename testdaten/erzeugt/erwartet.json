@@ -1,0 +1,7345 @@
+{
+  "hinweis": "Erzeugt von testdaten/src/erwartet.ts aus der zweiten Rechnung (Teil 4, 4.3). Nicht von Hand ändern. Grundlage sind die Einträge, wie der Server sie liefert (leere Zahlungsart = konto). Im Streitfall entscheidet kontrollsatz.json.",
+  "heute": "2026-12-01",
+  "eintraege": {
+    "s20a": {
+      "anteil_a_cent": 1675,
+      "anteil_b_cent": 1675,
+      "saldo_beitrag": -1675
+    },
+    "z2025-001": {
+      "anteil_a_cent": 3575,
+      "anteil_b_cent": 3574,
+      "saldo_beitrag": 3574
+    },
+    "z2025-002": {
+      "anteil_a_cent": 6834,
+      "anteil_b_cent": 6835,
+      "saldo_beitrag": -6834
+    },
+    "z2025-003": {
+      "anteil_a_cent": 4183,
+      "anteil_b_cent": 4183,
+      "saldo_beitrag": 4183
+    },
+    "z2025-004": {
+      "anteil_a_cent": 779,
+      "anteil_b_cent": 778,
+      "saldo_beitrag": 778
+    },
+    "z2025-005": {
+      "anteil_a_cent": 2333,
+      "anteil_b_cent": 4666,
+      "saldo_beitrag": -2333
+    },
+    "z2025-006": {
+      "anteil_a_cent": 1316,
+      "anteil_b_cent": 1316,
+      "saldo_beitrag": -1316
+    },
+    "z2025-007": {
+      "anteil_a_cent": 563,
+      "anteil_b_cent": 1127,
+      "saldo_beitrag": -563
+    },
+    "z2025-008": {
+      "anteil_a_cent": 2353,
+      "anteil_b_cent": 4704,
+      "saldo_beitrag": 4704
+    },
+    "z2025-009": {
+      "anteil_a_cent": 3804,
+      "anteil_b_cent": 0,
+      "saldo_beitrag": -3804
+    },
+    "z2025-010": {
+      "anteil_a_cent": 2414,
+      "anteil_b_cent": 2413,
+      "saldo_beitrag": 2413
+    },
+    "z2025-011": {
+      "anteil_a_cent": 4490,
+      "anteil_b_cent": 2244,
+      "saldo_beitrag": 2244
+    },
+    "z2025-012": {
+      "anteil_a_cent": 550,
+      "anteil_b_cent": 549,
+      "saldo_beitrag": 549
+    },
+    "z2025-013": {
+      "anteil_a_cent": 2745,
+      "anteil_b_cent": 2745,
+      "saldo_beitrag": -2745
+    },
+    "z2025-014": {
+      "anteil_a_cent": 1857,
+      "anteil_b_cent": 1856,
+      "saldo_beitrag": 1856
+    },
+    "z2025-015": {
+      "anteil_a_cent": 297,
+      "anteil_b_cent": 298,
+      "saldo_beitrag": -297
+    },
+    "z2025-016": {
+      "anteil_a_cent": 999,
+      "anteil_b_cent": 999,
+      "saldo_beitrag": 999
+    },
+    "z2025-017": {
+      "anteil_a_cent": 2089,
+      "anteil_b_cent": 2089,
+      "saldo_beitrag": -2089
+    },
+    "z2025-018": {
+      "anteil_a_cent": 3150,
+      "anteil_b_cent": 3149,
+      "saldo_beitrag": 3149
+    },
+    "z2025-019": {
+      "anteil_a_cent": 313,
+      "anteil_b_cent": 627,
+      "saldo_beitrag": -313
+    },
+    "z2025-020": {
+      "anteil_a_cent": 6175,
+      "anteil_b_cent": 6174,
+      "saldo_beitrag": 6174
+    },
+    "z2025-021": {
+      "anteil_a_cent": 549,
+      "anteil_b_cent": 549,
+      "saldo_beitrag": -549
+    },
+    "z2025-022": {
+      "anteil_a_cent": 1888,
+      "anteil_b_cent": 1887,
+      "saldo_beitrag": 1887
+    },
+    "z2025-023": {
+      "anteil_a_cent": 2708,
+      "anteil_b_cent": 2709,
+      "saldo_beitrag": -2708
+    },
+    "z2025-024": {
+      "anteil_a_cent": 2317,
+      "anteil_b_cent": 4632,
+      "saldo_beitrag": 4632
+    },
+    "z2025-025": {
+      "anteil_a_cent": 3741,
+      "anteil_b_cent": 3741,
+      "saldo_beitrag": 3741
+    },
+    "z2025-026": {
+      "anteil_a_cent": 1584,
+      "anteil_b_cent": 1583,
+      "saldo_beitrag": 1583
+    },
+    "z2025-027": {
+      "anteil_a_cent": 5060,
+      "anteil_b_cent": 2530,
+      "saldo_beitrag": 2530
+    },
+    "z2025-028": {
+      "anteil_a_cent": 241,
+      "anteil_b_cent": 241,
+      "saldo_beitrag": -241
+    },
+    "z2025-029": {
+      "anteil_a_cent": 2338,
+      "anteil_b_cent": 2338,
+      "saldo_beitrag": 2338
+    },
+    "z2025-030": {
+      "anteil_a_cent": 1395,
+      "anteil_b_cent": 1395,
+      "saldo_beitrag": 1395
+    },
+    "z2025-031": {
+      "anteil_a_cent": 1176,
+      "anteil_b_cent": 1176,
+      "saldo_beitrag": -1176
+    },
+    "z2025-032": {
+      "anteil_a_cent": 3701,
+      "anteil_b_cent": 3701,
+      "saldo_beitrag": -3701
+    },
+    "z2025-033": {
+      "anteil_a_cent": 0,
+      "anteil_b_cent": 9089,
+      "saldo_beitrag": 9089
+    },
+    "z2025-034": {
+      "anteil_a_cent": 7228,
+      "anteil_b_cent": 3614,
+      "saldo_beitrag": 3614
+    },
+    "z2025-035": {
+      "anteil_a_cent": 6838,
+      "anteil_b_cent": 0,
+      "saldo_beitrag": -6838
+    },
+    "z2025-036": {
+      "anteil_a_cent": 2992,
+      "anteil_b_cent": 2992,
+      "saldo_beitrag": 2992
+    },
+    "z2025-037": {
+      "anteil_a_cent": 3509,
+      "anteil_b_cent": 3509,
+      "saldo_beitrag": 3509
+    },
+    "z2025-038": {
+      "anteil_a_cent": 149,
+      "anteil_b_cent": 150,
+      "saldo_beitrag": -149
+    },
+    "z2025-039": {
+      "anteil_a_cent": 1526,
+      "anteil_b_cent": 1527,
+      "saldo_beitrag": -1526
+    },
+    "z2025-040": {
+      "anteil_a_cent": 4183,
+      "anteil_b_cent": 4183,
+      "saldo_beitrag": 4183
+    },
+    "z2025-041": {
+      "anteil_a_cent": 2945,
+      "anteil_b_cent": 2945,
+      "saldo_beitrag": 2945
+    },
+    "z2025-042": {
+      "anteil_a_cent": 0,
+      "anteil_b_cent": 83649,
+      "saldo_beitrag": 0
+    },
+    "z2025-043": {
+      "anteil_a_cent": 3645,
+      "anteil_b_cent": 3645,
+      "saldo_beitrag": 3645
+    },
+    "z2025-044": {
+      "anteil_a_cent": 8195,
+      "anteil_b_cent": 8195,
+      "saldo_beitrag": -8195
+    },
+    "z2025-045": {
+      "anteil_a_cent": 2096,
+      "anteil_b_cent": 2096,
+      "saldo_beitrag": 2096
+    },
+    "z2025-046": {
+      "anteil_a_cent": 2004,
+      "anteil_b_cent": 2004,
+      "saldo_beitrag": 2004
+    },
+    "z2025-047": {
+      "anteil_a_cent": 5663,
+      "anteil_b_cent": 5663,
+      "saldo_beitrag": 5663
+    },
+    "z2025-048": {
+      "anteil_a_cent": 2925,
+      "anteil_b_cent": 2924,
+      "saldo_beitrag": 2924
+    },
+    "z2025-049": {
+      "anteil_a_cent": 1249,
+      "anteil_b_cent": 2500,
+      "saldo_beitrag": -1249
+    },
+    "z2025-050": {
+      "anteil_a_cent": 1504,
+      "anteil_b_cent": 1002,
+      "saldo_beitrag": 1002
+    },
+    "z2025-051": {
+      "anteil_a_cent": 2993,
+      "anteil_b_cent": 2992,
+      "saldo_beitrag": 2992
+    },
+    "z2025-052": {
+      "anteil_a_cent": 1195,
+      "anteil_b_cent": 1195,
+      "saldo_beitrag": 1195
+    },
+    "z2025-053": {
+      "anteil_a_cent": 2927,
+      "anteil_b_cent": 1463,
+      "saldo_beitrag": 1463
+    },
+    "z2025-054": {
+      "anteil_a_cent": 2600,
+      "anteil_b_cent": 1299,
+      "saldo_beitrag": 1299
+    },
+    "z2025-055": {
+      "anteil_a_cent": 1214,
+      "anteil_b_cent": 1213,
+      "saldo_beitrag": 1213
+    },
+    "z2025-056": {
+      "anteil_a_cent": 2500,
+      "anteil_b_cent": 4999,
+      "saldo_beitrag": 4999
+    },
+    "z2025-057": {
+      "anteil_a_cent": 0,
+      "anteil_b_cent": 3399,
+      "saldo_beitrag": 3399
+    },
+    "z2025-058": {
+      "anteil_a_cent": 49045,
+      "anteil_b_cent": 49045,
+      "saldo_beitrag": -49045
+    },
+    "z2025-059": {
+      "anteil_a_cent": 34121,
+      "anteil_b_cent": 0,
+      "saldo_beitrag": 0
+    },
+    "z2025-060": {
+      "anteil_a_cent": 10650,
+      "anteil_b_cent": 10649,
+      "saldo_beitrag": 10649
+    },
+    "z2025-061": {
+      "anteil_a_cent": 1953,
+      "anteil_b_cent": 1953,
+      "saldo_beitrag": 1953
+    },
+    "z2025-062": {
+      "anteil_a_cent": 6193,
+      "anteil_b_cent": 3097,
+      "saldo_beitrag": -6193
+    },
+    "z2025-063": {
+      "anteil_a_cent": 2502,
+      "anteil_b_cent": 2502,
+      "saldo_beitrag": 2502
+    },
+    "z2025-064": {
+      "anteil_a_cent": 3193,
+      "anteil_b_cent": 1597,
+      "saldo_beitrag": -3193
+    },
+    "z2025-065": {
+      "anteil_a_cent": 5520,
+      "anteil_b_cent": 0,
+      "saldo_beitrag": 0
+    },
+    "z2025-066": {
+      "anteil_a_cent": 70566,
+      "anteil_b_cent": 35283,
+      "saldo_beitrag": 35283
+    },
+    "z2025-067": {
+      "anteil_a_cent": 2718,
+      "anteil_b_cent": 2718,
+      "saldo_beitrag": 2718
+    },
+    "z2025-068": {
+      "anteil_a_cent": 5132,
+      "anteil_b_cent": 5132,
+      "saldo_beitrag": -5132
+    },
+    "z2025-069": {
+      "anteil_a_cent": 3229,
+      "anteil_b_cent": 3229,
+      "saldo_beitrag": -3229
+    },
+    "z2025-070": {
+      "anteil_a_cent": 2862,
+      "anteil_b_cent": 2861,
+      "saldo_beitrag": 2861
+    },
+    "z2025-071": {
+      "anteil_a_cent": 1003,
+      "anteil_b_cent": 1003,
+      "saldo_beitrag": 1003
+    },
+    "z2025-072": {
+      "anteil_a_cent": 2995,
+      "anteil_b_cent": 2995,
+      "saldo_beitrag": 2995
+    },
+    "z2025-073": {
+      "anteil_a_cent": 1879,
+      "anteil_b_cent": 1879,
+      "saldo_beitrag": 1879
+    },
+    "z2025-074": {
+      "anteil_a_cent": 4183,
+      "anteil_b_cent": 4183,
+      "saldo_beitrag": 4183
+    },
+    "z2025-075": {
+      "anteil_a_cent": 195,
+      "anteil_b_cent": 195,
+      "saldo_beitrag": 195
+    },
+    "z2025-076": {
+      "anteil_a_cent": 2485,
+      "anteil_b_cent": 2484,
+      "saldo_beitrag": 2484
+    },
+    "z2025-077": {
+      "anteil_a_cent": 2524,
+      "anteil_b_cent": 2525,
+      "saldo_beitrag": -2524
+    },
+    "z2025-078": {
+      "anteil_a_cent": 4245,
+      "anteil_b_cent": 4245,
+      "saldo_beitrag": 4245
+    },
+    "z2025-079": {
+      "anteil_a_cent": 166,
+      "anteil_b_cent": 166,
+      "saldo_beitrag": 166
+    },
+    "z2025-080": {
+      "anteil_a_cent": 2404,
+      "anteil_b_cent": 2404,
+      "saldo_beitrag": 2404
+    },
+    "z2025-081": {
+      "anteil_a_cent": 3786,
+      "anteil_b_cent": 3786,
+      "saldo_beitrag": 3786
+    },
+    "z2025-082": {
+      "anteil_a_cent": 283,
+      "anteil_b_cent": 283,
+      "saldo_beitrag": 283
+    },
+    "z2025-083": {
+      "anteil_a_cent": 3116,
+      "anteil_b_cent": 3115,
+      "saldo_beitrag": 3115
+    },
+    "z2025-084": {
+      "anteil_a_cent": 5550,
+      "anteil_b_cent": 5549,
+      "saldo_beitrag": 5549
+    },
+    "z2025-085": {
+      "anteil_a_cent": 0,
+      "anteil_b_cent": 19899,
+      "saldo_beitrag": 0
+    },
+    "z2025-086": {
+      "anteil_a_cent": 8666,
+      "anteil_b_cent": 4333,
+      "saldo_beitrag": -8666
+    },
+    "z2025-087": {
+      "anteil_a_cent": 0,
+      "anteil_b_cent": 586,
+      "saldo_beitrag": 586
+    },
+    "z2025-088": {
+      "anteil_a_cent": 9278,
+      "anteil_b_cent": 0,
+      "saldo_beitrag": 0
+    },
+    "z2025-089": {
+      "anteil_a_cent": 1215,
+      "anteil_b_cent": 1215,
+      "saldo_beitrag": 1215
+    },
+    "z2025-090": {
+      "anteil_a_cent": 925,
+      "anteil_b_cent": 924,
+      "saldo_beitrag": 924
+    },
+    "z2025-091": {
+      "anteil_a_cent": 59439,
+      "anteil_b_cent": 59439,
+      "saldo_beitrag": -59439
+    },
+    "z2025-092": {
+      "anteil_a_cent": 6793,
+      "anteil_b_cent": 0,
+      "saldo_beitrag": 0
+    },
+    "z2025-093": {
+      "anteil_a_cent": 295,
+      "anteil_b_cent": 295,
+      "saldo_beitrag": -295
+    },
+    "z2025-094": {
+      "anteil_a_cent": 2324,
+      "anteil_b_cent": 2325,
+      "saldo_beitrag": -2324
+    },
+    "z2025-095": {
+      "anteil_a_cent": 2934,
+      "anteil_b_cent": 5868,
+      "saldo_beitrag": -2934
+    },
+    "z2025-096": {
+      "anteil_a_cent": 107645,
+      "anteil_b_cent": 0,
+      "saldo_beitrag": -107645
+    },
+    "z2025-097": {
+      "anteil_a_cent": 0,
+      "anteil_b_cent": 8990,
+      "saldo_beitrag": 8990
+    },
+    "z2025-098": {
+      "anteil_a_cent": 1289,
+      "anteil_b_cent": 1289,
+      "saldo_beitrag": 1289
+    },
+    "z2025-099": {
+      "anteil_a_cent": 6675,
+      "anteil_b_cent": 0,
+      "saldo_beitrag": -6675
+    },
+    "z2025-100": {
+      "anteil_a_cent": 2300,
+      "anteil_b_cent": 2299,
+      "saldo_beitrag": 2299
+    },
+    "z2025-101": {
+      "anteil_a_cent": 1749,
+      "anteil_b_cent": 1750,
+      "saldo_beitrag": -1749
+    },
+    "z2025-102": {
+      "anteil_a_cent": 3018,
+      "anteil_b_cent": 3017,
+      "saldo_beitrag": 3017
+    },
+    "z2025-103": {
+      "anteil_a_cent": 8460,
+      "anteil_b_cent": 8460,
+      "saldo_beitrag": -8460
+    },
+    "z2025-104": {
+      "anteil_a_cent": 3581,
+      "anteil_b_cent": 3581,
+      "saldo_beitrag": 3581
+    },
+    "z2025-105": {
+      "anteil_a_cent": 4790,
+      "anteil_b_cent": 4790,
+      "saldo_beitrag": 4790
+    },
+    "z2025-106": {
+      "anteil_a_cent": 983,
+      "anteil_b_cent": 982,
+      "saldo_beitrag": 982
+    },
+    "z2025-107": {
+      "anteil_a_cent": 256,
+      "anteil_b_cent": 255,
+      "saldo_beitrag": 255
+    },
+    "z2025-108": {
+      "anteil_a_cent": 333,
+      "anteil_b_cent": 666,
+      "saldo_beitrag": 666
+    },
+    "z2025-109": {
+      "anteil_a_cent": 2445,
+      "anteil_b_cent": 2445,
+      "saldo_beitrag": 2445
+    },
+    "z2025-110": {
+      "anteil_a_cent": 701,
+      "anteil_b_cent": 701,
+      "saldo_beitrag": 701
+    },
+    "z2025-111": {
+      "anteil_a_cent": 1199,
+      "anteil_b_cent": 1200,
+      "saldo_beitrag": -1199
+    },
+    "z2025-112": {
+      "anteil_a_cent": 3825,
+      "anteil_b_cent": 3825,
+      "saldo_beitrag": 3825
+    },
+    "z2025-113": {
+      "anteil_a_cent": 5779,
+      "anteil_b_cent": 11560,
+      "saldo_beitrag": -5779
+    },
+    "z2025-114": {
+      "anteil_a_cent": 83466,
+      "anteil_b_cent": 0,
+      "saldo_beitrag": -83466
+    },
+    "z2025-115": {
+      "anteil_a_cent": 1886,
+      "anteil_b_cent": 1886,
+      "saldo_beitrag": -1886
+    },
+    "z2025-116": {
+      "anteil_a_cent": 462,
+      "anteil_b_cent": 155,
+      "saldo_beitrag": -462
+    },
+    "z2025-117": {
+      "anteil_a_cent": 1858,
+      "anteil_b_cent": 1859,
+      "saldo_beitrag": -1858
+    },
+    "z2025-118": {
+      "anteil_a_cent": 545,
+      "anteil_b_cent": 545,
+      "saldo_beitrag": 545
+    },
+    "z2025-119": {
+      "anteil_a_cent": 199,
+      "anteil_b_cent": 199,
+      "saldo_beitrag": 199
+    },
+    "z2025-120": {
+      "anteil_a_cent": 4183,
+      "anteil_b_cent": 4183,
+      "saldo_beitrag": 4183
+    },
+    "z2025-121": {
+      "anteil_a_cent": 3540,
+      "anteil_b_cent": 3539,
+      "saldo_beitrag": 3539
+    },
+    "z2025-122": {
+      "anteil_a_cent": 395,
+      "anteil_b_cent": 395,
+      "saldo_beitrag": 395
+    },
+    "z2025-123": {
+      "anteil_a_cent": 1710,
+      "anteil_b_cent": 1711,
+      "saldo_beitrag": -1710
+    },
+    "z2025-124": {
+      "anteil_a_cent": 3061,
+      "anteil_b_cent": 3060,
+      "saldo_beitrag": 3060
+    },
+    "z2025-125": {
+      "anteil_a_cent": 20785,
+      "anteil_b_cent": 0,
+      "saldo_beitrag": 0
+    },
+    "z2025-126": {
+      "anteil_a_cent": 0,
+      "anteil_b_cent": 5649,
+      "saldo_beitrag": 5649
+    },
+    "z2025-127": {
+      "anteil_a_cent": 5975,
+      "anteil_b_cent": 5974,
+      "saldo_beitrag": 5974
+    },
+    "z2025-128": {
+      "anteil_a_cent": 11683,
+      "anteil_b_cent": 11684,
+      "saldo_beitrag": -11683
+    },
+    "z2025-129": {
+      "anteil_a_cent": 690,
+      "anteil_b_cent": 0,
+      "saldo_beitrag": 0
+    },
+    "z2025-130": {
+      "anteil_a_cent": 0,
+      "anteil_b_cent": 4549,
+      "saldo_beitrag": 0
+    },
+    "z2025-131": {
+      "anteil_a_cent": 845,
+      "anteil_b_cent": 845,
+      "saldo_beitrag": 845
+    },
+    "z2025-132": {
+      "anteil_a_cent": 3845,
+      "anteil_b_cent": 3845,
+      "saldo_beitrag": 3845
+    },
+    "z2025-133": {
+      "anteil_a_cent": 3425,
+      "anteil_b_cent": 3426,
+      "saldo_beitrag": -3425
+    },
+    "z2025-134": {
+      "anteil_a_cent": 2192,
+      "anteil_b_cent": 2192,
+      "saldo_beitrag": -2192
+    },
+    "z2025-135": {
+      "anteil_a_cent": 1133,
+      "anteil_b_cent": 1134,
+      "saldo_beitrag": -1133
+    },
+    "z2025-136": {
+      "anteil_a_cent": 0,
+      "anteil_b_cent": 376,
+      "saldo_beitrag": 0
+    },
+    "z2025-137": {
+      "anteil_a_cent": 4067,
+      "anteil_b_cent": 4066,
+      "saldo_beitrag": 4066
+    },
+    "z2025-138": {
+      "anteil_a_cent": 2751,
+      "anteil_b_cent": 2751,
+      "saldo_beitrag": -2751
+    },
+    "z2025-139": {
+      "anteil_a_cent": 4417,
+      "anteil_b_cent": 4418,
+      "saldo_beitrag": -4417
+    },
+    "z2025-140": {
+      "anteil_a_cent": 600,
+      "anteil_b_cent": 1199,
+      "saldo_beitrag": 1199
+    },
+    "z2025-141": {
+      "anteil_a_cent": 1964,
+      "anteil_b_cent": 1963,
+      "saldo_beitrag": 1963
+    },
+    "z2025-142": {
+      "anteil_a_cent": 2114,
+      "anteil_b_cent": 2114,
+      "saldo_beitrag": 2114
+    },
+    "z2025-143": {
+      "anteil_a_cent": 5245,
+      "anteil_b_cent": 5245,
+      "saldo_beitrag": -5245
+    },
+    "z2025-144": {
+      "anteil_a_cent": 3024,
+      "anteil_b_cent": 3025,
+      "saldo_beitrag": -3024
+    },
+    "z2025-145": {
+      "anteil_a_cent": 2475,
+      "anteil_b_cent": 2474,
+      "saldo_beitrag": 2474
+    },
+    "z2025-146": {
+      "anteil_a_cent": 1048,
+      "anteil_b_cent": 2096,
+      "saldo_beitrag": 2096
+    },
+    "z2025-147": {
+      "anteil_a_cent": 1695,
+      "anteil_b_cent": 1694,
+      "saldo_beitrag": 1694
+    },
+    "z2025-148": {
+      "anteil_a_cent": 2075,
+      "anteil_b_cent": 2074,
+      "saldo_beitrag": 2074
+    },
+    "z2025-149": {
+      "anteil_a_cent": 162,
+      "anteil_b_cent": 80,
+      "saldo_beitrag": 80
+    },
+    "z2025-150": {
+      "anteil_a_cent": 825,
+      "anteil_b_cent": 824,
+      "saldo_beitrag": 824
+    },
+    "z2025-151": {
+      "anteil_a_cent": 0,
+      "anteil_b_cent": 4847,
+      "saldo_beitrag": 0
+    },
+    "z2025-152": {
+      "anteil_a_cent": 4183,
+      "anteil_b_cent": 4183,
+      "saldo_beitrag": 4183
+    },
+    "z2025-153": {
+      "anteil_a_cent": 5084,
+      "anteil_b_cent": 10167,
+      "saldo_beitrag": 10167
+    },
+    "z2025-154": {
+      "anteil_a_cent": 575,
+      "anteil_b_cent": 574,
+      "saldo_beitrag": 574
+    },
+    "z2025-155": {
+      "anteil_a_cent": 2832,
+      "anteil_b_cent": 2832,
+      "saldo_beitrag": -2832
+    },
+    "z2025-156": {
+      "anteil_a_cent": 1661,
+      "anteil_b_cent": 1660,
+      "saldo_beitrag": 1660
+    },
+    "z2025-157": {
+      "anteil_a_cent": 3745,
+      "anteil_b_cent": 3745,
+      "saldo_beitrag": 3745
+    },
+    "z2025-158": {
+      "anteil_a_cent": 2577,
+      "anteil_b_cent": 2577,
+      "saldo_beitrag": -2577
+    },
+    "z2025-159": {
+      "anteil_a_cent": 1543,
+      "anteil_b_cent": 0,
+      "saldo_beitrag": -1543
+    },
+    "z2025-160": {
+      "anteil_a_cent": 5500,
+      "anteil_b_cent": 2749,
+      "saldo_beitrag": 2749
+    },
+    "z2025-161": {
+      "anteil_a_cent": 2825,
+      "anteil_b_cent": 2824,
+      "saldo_beitrag": 2824
+    },
+    "z2025-162": {
+      "anteil_a_cent": 3288,
+      "anteil_b_cent": 3288,
+      "saldo_beitrag": 3288
+    },
+    "z2025-163": {
+      "anteil_a_cent": 4495,
+      "anteil_b_cent": 4495,
+      "saldo_beitrag": -4495
+    },
+    "z2025-164": {
+      "anteil_a_cent": 5028,
+      "anteil_b_cent": 5028,
+      "saldo_beitrag": 5028
+    },
+    "z2025-165": {
+      "anteil_a_cent": 383,
+      "anteil_b_cent": 382,
+      "saldo_beitrag": 382
+    },
+    "z2025-166": {
+      "anteil_a_cent": 3173,
+      "anteil_b_cent": 3173,
+      "saldo_beitrag": 3173
+    },
+    "z2025-167": {
+      "anteil_a_cent": 395,
+      "anteil_b_cent": 395,
+      "saldo_beitrag": -395
+    },
+    "z2025-168": {
+      "anteil_a_cent": 3555,
+      "anteil_b_cent": 3556,
+      "saldo_beitrag": -3555
+    },
+    "z2025-169": {
+      "anteil_a_cent": 475,
+      "anteil_b_cent": 474,
+      "saldo_beitrag": 474
+    },
+    "z2025-170": {
+      "anteil_a_cent": 1435,
+      "anteil_b_cent": 1436,
+      "saldo_beitrag": -1435
+    },
+    "z2025-171": {
+      "anteil_a_cent": 2618,
+      "anteil_b_cent": 2617,
+      "saldo_beitrag": 2617
+    },
+    "z2025-172": {
+      "anteil_a_cent": 3324,
+      "anteil_b_cent": 3325,
+      "saldo_beitrag": -3324
+    },
+    "z2025-173": {
+      "anteil_a_cent": 0,
+      "anteil_b_cent": 1566,
+      "saldo_beitrag": 1566
+    },
+    "z2025-174": {
+      "anteil_a_cent": 2150,
+      "anteil_b_cent": 2150,
+      "saldo_beitrag": 2150
+    },
+    "z2025-175": {
+      "anteil_a_cent": 1338,
+      "anteil_b_cent": 1338,
+      "saldo_beitrag": -1338
+    },
+    "z2025-176": {
+      "anteil_a_cent": 1893,
+      "anteil_b_cent": 1892,
+      "saldo_beitrag": 1892
+    },
+    "z2025-177": {
+      "anteil_a_cent": 590,
+      "anteil_b_cent": 589,
+      "saldo_beitrag": 589
+    },
+    "z2025-178": {
+      "anteil_a_cent": 4183,
+      "anteil_b_cent": 4183,
+      "saldo_beitrag": 4183
+    },
+    "z2025-179": {
+      "anteil_a_cent": 4314,
+      "anteil_b_cent": 4314,
+      "saldo_beitrag": -4314
+    },
+    "z2025-180": {
+      "anteil_a_cent": 973,
+      "anteil_b_cent": 973,
+      "saldo_beitrag": 973
+    },
+    "z2025-181": {
+      "anteil_a_cent": 1427,
+      "anteil_b_cent": 1427,
+      "saldo_beitrag": -1427
+    },
+    "z2025-182": {
+      "anteil_a_cent": 5300,
+      "anteil_b_cent": 5299,
+      "saldo_beitrag": 5299
+    },
+    "z2025-183": {
+      "anteil_a_cent": 5197,
+      "anteil_b_cent": 5196,
+      "saldo_beitrag": 5196
+    },
+    "z2025-184": {
+      "anteil_a_cent": 756,
+      "anteil_b_cent": 755,
+      "saldo_beitrag": 755
+    },
+    "z2025-185": {
+      "anteil_a_cent": 630,
+      "anteil_b_cent": 1169,
+      "saldo_beitrag": 1169
+    },
+    "z2025-186": {
+      "anteil_a_cent": 5999,
+      "anteil_b_cent": 12000,
+      "saldo_beitrag": -5999
+    },
+    "z2025-187": {
+      "anteil_a_cent": 401,
+      "anteil_b_cent": 401,
+      "saldo_beitrag": 401
+    },
+    "z2025-188": {
+      "anteil_a_cent": 5333,
+      "anteil_b_cent": 2666,
+      "saldo_beitrag": 2666
+    },
+    "z2025-189": {
+      "anteil_a_cent": 790,
+      "anteil_b_cent": 0,
+      "saldo_beitrag": -790
+    },
+    "z2025-190": {
+      "anteil_a_cent": 1666,
+      "anteil_b_cent": 1666,
+      "saldo_beitrag": -1666
+    },
+    "z2025-191": {
+      "anteil_a_cent": 1774,
+      "anteil_b_cent": 1775,
+      "saldo_beitrag": -1774
+    },
+    "z2025-192": {
+      "anteil_a_cent": 5127,
+      "anteil_b_cent": 10253,
+      "saldo_beitrag": 10253
+    },
+    "z2025-193": {
+      "anteil_a_cent": 1756,
+      "anteil_b_cent": 878,
+      "saldo_beitrag": -1756
+    },
+    "z2025-194": {
+      "anteil_a_cent": 5609,
+      "anteil_b_cent": 5609,
+      "saldo_beitrag": 5609
+    },
+    "z2025-195": {
+      "anteil_a_cent": 701,
+      "anteil_b_cent": 1051,
+      "saldo_beitrag": 1051
+    },
+    "z2025-196": {
+      "anteil_a_cent": 2967,
+      "anteil_b_cent": 5932,
+      "saldo_beitrag": 5932
+    },
+    "z2025-197": {
+      "anteil_a_cent": 3172,
+      "anteil_b_cent": 3172,
+      "saldo_beitrag": 3172
+    },
+    "z2025-198": {
+      "anteil_a_cent": 2751,
+      "anteil_b_cent": 2750,
+      "saldo_beitrag": 2750
+    },
+    "z2025-199": {
+      "anteil_a_cent": 3707,
+      "anteil_b_cent": 3707,
+      "saldo_beitrag": 3707
+    },
+    "z2025-200": {
+      "anteil_a_cent": 0,
+      "anteil_b_cent": 4014,
+      "saldo_beitrag": 0
+    },
+    "z2025-201": {
+      "anteil_a_cent": 289,
+      "anteil_b_cent": 578,
+      "saldo_beitrag": -289
+    },
+    "z2025-202": {
+      "anteil_a_cent": 4424,
+      "anteil_b_cent": 4425,
+      "saldo_beitrag": -4424
+    },
+    "z2025-203": {
+      "anteil_a_cent": 445,
+      "anteil_b_cent": 445,
+      "saldo_beitrag": 445
+    },
+    "z2025-204": {
+      "anteil_a_cent": 506,
+      "anteil_b_cent": 506,
+      "saldo_beitrag": -506
+    },
+    "z2025-205": {
+      "anteil_a_cent": 8456,
+      "anteil_b_cent": 0,
+      "saldo_beitrag": 0
+    },
+    "z2025-206": {
+      "anteil_a_cent": 2213,
+      "anteil_b_cent": 2212,
+      "saldo_beitrag": 2212
+    },
+    "z2025-207": {
+      "anteil_a_cent": 638,
+      "anteil_b_cent": 638,
+      "saldo_beitrag": -638
+    },
+    "z2025-208": {
+      "anteil_a_cent": 1088,
+      "anteil_b_cent": 1087,
+      "saldo_beitrag": 1087
+    },
+    "z2025-209": {
+      "anteil_a_cent": 1230,
+      "anteil_b_cent": 1229,
+      "saldo_beitrag": 1229
+    },
+    "z2025-210": {
+      "anteil_a_cent": 1495,
+      "anteil_b_cent": 1495,
+      "saldo_beitrag": -1495
+    },
+    "z2025-211": {
+      "anteil_a_cent": 499,
+      "anteil_b_cent": 500,
+      "saldo_beitrag": -499
+    },
+    "s20b": {
+      "anteil_a_cent": 1358,
+      "anteil_b_cent": 1357,
+      "saldo_beitrag": 1357
+    },
+    "z2026-001": {
+      "anteil_a_cent": 4090,
+      "anteil_b_cent": 4090,
+      "saldo_beitrag": 4090
+    },
+    "z2026-002": {
+      "anteil_a_cent": 8625,
+      "anteil_b_cent": 8624,
+      "saldo_beitrag": 8624
+    },
+    "s30": {
+      "anteil_a_cent": 600,
+      "anteil_b_cent": 600,
+      "saldo_beitrag": -600
+    },
+    "s28": {
+      "anteil_a_cent": 2500,
+      "anteil_b_cent": 2500,
+      "saldo_beitrag": -2500
+    },
+    "z2026-003": {
+      "anteil_a_cent": 2449,
+      "anteil_b_cent": 2450,
+      "saldo_beitrag": -2449
+    },
+    "s29": {
+      "anteil_a_cent": 325,
+      "anteil_b_cent": 325,
+      "saldo_beitrag": 325
+    },
+    "w-strom-2026-06-05": {
+      "anteil_a_cent": 4450,
+      "anteil_b_cent": 4450,
+      "saldo_beitrag": 4450
+    },
+    "z2026-004": {
+      "anteil_a_cent": 1465,
+      "anteil_b_cent": 1464,
+      "saldo_beitrag": 1464
+    },
+    "z2026-005": {
+      "anteil_a_cent": 4531,
+      "anteil_b_cent": 4531,
+      "saldo_beitrag": 4531
+    },
+    "s16": {
+      "anteil_a_cent": 2160,
+      "anteil_b_cent": 2160,
+      "saldo_beitrag": 2160
+    },
+    "z2026-006": {
+      "anteil_a_cent": 2125,
+      "anteil_b_cent": 2124,
+      "saldo_beitrag": 2124
+    },
+    "z2026-007": {
+      "anteil_a_cent": 116,
+      "anteil_b_cent": 232,
+      "saldo_beitrag": 232
+    },
+    "s25a": {
+      "anteil_a_cent": 620,
+      "anteil_b_cent": 620,
+      "saldo_beitrag": -620
+    },
+    "z2026-008": {
+      "anteil_a_cent": 1175,
+      "anteil_b_cent": 1174,
+      "saldo_beitrag": 1174
+    },
+    "z2026-009": {
+      "anteil_a_cent": 488,
+      "anteil_b_cent": 488,
+      "saldo_beitrag": -488
+    },
+    "z2026-010": {
+      "anteil_a_cent": 3714,
+      "anteil_b_cent": 3713,
+      "saldo_beitrag": 3713
+    },
+    "z2026-011": {
+      "anteil_a_cent": 825,
+      "anteil_b_cent": 824,
+      "saldo_beitrag": 824
+    },
+    "z2026-012": {
+      "anteil_a_cent": 850,
+      "anteil_b_cent": 849,
+      "saldo_beitrag": 849
+    },
+    "z2026-013": {
+      "anteil_a_cent": 6987,
+      "anteil_b_cent": 6986,
+      "saldo_beitrag": 6986
+    },
+    "z2026-014": {
+      "anteil_a_cent": 4482,
+      "anteil_b_cent": 4483,
+      "saldo_beitrag": -4482
+    },
+    "z2026-015": {
+      "anteil_a_cent": 2977,
+      "anteil_b_cent": 2977,
+      "saldo_beitrag": -2977
+    },
+    "z2026-016": {
+      "anteil_a_cent": 1374,
+      "anteil_b_cent": 1375,
+      "saldo_beitrag": -1374
+    },
+    "z2026-017": {
+      "anteil_a_cent": 1432,
+      "anteil_b_cent": 1432,
+      "saldo_beitrag": 1432
+    },
+    "z2026-018": {
+      "anteil_a_cent": 3014,
+      "anteil_b_cent": 3014,
+      "saldo_beitrag": 3014
+    },
+    "z2026-019": {
+      "anteil_a_cent": 556,
+      "anteil_b_cent": 556,
+      "saldo_beitrag": 556
+    },
+    "z2026-020": {
+      "anteil_a_cent": 1895,
+      "anteil_b_cent": 1895,
+      "saldo_beitrag": 1895
+    },
+    "z2026-021": {
+      "anteil_a_cent": 2367,
+      "anteil_b_cent": 2368,
+      "saldo_beitrag": -2367
+    },
+    "z2026-022": {
+      "anteil_a_cent": 2775,
+      "anteil_b_cent": 2774,
+      "saldo_beitrag": 2774
+    },
+    "z2026-023": {
+      "anteil_a_cent": 4024,
+      "anteil_b_cent": 4025,
+      "saldo_beitrag": -4024
+    },
+    "z2026-024": {
+      "anteil_a_cent": 0,
+      "anteil_b_cent": 1890,
+      "saldo_beitrag": 0
+    },
+    "s18": {
+      "anteil_a_cent": 1550,
+      "anteil_b_cent": 1550,
+      "saldo_beitrag": 1550
+    },
+    "z2026-025": {
+      "anteil_a_cent": 12451,
+      "anteil_b_cent": 12451,
+      "saldo_beitrag": 12451
+    },
+    "z2026-026": {
+      "anteil_a_cent": 5586,
+      "anteil_b_cent": 0,
+      "saldo_beitrag": -5586
+    },
+    "z2026-027": {
+      "anteil_a_cent": 837,
+      "anteil_b_cent": 836,
+      "saldo_beitrag": 836
+    },
+    "z2026-028": {
+      "anteil_a_cent": 2188,
+      "anteil_b_cent": 4377,
+      "saldo_beitrag": -2188
+    },
+    "z2026-029": {
+      "anteil_a_cent": 6345,
+      "anteil_b_cent": 6345,
+      "saldo_beitrag": 6345
+    },
+    "z2026-030": {
+      "anteil_a_cent": 709,
+      "anteil_b_cent": 1418,
+      "saldo_beitrag": -709
+    },
+    "z2026-031": {
+      "anteil_a_cent": 2862,
+      "anteil_b_cent": 5726,
+      "saldo_beitrag": -2862
+    },
+    "z2026-032": {
+      "anteil_a_cent": 138,
+      "anteil_b_cent": 138,
+      "saldo_beitrag": 138
+    },
+    "z2026-033": {
+      "anteil_a_cent": 0,
+      "anteil_b_cent": 4699,
+      "saldo_beitrag": 0
+    },
+    "z2026-034": {
+      "anteil_a_cent": 0,
+      "anteil_b_cent": 3074,
+      "saldo_beitrag": 0
+    },
+    "z2026-035": {
+      "anteil_a_cent": 2050,
+      "anteil_b_cent": 2049,
+      "saldo_beitrag": 2049
+    },
+    "z2026-036": {
+      "anteil_a_cent": 3739,
+      "anteil_b_cent": 3740,
+      "saldo_beitrag": -3739
+    },
+    "s02": {
+      "anteil_a_cent": 0,
+      "anteil_b_cent": 1890,
+      "saldo_beitrag": 0
+    },
+    "z2026-037": {
+      "anteil_a_cent": 3048,
+      "anteil_b_cent": 3049,
+      "saldo_beitrag": -3048
+    },
+    "w-strom-2026-07-05": {
+      "anteil_a_cent": 4450,
+      "anteil_b_cent": 4450,
+      "saldo_beitrag": 4450
+    },
+    "z2026-038": {
+      "anteil_a_cent": 59946,
+      "anteil_b_cent": 59946,
+      "saldo_beitrag": -59946
+    },
+    "z2026-039": {
+      "anteil_a_cent": 8870,
+      "anteil_b_cent": 0,
+      "saldo_beitrag": 0
+    },
+    "z2026-040": {
+      "anteil_a_cent": 3250,
+      "anteil_b_cent": 3249,
+      "saldo_beitrag": 3249
+    },
+    "s25b": {
+      "anteil_a_cent": 445,
+      "anteil_b_cent": 445,
+      "saldo_beitrag": -445
+    },
+    "z2026-041": {
+      "anteil_a_cent": 6833,
+      "anteil_b_cent": 3416,
+      "saldo_beitrag": 3416
+    },
+    "z2026-042": {
+      "anteil_a_cent": 0,
+      "anteil_b_cent": 2999,
+      "saldo_beitrag": 0
+    },
+    "z2026-043": {
+      "anteil_a_cent": 2078,
+      "anteil_b_cent": 0,
+      "saldo_beitrag": -2078
+    },
+    "z2026-044": {
+      "anteil_a_cent": 69614,
+      "anteil_b_cent": 0,
+      "saldo_beitrag": -69614
+    },
+    "z2026-045": {
+      "anteil_a_cent": 7777,
+      "anteil_b_cent": 3889,
+      "saldo_beitrag": -7777
+    },
+    "z2026-046": {
+      "anteil_a_cent": 13229,
+      "anteil_b_cent": 0,
+      "saldo_beitrag": 0
+    },
+    "z2026-047": {
+      "anteil_a_cent": 157,
+      "anteil_b_cent": 157,
+      "saldo_beitrag": -157
+    },
+    "z2026-048": {
+      "anteil_a_cent": 1350,
+      "anteil_b_cent": 1349,
+      "saldo_beitrag": 1349
+    },
+    "z2026-049": {
+      "anteil_a_cent": 5371,
+      "anteil_b_cent": 5370,
+      "saldo_beitrag": 5370
+    },
+    "s10": {
+      "anteil_a_cent": 7450,
+      "anteil_b_cent": 7450,
+      "saldo_beitrag": 7450
+    },
+    "z2026-050": {
+      "anteil_a_cent": 1595,
+      "anteil_b_cent": 1595,
+      "saldo_beitrag": 1595
+    },
+    "z2026-051": {
+      "anteil_a_cent": 849,
+      "anteil_b_cent": 1698,
+      "saldo_beitrag": 1698
+    },
+    "z2026-052": {
+      "anteil_a_cent": 7390,
+      "anteil_b_cent": 0,
+      "saldo_beitrag": 0
+    },
+    "z2026-053": {
+      "anteil_a_cent": 342,
+      "anteil_b_cent": 341,
+      "saldo_beitrag": 341
+    },
+    "z2026-054": {
+      "anteil_a_cent": 4971,
+      "anteil_b_cent": 4971,
+      "saldo_beitrag": -4971
+    },
+    "z2026-055": {
+      "anteil_a_cent": 4233,
+      "anteil_b_cent": 8466,
+      "saldo_beitrag": 8466
+    },
+    "z2026-056": {
+      "anteil_a_cent": 1845,
+      "anteil_b_cent": 1845,
+      "saldo_beitrag": -1845
+    },
+    "z2026-057": {
+      "anteil_a_cent": 5975,
+      "anteil_b_cent": 5974,
+      "saldo_beitrag": 5974
+    },
+    "z2026-058": {
+      "anteil_a_cent": 26349,
+      "anteil_b_cent": 26350,
+      "saldo_beitrag": -26349
+    },
+    "z2026-059": {
+      "anteil_a_cent": 4125,
+      "anteil_b_cent": 4124,
+      "saldo_beitrag": 4124
+    },
+    "z2026-060": {
+      "anteil_a_cent": 1317,
+      "anteil_b_cent": 1316,
+      "saldo_beitrag": 1316
+    },
+    "z2026-061": {
+      "anteil_a_cent": 3995,
+      "anteil_b_cent": 3995,
+      "saldo_beitrag": 3995
+    },
+    "z2026-062": {
+      "anteil_a_cent": 508,
+      "anteil_b_cent": 507,
+      "saldo_beitrag": 507
+    },
+    "z2026-063": {
+      "anteil_a_cent": 816,
+      "anteil_b_cent": 544,
+      "saldo_beitrag": -816
+    },
+    "z2026-064": {
+      "anteil_a_cent": 3045,
+      "anteil_b_cent": 3045,
+      "saldo_beitrag": 3045
+    },
+    "z2026-065": {
+      "anteil_a_cent": 1517,
+      "anteil_b_cent": 1517,
+      "saldo_beitrag": -1517
+    },
+    "z2026-066": {
+      "anteil_a_cent": 1141,
+      "anteil_b_cent": 1142,
+      "saldo_beitrag": -1141
+    },
+    "z2026-067": {
+      "anteil_a_cent": 439,
+      "anteil_b_cent": 440,
+      "saldo_beitrag": -439
+    },
+    "z2026-068": {
+      "anteil_a_cent": 719,
+      "anteil_b_cent": 718,
+      "saldo_beitrag": 718
+    },
+    "z2026-069": {
+      "anteil_a_cent": 195,
+      "anteil_b_cent": 195,
+      "saldo_beitrag": -195
+    },
+    "z2026-070": {
+      "anteil_a_cent": 1292,
+      "anteil_b_cent": 2586,
+      "saldo_beitrag": -1292
+    },
+    "z2026-071": {
+      "anteil_a_cent": 5800,
+      "anteil_b_cent": 5799,
+      "saldo_beitrag": 5799
+    },
+    "z2026-072": {
+      "anteil_a_cent": 1145,
+      "anteil_b_cent": 1145,
+      "saldo_beitrag": -1145
+    },
+    "z2026-073": {
+      "anteil_a_cent": 3714,
+      "anteil_b_cent": 3713,
+      "saldo_beitrag": 3713
+    },
+    "z2026-074": {
+      "anteil_a_cent": 6266,
+      "anteil_b_cent": 3133,
+      "saldo_beitrag": 3133
+    },
+    "z2026-075": {
+      "anteil_a_cent": 2499,
+      "anteil_b_cent": 5000,
+      "saldo_beitrag": -2499
+    },
+    "z2026-076": {
+      "anteil_a_cent": 2372,
+      "anteil_b_cent": 2372,
+      "saldo_beitrag": -2372
+    },
+    "z2026-077": {
+      "anteil_a_cent": 1101,
+      "anteil_b_cent": 1102,
+      "saldo_beitrag": -1101
+    },
+    "z2026-078": {
+      "anteil_a_cent": 3245,
+      "anteil_b_cent": 3245,
+      "saldo_beitrag": -3245
+    },
+    "z2026-079": {
+      "anteil_a_cent": 4375,
+      "anteil_b_cent": 4374,
+      "saldo_beitrag": 4374
+    },
+    "z2026-080": {
+      "anteil_a_cent": 624,
+      "anteil_b_cent": 416,
+      "saldo_beitrag": -624
+    },
+    "z2026-081": {
+      "anteil_a_cent": 3150,
+      "anteil_b_cent": 3150,
+      "saldo_beitrag": 3150
+    },
+    "z2026-082": {
+      "anteil_a_cent": 5076,
+      "anteil_b_cent": 5075,
+      "saldo_beitrag": 5075
+    },
+    "s26b": {
+      "anteil_a_cent": 3560,
+      "anteil_b_cent": 3560,
+      "saldo_beitrag": 3560
+    },
+    "w-strom-2026-08-05": {
+      "anteil_a_cent": 4450,
+      "anteil_b_cent": 4450,
+      "saldo_beitrag": 4450
+    },
+    "z2026-083": {
+      "anteil_a_cent": 1322,
+      "anteil_b_cent": 1321,
+      "saldo_beitrag": 1321
+    },
+    "z2026-084": {
+      "anteil_a_cent": 49708,
+      "anteil_b_cent": 49708,
+      "saldo_beitrag": -49708
+    },
+    "z2026-085": {
+      "anteil_a_cent": 3645,
+      "anteil_b_cent": 3645,
+      "saldo_beitrag": -3645
+    },
+    "z2026-086": {
+      "anteil_a_cent": 1845,
+      "anteil_b_cent": 1845,
+      "saldo_beitrag": 1845
+    },
+    "z2026-087": {
+      "anteil_a_cent": 11125,
+      "anteil_b_cent": 11124,
+      "saldo_beitrag": 11124
+    },
+    "s13": {
+      "anteil_a_cent": 68400,
+      "anteil_b_cent": 68400,
+      "saldo_beitrag": -68400
+    },
+    "s26c": {
+      "anteil_a_cent": 3225,
+      "anteil_b_cent": 3225,
+      "saldo_beitrag": -3225
+    },
+    "s26d": {
+      "anteil_a_cent": 1165,
+      "anteil_b_cent": 1165,
+      "saldo_beitrag": 1165
+    },
+    "s25c": {
+      "anteil_a_cent": 1055,
+      "anteil_b_cent": 1055,
+      "saldo_beitrag": -1055
+    },
+    "z2026-088": {
+      "anteil_a_cent": 366,
+      "anteil_b_cent": 733,
+      "saldo_beitrag": -366
+    },
+    "z2026-089": {
+      "anteil_a_cent": 4060,
+      "anteil_b_cent": 2030,
+      "saldo_beitrag": 2030
+    },
+    "z2026-090": {
+      "anteil_a_cent": 495,
+      "anteil_b_cent": 495,
+      "saldo_beitrag": 495
+    },
+    "z2026-091": {
+      "anteil_a_cent": 1424,
+      "anteil_b_cent": 1425,
+      "saldo_beitrag": -1424
+    },
+    "z2026-092": {
+      "anteil_a_cent": 0,
+      "anteil_b_cent": 2690,
+      "saldo_beitrag": 0
+    },
+    "z2026-093": {
+      "anteil_a_cent": 1925,
+      "anteil_b_cent": 1924,
+      "saldo_beitrag": 1924
+    },
+    "z2026-094": {
+      "anteil_a_cent": 30150,
+      "anteil_b_cent": 30149,
+      "saldo_beitrag": 30149
+    },
+    "z2026-095": {
+      "anteil_a_cent": 3676,
+      "anteil_b_cent": 3677,
+      "saldo_beitrag": -3676
+    },
+    "z2026-096": {
+      "anteil_a_cent": 37384,
+      "anteil_b_cent": 37385,
+      "saldo_beitrag": -37384
+    },
+    "z2026-097": {
+      "anteil_a_cent": 7333,
+      "anteil_b_cent": 0,
+      "saldo_beitrag": -7333
+    },
+    "z2026-098": {
+      "anteil_a_cent": 4331,
+      "anteil_b_cent": 4332,
+      "saldo_beitrag": -4331
+    },
+    "s08": {
+      "anteil_a_cent": 1820,
+      "anteil_b_cent": 1820,
+      "saldo_beitrag": 1820
+    },
+    "z2026-099": {
+      "anteil_a_cent": 4400,
+      "anteil_b_cent": 4399,
+      "saldo_beitrag": 4399
+    },
+    "z2026-100": {
+      "anteil_a_cent": 3493,
+      "anteil_b_cent": 0,
+      "saldo_beitrag": -3493
+    },
+    "z2026-101": {
+      "anteil_a_cent": 4900,
+      "anteil_b_cent": 4899,
+      "saldo_beitrag": 4899
+    },
+    "z2026-102": {
+      "anteil_a_cent": 1372,
+      "anteil_b_cent": 0,
+      "saldo_beitrag": 0
+    },
+    "z2026-103": {
+      "anteil_a_cent": 3792,
+      "anteil_b_cent": 3791,
+      "saldo_beitrag": 3791
+    },
+    "z2026-104": {
+      "anteil_a_cent": 5133,
+      "anteil_b_cent": 2566,
+      "saldo_beitrag": 2566
+    },
+    "z2026-105": {
+      "anteil_a_cent": 1812,
+      "anteil_b_cent": 1812,
+      "saldo_beitrag": -1812
+    },
+    "z2026-106": {
+      "anteil_a_cent": 10725,
+      "anteil_b_cent": 10724,
+      "saldo_beitrag": 10724
+    },
+    "z2026-107": {
+      "anteil_a_cent": 4149,
+      "anteil_b_cent": 4150,
+      "saldo_beitrag": -4149
+    },
+    "z2026-108": {
+      "anteil_a_cent": 5525,
+      "anteil_b_cent": 5524,
+      "saldo_beitrag": 5524
+    },
+    "z2026-109": {
+      "anteil_a_cent": 1925,
+      "anteil_b_cent": 1926,
+      "saldo_beitrag": -1925
+    },
+    "z2026-110": {
+      "anteil_a_cent": 897,
+      "anteil_b_cent": 1793,
+      "saldo_beitrag": 1793
+    },
+    "z2026-111": {
+      "anteil_a_cent": 6793,
+      "anteil_b_cent": 3397,
+      "saldo_beitrag": -6793
+    },
+    "z2026-112": {
+      "anteil_a_cent": 4494,
+      "anteil_b_cent": 4493,
+      "saldo_beitrag": 4493
+    },
+    "z2026-113": {
+      "anteil_a_cent": 974,
+      "anteil_b_cent": 975,
+      "saldo_beitrag": -974
+    },
+    "z2026-114": {
+      "anteil_a_cent": 1898,
+      "anteil_b_cent": 1899,
+      "saldo_beitrag": -1898
+    },
+    "s06a": {
+      "anteil_a_cent": 624,
+      "anteil_b_cent": 625,
+      "saldo_beitrag": -624
+    },
+    "z2026-115": {
+      "anteil_a_cent": 2232,
+      "anteil_b_cent": 2232,
+      "saldo_beitrag": -2232
+    },
+    "z2026-116": {
+      "anteil_a_cent": 0,
+      "anteil_b_cent": 17218,
+      "saldo_beitrag": 0
+    },
+    "z2026-117": {
+      "anteil_a_cent": 4275,
+      "anteil_b_cent": 4274,
+      "saldo_beitrag": 4274
+    },
+    "z2026-118": {
+      "anteil_a_cent": 4772,
+      "anteil_b_cent": 2385,
+      "saldo_beitrag": 2385
+    },
+    "z2026-119": {
+      "anteil_a_cent": 278,
+      "anteil_b_cent": 278,
+      "saldo_beitrag": -278
+    },
+    "w-strom-2026-09-05": {
+      "anteil_a_cent": 4450,
+      "anteil_b_cent": 4450,
+      "saldo_beitrag": 4450
+    },
+    "z2026-120": {
+      "anteil_a_cent": 1568,
+      "anteil_b_cent": 784,
+      "saldo_beitrag": 784
+    },
+    "z2026-121": {
+      "anteil_a_cent": 9216,
+      "anteil_b_cent": 0,
+      "saldo_beitrag": -9216
+    },
+    "z2026-122": {
+      "anteil_a_cent": 670,
+      "anteil_b_cent": 1246,
+      "saldo_beitrag": -670
+    },
+    "z2026-123": {
+      "anteil_a_cent": 275,
+      "anteil_b_cent": 274,
+      "saldo_beitrag": 274
+    },
+    "s06b": {
+      "anteil_a_cent": 624,
+      "anteil_b_cent": 625,
+      "saldo_beitrag": -624
+    },
+    "z2026-124": {
+      "anteil_a_cent": 4700,
+      "anteil_b_cent": 4699,
+      "saldo_beitrag": 4699
+    },
+    "z2026-125": {
+      "anteil_a_cent": 3813,
+      "anteil_b_cent": 3813,
+      "saldo_beitrag": -3813
+    },
+    "s27a": {
+      "anteil_a_cent": 1700,
+      "anteil_b_cent": 1700,
+      "saldo_beitrag": 1700
+    },
+    "z2026-126": {
+      "anteil_a_cent": 2652,
+      "anteil_b_cent": 2652,
+      "saldo_beitrag": 2652
+    },
+    "z2026-127": {
+      "anteil_a_cent": 452,
+      "anteil_b_cent": 451,
+      "saldo_beitrag": 451
+    },
+    "z2026-128": {
+      "anteil_a_cent": 710,
+      "anteil_b_cent": 710,
+      "saldo_beitrag": -710
+    },
+    "z2026-129": {
+      "anteil_a_cent": 466,
+      "anteil_b_cent": 933,
+      "saldo_beitrag": -466
+    },
+    "z2026-130": {
+      "anteil_a_cent": 263,
+      "anteil_b_cent": 527,
+      "saldo_beitrag": -263
+    },
+    "s01": {
+      "anteil_a_cent": 3334,
+      "anteil_b_cent": 6666,
+      "saldo_beitrag": 6666
+    },
+    "s27b": {
+      "anteil_a_cent": 1145,
+      "anteil_b_cent": 1145,
+      "saldo_beitrag": -1145
+    },
+    "z2026-131": {
+      "anteil_a_cent": 1982,
+      "anteil_b_cent": 1982,
+      "saldo_beitrag": 1982
+    },
+    "z2026-132": {
+      "anteil_a_cent": 1019,
+      "anteil_b_cent": 4080,
+      "saldo_beitrag": -1019
+    },
+    "z2026-133": {
+      "anteil_a_cent": 1024,
+      "anteil_b_cent": 1023,
+      "saldo_beitrag": 1023
+    },
+    "z2026-134": {
+      "anteil_a_cent": 5841,
+      "anteil_b_cent": 5840,
+      "saldo_beitrag": 5840
+    },
+    "z2026-135": {
+      "anteil_a_cent": 2245,
+      "anteil_b_cent": 2245,
+      "saldo_beitrag": 2245
+    },
+    "z2026-136": {
+      "anteil_a_cent": 4657,
+      "anteil_b_cent": 4656,
+      "saldo_beitrag": 4656
+    },
+    "z2026-137": {
+      "anteil_a_cent": 283,
+      "anteil_b_cent": 566,
+      "saldo_beitrag": -283
+    },
+    "s27c": {
+      "anteil_a_cent": 5900,
+      "anteil_b_cent": 5900,
+      "saldo_beitrag": 5900
+    },
+    "z2026-138": {
+      "anteil_a_cent": 1740,
+      "anteil_b_cent": 1740,
+      "saldo_beitrag": -1740
+    },
+    "z2026-139": {
+      "anteil_a_cent": 3029,
+      "anteil_b_cent": 3029,
+      "saldo_beitrag": 3029
+    },
+    "z2026-140": {
+      "anteil_a_cent": 1448,
+      "anteil_b_cent": 1449,
+      "saldo_beitrag": -1448
+    },
+    "z2026-141": {
+      "anteil_a_cent": 2131,
+      "anteil_b_cent": 2131,
+      "saldo_beitrag": -2131
+    },
+    "z2026-142": {
+      "anteil_a_cent": 3555,
+      "anteil_b_cent": 3555,
+      "saldo_beitrag": -3555
+    },
+    "z2026-143": {
+      "anteil_a_cent": 2094,
+      "anteil_b_cent": 4186,
+      "saldo_beitrag": 4186
+    },
+    "z2026-144": {
+      "anteil_a_cent": 0,
+      "anteil_b_cent": 4718,
+      "saldo_beitrag": 4718
+    },
+    "z2026-145": {
+      "anteil_a_cent": 1593,
+      "anteil_b_cent": 1593,
+      "saldo_beitrag": -1593
+    },
+    "z2026-146": {
+      "anteil_a_cent": 887,
+      "anteil_b_cent": 887,
+      "saldo_beitrag": -887
+    },
+    "z2026-147": {
+      "anteil_a_cent": 2945,
+      "anteil_b_cent": 2945,
+      "saldo_beitrag": 2945
+    },
+    "z2026-148": {
+      "anteil_a_cent": 1684,
+      "anteil_b_cent": 1684,
+      "saldo_beitrag": 1684
+    },
+    "z2026-149": {
+      "anteil_a_cent": 5109,
+      "anteil_b_cent": 2555,
+      "saldo_beitrag": -5109
+    },
+    "z2026-150": {
+      "anteil_a_cent": 1600,
+      "anteil_b_cent": 1599,
+      "saldo_beitrag": 1599
+    },
+    "z2026-151": {
+      "anteil_a_cent": 85,
+      "anteil_b_cent": 255,
+      "saldo_beitrag": 255
+    },
+    "z2026-152": {
+      "anteil_a_cent": 0,
+      "anteil_b_cent": 1949,
+      "saldo_beitrag": 0
+    },
+    "z2026-153": {
+      "anteil_a_cent": 395,
+      "anteil_b_cent": 395,
+      "saldo_beitrag": 395
+    },
+    "s05a": {
+      "anteil_a_cent": 3000,
+      "anteil_b_cent": 3000,
+      "saldo_beitrag": 3000
+    },
+    "s24a": {
+      "anteil_a_cent": 240,
+      "anteil_b_cent": 240,
+      "saldo_beitrag": 240
+    },
+    "z2026-154": {
+      "anteil_a_cent": 1425,
+      "anteil_b_cent": 1425,
+      "saldo_beitrag": 1425
+    },
+    "z2026-155": {
+      "anteil_a_cent": 4432,
+      "anteil_b_cent": 4431,
+      "saldo_beitrag": 4431
+    },
+    "z2026-156": {
+      "anteil_a_cent": 717,
+      "anteil_b_cent": 1432,
+      "saldo_beitrag": 1432
+    },
+    "z2026-157": {
+      "anteil_a_cent": 281,
+      "anteil_b_cent": 281,
+      "saldo_beitrag": 281
+    },
+    "w-strom-2026-10-05": {
+      "anteil_a_cent": 4450,
+      "anteil_b_cent": 4450,
+      "saldo_beitrag": 4450
+    },
+    "z2026-158": {
+      "anteil_a_cent": 648,
+      "anteil_b_cent": 0,
+      "saldo_beitrag": -648
+    },
+    "s05b": {
+      "anteil_a_cent": 3000,
+      "anteil_b_cent": 3000,
+      "saldo_beitrag": 3000
+    },
+    "z2026-159": {
+      "anteil_a_cent": 3945,
+      "anteil_b_cent": 3945,
+      "saldo_beitrag": 3945
+    },
+    "z2026-160": {
+      "anteil_a_cent": 3399,
+      "anteil_b_cent": 3400,
+      "saldo_beitrag": -3399
+    },
+    "z2026-161": {
+      "anteil_a_cent": 4949,
+      "anteil_b_cent": 4950,
+      "saldo_beitrag": -4949
+    },
+    "s03": {
+      "anteil_a_cent": 0,
+      "anteil_b_cent": 2735,
+      "saldo_beitrag": 2735
+    },
+    "z2026-162": {
+      "anteil_a_cent": 2599,
+      "anteil_b_cent": 2600,
+      "saldo_beitrag": -2599
+    },
+    "s10n": {
+      "anteil_a_cent": 6950,
+      "anteil_b_cent": 6950,
+      "saldo_beitrag": 6950
+    },
+    "s10s": {
+      "anteil_a_cent": -7450,
+      "anteil_b_cent": -7450,
+      "saldo_beitrag": -7450
+    },
+    "z2026-163": {
+      "anteil_a_cent": 3990,
+      "anteil_b_cent": 3989,
+      "saldo_beitrag": 3989
+    },
+    "z2026-164": {
+      "anteil_a_cent": 700,
+      "anteil_b_cent": 699,
+      "saldo_beitrag": 699
+    },
+    "z2026-165": {
+      "anteil_a_cent": 4349,
+      "anteil_b_cent": 4350,
+      "saldo_beitrag": -4349
+    },
+    "s25d": {
+      "anteil_a_cent": 0,
+      "anteil_b_cent": 1560,
+      "saldo_beitrag": 0
+    },
+    "s09": {
+      "anteil_a_cent": 250,
+      "anteil_b_cent": 250,
+      "saldo_beitrag": 250
+    },
+    "s24b": {
+      "anteil_a_cent": 240,
+      "anteil_b_cent": 240,
+      "saldo_beitrag": 240
+    },
+    "z2026-166": {
+      "anteil_a_cent": 4391,
+      "anteil_b_cent": 4391,
+      "saldo_beitrag": -4391
+    },
+    "z2026-167": {
+      "anteil_a_cent": 2968,
+      "anteil_b_cent": 1484,
+      "saldo_beitrag": 1484
+    },
+    "z2026-168": {
+      "anteil_a_cent": 1635,
+      "anteil_b_cent": 1635,
+      "saldo_beitrag": 1635
+    },
+    "z2026-169": {
+      "anteil_a_cent": 4595,
+      "anteil_b_cent": 4595,
+      "saldo_beitrag": -4595
+    },
+    "z2026-170": {
+      "anteil_a_cent": 3508,
+      "anteil_b_cent": 3507,
+      "saldo_beitrag": 3507
+    },
+    "z2026-171": {
+      "anteil_a_cent": 2189,
+      "anteil_b_cent": 2190,
+      "saldo_beitrag": -2189
+    },
+    "z2026-172": {
+      "anteil_a_cent": 2298,
+      "anteil_b_cent": 4594,
+      "saldo_beitrag": 4594
+    },
+    "z2026-173": {
+      "anteil_a_cent": 0,
+      "anteil_b_cent": 9399,
+      "saldo_beitrag": 9399
+    },
+    "z2026-174": {
+      "anteil_a_cent": 6614,
+      "anteil_b_cent": 15435,
+      "saldo_beitrag": -6614
+    },
+    "z2026-175": {
+      "anteil_a_cent": 675,
+      "anteil_b_cent": 675,
+      "saldo_beitrag": -675
+    },
+    "z2026-176": {
+      "anteil_a_cent": 1049,
+      "anteil_b_cent": 2096,
+      "saldo_beitrag": 2096
+    },
+    "s14": {
+      "anteil_a_cent": 1065,
+      "anteil_b_cent": 1065,
+      "saldo_beitrag": 1065
+    },
+    "z2026-177": {
+      "anteil_a_cent": 0,
+      "anteil_b_cent": 4590,
+      "saldo_beitrag": 4590
+    },
+    "z2026-178": {
+      "anteil_a_cent": 857,
+      "anteil_b_cent": 857,
+      "saldo_beitrag": -857
+    },
+    "z2026-179": {
+      "anteil_a_cent": 0,
+      "anteil_b_cent": 2890,
+      "saldo_beitrag": 2890
+    },
+    "z2026-180": {
+      "anteil_a_cent": 515,
+      "anteil_b_cent": 516,
+      "saldo_beitrag": -515
+    },
+    "z2026-181": {
+      "anteil_a_cent": 284,
+      "anteil_b_cent": 568,
+      "saldo_beitrag": 568
+    },
+    "z2026-182": {
+      "anteil_a_cent": 3602,
+      "anteil_b_cent": 3601,
+      "saldo_beitrag": 3601
+    },
+    "z2026-183": {
+      "anteil_a_cent": 2050,
+      "anteil_b_cent": 2049,
+      "saldo_beitrag": 2049
+    },
+    "z2026-184": {
+      "anteil_a_cent": 1627,
+      "anteil_b_cent": 1627,
+      "saldo_beitrag": 1627
+    },
+    "s24c": {
+      "anteil_a_cent": 240,
+      "anteil_b_cent": 240,
+      "saldo_beitrag": 240
+    },
+    "z2026-185": {
+      "anteil_a_cent": 0,
+      "anteil_b_cent": 8990,
+      "saldo_beitrag": 0
+    },
+    "z2026-186": {
+      "anteil_a_cent": 2290,
+      "anteil_b_cent": 0,
+      "saldo_beitrag": -2290
+    },
+    "z2026-187": {
+      "anteil_a_cent": 2875,
+      "anteil_b_cent": 2874,
+      "saldo_beitrag": 2874
+    },
+    "z2026-188": {
+      "anteil_a_cent": 1815,
+      "anteil_b_cent": 3631,
+      "saldo_beitrag": -1815
+    },
+    "z2026-189": {
+      "anteil_a_cent": 2428,
+      "anteil_b_cent": 2428,
+      "saldo_beitrag": -2428
+    },
+    "z2026-190": {
+      "anteil_a_cent": 5691,
+      "anteil_b_cent": 5691,
+      "saldo_beitrag": 5691
+    },
+    "s11": {
+      "anteil_a_cent": -1251,
+      "anteil_b_cent": -1250,
+      "saldo_beitrag": -1250
+    },
+    "w-strom-2026-11-05": {
+      "anteil_a_cent": 4450,
+      "anteil_b_cent": 4450,
+      "saldo_beitrag": 4450
+    },
+    "z2026-191": {
+      "anteil_a_cent": 5750,
+      "anteil_b_cent": 5749,
+      "saldo_beitrag": 5749
+    },
+    "z2026-192": {
+      "anteil_a_cent": 2630,
+      "anteil_b_cent": 5260,
+      "saldo_beitrag": -2630
+    },
+    "s24d": {
+      "anteil_a_cent": 240,
+      "anteil_b_cent": 240,
+      "saldo_beitrag": 240
+    },
+    "z2026-193": {
+      "anteil_a_cent": 1429,
+      "anteil_b_cent": 1430,
+      "saldo_beitrag": -1429
+    },
+    "z2026-194": {
+      "anteil_a_cent": 341,
+      "anteil_b_cent": 340,
+      "saldo_beitrag": 340
+    },
+    "z2026-195": {
+      "anteil_a_cent": 145,
+      "anteil_b_cent": 145,
+      "saldo_beitrag": -145
+    },
+    "z2026-196": {
+      "anteil_a_cent": 3675,
+      "anteil_b_cent": 3674,
+      "saldo_beitrag": 3674
+    },
+    "z2026-197": {
+      "anteil_a_cent": 1350,
+      "anteil_b_cent": 1349,
+      "saldo_beitrag": 1349
+    },
+    "z2026-198": {
+      "anteil_a_cent": 1699,
+      "anteil_b_cent": 1700,
+      "saldo_beitrag": -1699
+    },
+    "s25e": {
+      "anteil_a_cent": 0,
+      "anteil_b_cent": 995,
+      "saldo_beitrag": 0
+    },
+    "z2026-199": {
+      "anteil_a_cent": 2918,
+      "anteil_b_cent": 2918,
+      "saldo_beitrag": -2918
+    },
+    "z2026-200": {
+      "anteil_a_cent": 500,
+      "anteil_b_cent": 999,
+      "saldo_beitrag": 999
+    },
+    "s15": {
+      "anteil_a_cent": 2950,
+      "anteil_b_cent": 2950,
+      "saldo_beitrag": 2950
+    },
+    "z2026-201": {
+      "anteil_a_cent": 3785,
+      "anteil_b_cent": 3785,
+      "saldo_beitrag": -3785
+    },
+    "s24e": {
+      "anteil_a_cent": 240,
+      "anteil_b_cent": 240,
+      "saldo_beitrag": 240
+    },
+    "z2026-202": {
+      "anteil_a_cent": 2391,
+      "anteil_b_cent": 2391,
+      "saldo_beitrag": -2391
+    },
+    "s12": {
+      "anteil_a_cent": 5000,
+      "anteil_b_cent": 3750,
+      "saldo_beitrag": -5000
+    },
+    "z2026-203": {
+      "anteil_a_cent": 900,
+      "anteil_b_cent": 899,
+      "saldo_beitrag": 899
+    },
+    "z2026-204": {
+      "anteil_a_cent": 2875,
+      "anteil_b_cent": 2874,
+      "saldo_beitrag": 2874
+    },
+    "s21": {
+      "anteil_a_cent": 1920,
+      "anteil_b_cent": 1920,
+      "saldo_beitrag": -1920
+    },
+    "z2026-205": {
+      "anteil_a_cent": 1039,
+      "anteil_b_cent": 1038,
+      "saldo_beitrag": 1038
+    },
+    "z2026-206": {
+      "anteil_a_cent": 1973,
+      "anteil_b_cent": 1974,
+      "saldo_beitrag": -1973
+    },
+    "s22": {
+      "anteil_a_cent": 834,
+      "anteil_b_cent": 1666,
+      "saldo_beitrag": 1666
+    },
+    "z2026-207": {
+      "anteil_a_cent": 4174,
+      "anteil_b_cent": 4175,
+      "saldo_beitrag": -4174
+    },
+    "s23": {
+      "anteil_a_cent": 490,
+      "anteil_b_cent": 490,
+      "saldo_beitrag": 490
+    },
+    "z2026-208": {
+      "anteil_a_cent": 526,
+      "anteil_b_cent": 264,
+      "saldo_beitrag": -526
+    },
+    "s04a": {
+      "anteil_a_cent": 2390,
+      "anteil_b_cent": 2390,
+      "saldo_beitrag": 2390
+    },
+    "z2026-209": {
+      "anteil_a_cent": 526,
+      "anteil_b_cent": 525,
+      "saldo_beitrag": 525
+    },
+    "z2026-210": {
+      "anteil_a_cent": 4443,
+      "anteil_b_cent": 4443,
+      "saldo_beitrag": 4443
+    },
+    "z2026-211": {
+      "anteil_a_cent": 0,
+      "anteil_b_cent": 2963,
+      "saldo_beitrag": 0
+    },
+    "z2026-212": {
+      "anteil_a_cent": 3166,
+      "anteil_b_cent": 5878,
+      "saldo_beitrag": 5878
+    },
+    "s04b": {
+      "anteil_a_cent": 2390,
+      "anteil_b_cent": 2390,
+      "saldo_beitrag": 2390
+    },
+    "z2026-213": {
+      "anteil_a_cent": 2124,
+      "anteil_b_cent": 2125,
+      "saldo_beitrag": -2124
+    },
+    "z2026-214": {
+      "anteil_a_cent": 1160,
+      "anteil_b_cent": 950,
+      "saldo_beitrag": -1160
+    },
+    "z2026-215": {
+      "anteil_a_cent": 4557,
+      "anteil_b_cent": 0,
+      "saldo_beitrag": -4557
+    },
+    "s17b": {
+      "anteil_a_cent": 3245,
+      "anteil_b_cent": 3245,
+      "saldo_beitrag": -3245
+    },
+    "z2026-216": {
+      "anteil_a_cent": 1001,
+      "anteil_b_cent": 1001,
+      "saldo_beitrag": 1001
+    },
+    "s17c": {
+      "anteil_a_cent": 3270,
+      "anteil_b_cent": 3270,
+      "saldo_beitrag": 3270
+    },
+    "s17a": {
+      "anteil_a_cent": 3219,
+      "anteil_b_cent": 3218,
+      "saldo_beitrag": 3218
+    },
+    "s24f": {
+      "anteil_a_cent": 240,
+      "anteil_b_cent": 240,
+      "saldo_beitrag": 240
+    },
+    "z2026-217": {
+      "anteil_a_cent": 888,
+      "anteil_b_cent": 478,
+      "saldo_beitrag": 478
+    },
+    "z2026-218": {
+      "anteil_a_cent": 3300,
+      "anteil_b_cent": 3299,
+      "saldo_beitrag": 3299
+    },
+    "z2026-219": {
+      "anteil_a_cent": 1573,
+      "anteil_b_cent": 1573,
+      "saldo_beitrag": -1573
+    },
+    "z2026-220": {
+      "anteil_a_cent": 345,
+      "anteil_b_cent": 345,
+      "saldo_beitrag": -345
+    },
+    "z2026-221": {
+      "anteil_a_cent": 3545,
+      "anteil_b_cent": 3545,
+      "saldo_beitrag": -3545
+    },
+    "z2026-222": {
+      "anteil_a_cent": 3117,
+      "anteil_b_cent": 3117,
+      "saldo_beitrag": 3117
+    },
+    "z2026-223": {
+      "anteil_a_cent": 3635,
+      "anteil_b_cent": 3634,
+      "saldo_beitrag": 3634
+    },
+    "z2026-224": {
+      "anteil_a_cent": 4495,
+      "anteil_b_cent": 4495,
+      "saldo_beitrag": -4495
+    }
+  },
+  "offene_abrechnung": {
+    "2026-11-30": {
+      "ids": [
+        "s01",
+        "s03",
+        "s04a",
+        "s04b",
+        "s05a",
+        "s05b",
+        "s06a",
+        "s06b",
+        "s08",
+        "s10n",
+        "s10s",
+        "s11",
+        "s12",
+        "s14",
+        "s15",
+        "s17a",
+        "s17b",
+        "s17c",
+        "s21",
+        "s22",
+        "s23",
+        "s24a",
+        "s24b",
+        "s24c",
+        "s24d",
+        "s24e",
+        "s24f",
+        "s25d",
+        "s25e",
+        "s27a",
+        "s27b",
+        "s27c",
+        "w-strom-2026-09-05",
+        "w-strom-2026-10-05",
+        "w-strom-2026-11-05",
+        "z2026-115",
+        "z2026-116",
+        "z2026-117",
+        "z2026-118",
+        "z2026-119",
+        "z2026-120",
+        "z2026-121",
+        "z2026-122",
+        "z2026-123",
+        "z2026-124",
+        "z2026-125",
+        "z2026-126",
+        "z2026-127",
+        "z2026-128",
+        "z2026-129",
+        "z2026-130",
+        "z2026-131",
+        "z2026-132",
+        "z2026-133",
+        "z2026-134",
+        "z2026-135",
+        "z2026-136",
+        "z2026-137",
+        "z2026-138",
+        "z2026-139",
+        "z2026-140",
+        "z2026-141",
+        "z2026-142",
+        "z2026-143",
+        "z2026-144",
+        "z2026-145",
+        "z2026-146",
+        "z2026-147",
+        "z2026-148",
+        "z2026-149",
+        "z2026-150",
+        "z2026-151",
+        "z2026-152",
+        "z2026-153",
+        "z2026-154",
+        "z2026-155",
+        "z2026-156",
+        "z2026-157",
+        "z2026-158",
+        "z2026-159",
+        "z2026-160",
+        "z2026-161",
+        "z2026-162",
+        "z2026-163",
+        "z2026-164",
+        "z2026-165",
+        "z2026-166",
+        "z2026-167",
+        "z2026-168",
+        "z2026-169",
+        "z2026-170",
+        "z2026-171",
+        "z2026-172",
+        "z2026-173",
+        "z2026-174",
+        "z2026-175",
+        "z2026-176",
+        "z2026-177",
+        "z2026-178",
+        "z2026-179",
+        "z2026-180",
+        "z2026-181",
+        "z2026-182",
+        "z2026-183",
+        "z2026-184",
+        "z2026-185",
+        "z2026-186",
+        "z2026-187",
+        "z2026-188",
+        "z2026-189",
+        "z2026-190",
+        "z2026-191",
+        "z2026-192",
+        "z2026-193",
+        "z2026-194",
+        "z2026-195",
+        "z2026-196",
+        "z2026-197",
+        "z2026-198",
+        "z2026-199",
+        "z2026-200",
+        "z2026-201",
+        "z2026-202",
+        "z2026-203",
+        "z2026-204",
+        "z2026-205",
+        "z2026-206",
+        "z2026-207",
+        "z2026-208",
+        "z2026-209",
+        "z2026-210",
+        "z2026-211",
+        "z2026-212",
+        "z2026-213",
+        "z2026-214",
+        "z2026-215",
+        "z2026-216",
+        "z2026-217",
+        "z2026-218",
+        "z2026-219",
+        "z2026-220",
+        "z2026-221",
+        "z2026-222",
+        "z2026-223",
+        "z2026-224"
+      ],
+      "anzahl": 145,
+      "von_datum": "2026-08-20",
+      "summe_cent": 671865,
+      "bezahlt_a_cent": 381739,
+      "bezahlt_b_cent": 290126,
+      "anteil_a_cent": 304012,
+      "anteil_b_cent": 367853,
+      "saldo_cent": 77727
+    },
+    "2026-10-31": {
+      "ids": [
+        "s01",
+        "s03",
+        "s05a",
+        "s05b",
+        "s06a",
+        "s06b",
+        "s08",
+        "s10n",
+        "s10s",
+        "s14",
+        "s24a",
+        "s24b",
+        "s24c",
+        "s25d",
+        "s27a",
+        "s27b",
+        "s27c",
+        "w-strom-2026-09-05",
+        "w-strom-2026-10-05",
+        "z2026-115",
+        "z2026-116",
+        "z2026-117",
+        "z2026-118",
+        "z2026-119",
+        "z2026-120",
+        "z2026-121",
+        "z2026-122",
+        "z2026-123",
+        "z2026-124",
+        "z2026-125",
+        "z2026-126",
+        "z2026-127",
+        "z2026-128",
+        "z2026-129",
+        "z2026-130",
+        "z2026-131",
+        "z2026-132",
+        "z2026-133",
+        "z2026-134",
+        "z2026-135",
+        "z2026-136",
+        "z2026-137",
+        "z2026-138",
+        "z2026-139",
+        "z2026-140",
+        "z2026-141",
+        "z2026-142",
+        "z2026-143",
+        "z2026-144",
+        "z2026-145",
+        "z2026-146",
+        "z2026-147",
+        "z2026-148",
+        "z2026-149",
+        "z2026-150",
+        "z2026-151",
+        "z2026-152",
+        "z2026-153",
+        "z2026-154",
+        "z2026-155",
+        "z2026-156",
+        "z2026-157",
+        "z2026-158",
+        "z2026-159",
+        "z2026-160",
+        "z2026-161",
+        "z2026-162",
+        "z2026-163",
+        "z2026-164",
+        "z2026-165",
+        "z2026-166",
+        "z2026-167",
+        "z2026-168",
+        "z2026-169",
+        "z2026-170",
+        "z2026-171",
+        "z2026-172",
+        "z2026-173",
+        "z2026-174",
+        "z2026-175",
+        "z2026-176",
+        "z2026-177",
+        "z2026-178",
+        "z2026-179",
+        "z2026-180",
+        "z2026-181",
+        "z2026-182",
+        "z2026-183",
+        "z2026-184",
+        "z2026-185"
+      ],
+      "anzahl": 90,
+      "von_datum": "2026-08-20",
+      "summe_cent": 427001,
+      "bezahlt_a_cent": 249049,
+      "bezahlt_b_cent": 177952,
+      "anteil_a_cent": 183311,
+      "anteil_b_cent": 243690,
+      "saldo_cent": 65738
+    }
+  },
+  "abrechnungen": {
+    "AB0": {
+      "ids": [
+        "s20a",
+        "s20b",
+        "z2025-001",
+        "z2025-002",
+        "z2025-003",
+        "z2025-004",
+        "z2025-005",
+        "z2025-006",
+        "z2025-007",
+        "z2025-008",
+        "z2025-009",
+        "z2025-010",
+        "z2025-011",
+        "z2025-012",
+        "z2025-013",
+        "z2025-014",
+        "z2025-015",
+        "z2025-016",
+        "z2025-017",
+        "z2025-018",
+        "z2025-019",
+        "z2025-020",
+        "z2025-021",
+        "z2025-022",
+        "z2025-023",
+        "z2025-024",
+        "z2025-025",
+        "z2025-026",
+        "z2025-027",
+        "z2025-028",
+        "z2025-029",
+        "z2025-030",
+        "z2025-031",
+        "z2025-032",
+        "z2025-033",
+        "z2025-034",
+        "z2025-035",
+        "z2025-036",
+        "z2025-037",
+        "z2025-038",
+        "z2025-039",
+        "z2025-040",
+        "z2025-041",
+        "z2025-042",
+        "z2025-043",
+        "z2025-044",
+        "z2025-045",
+        "z2025-046",
+        "z2025-047",
+        "z2025-048",
+        "z2025-049",
+        "z2025-050",
+        "z2025-051",
+        "z2025-052",
+        "z2025-053",
+        "z2025-054",
+        "z2025-055",
+        "z2025-056",
+        "z2025-057",
+        "z2025-058",
+        "z2025-059",
+        "z2025-060",
+        "z2025-061",
+        "z2025-062",
+        "z2025-063",
+        "z2025-064",
+        "z2025-065",
+        "z2025-066",
+        "z2025-067",
+        "z2025-068",
+        "z2025-069",
+        "z2025-070",
+        "z2025-071",
+        "z2025-072",
+        "z2025-073",
+        "z2025-074",
+        "z2025-075",
+        "z2025-076",
+        "z2025-077",
+        "z2025-078",
+        "z2025-079",
+        "z2025-080",
+        "z2025-081",
+        "z2025-082",
+        "z2025-083",
+        "z2025-084",
+        "z2025-085",
+        "z2025-086",
+        "z2025-087",
+        "z2025-088",
+        "z2025-089",
+        "z2025-090",
+        "z2025-091",
+        "z2025-092",
+        "z2025-093",
+        "z2025-094",
+        "z2025-095",
+        "z2025-096",
+        "z2025-097",
+        "z2025-098",
+        "z2025-099",
+        "z2025-100",
+        "z2025-101",
+        "z2025-102",
+        "z2025-103",
+        "z2025-104",
+        "z2025-105",
+        "z2025-106",
+        "z2025-107",
+        "z2025-108",
+        "z2025-109",
+        "z2025-110",
+        "z2025-111",
+        "z2025-112",
+        "z2025-113",
+        "z2025-114",
+        "z2025-115",
+        "z2025-116",
+        "z2025-117",
+        "z2025-118",
+        "z2025-119",
+        "z2025-120",
+        "z2025-121",
+        "z2025-122",
+        "z2025-123",
+        "z2025-124",
+        "z2025-125",
+        "z2025-126",
+        "z2025-127",
+        "z2025-128",
+        "z2025-129",
+        "z2025-130",
+        "z2025-131",
+        "z2025-132",
+        "z2025-133",
+        "z2025-134",
+        "z2025-135",
+        "z2025-136",
+        "z2025-137",
+        "z2025-138",
+        "z2025-139",
+        "z2025-140",
+        "z2025-141",
+        "z2025-142",
+        "z2025-143",
+        "z2025-144",
+        "z2025-145",
+        "z2025-146",
+        "z2025-147",
+        "z2025-148",
+        "z2025-149",
+        "z2025-150",
+        "z2025-151",
+        "z2025-152",
+        "z2025-153",
+        "z2025-154",
+        "z2025-155",
+        "z2025-156",
+        "z2025-157",
+        "z2025-158",
+        "z2025-159",
+        "z2025-160",
+        "z2025-161",
+        "z2025-162",
+        "z2025-163",
+        "z2025-164",
+        "z2025-165",
+        "z2025-166",
+        "z2025-167",
+        "z2025-168",
+        "z2025-169",
+        "z2025-170",
+        "z2025-171",
+        "z2025-172",
+        "z2025-173",
+        "z2025-174",
+        "z2025-175",
+        "z2025-176",
+        "z2025-177",
+        "z2025-178",
+        "z2025-179",
+        "z2025-180",
+        "z2025-181",
+        "z2025-182",
+        "z2025-183",
+        "z2025-184",
+        "z2025-185",
+        "z2025-186",
+        "z2025-187",
+        "z2025-188",
+        "z2025-189",
+        "z2025-190",
+        "z2025-191",
+        "z2025-192",
+        "z2025-193",
+        "z2025-194",
+        "z2025-195",
+        "z2025-196",
+        "z2025-197",
+        "z2025-198",
+        "z2025-199",
+        "z2025-200",
+        "z2025-201",
+        "z2025-202",
+        "z2025-203",
+        "z2025-204",
+        "z2025-205",
+        "z2025-206",
+        "z2025-207",
+        "z2025-208",
+        "z2025-209",
+        "z2025-210",
+        "z2025-211"
+      ],
+      "anzahl": 213,
+      "von_datum": "2025-06-01",
+      "summe_cent": 1759901,
+      "bezahlt_a_cent": 857839,
+      "bezahlt_b_cent": 902062,
+      "anteil_a_cent": 964846,
+      "anteil_b_cent": 795055,
+      "saldo_cent": -107007
+    },
+    "AB1": {
+      "ids": [
+        "s02",
+        "s10",
+        "s13",
+        "s16",
+        "s18",
+        "s25a",
+        "s25b",
+        "s25c",
+        "s26b",
+        "s26c",
+        "s26d",
+        "s28",
+        "s29",
+        "s30",
+        "w-strom-2026-06-05",
+        "w-strom-2026-07-05",
+        "w-strom-2026-08-05",
+        "z2026-001",
+        "z2026-002",
+        "z2026-003",
+        "z2026-004",
+        "z2026-005",
+        "z2026-006",
+        "z2026-007",
+        "z2026-008",
+        "z2026-009",
+        "z2026-010",
+        "z2026-011",
+        "z2026-012",
+        "z2026-013",
+        "z2026-014",
+        "z2026-015",
+        "z2026-016",
+        "z2026-017",
+        "z2026-018",
+        "z2026-019",
+        "z2026-020",
+        "z2026-021",
+        "z2026-022",
+        "z2026-023",
+        "z2026-024",
+        "z2026-025",
+        "z2026-026",
+        "z2026-027",
+        "z2026-028",
+        "z2026-029",
+        "z2026-030",
+        "z2026-031",
+        "z2026-032",
+        "z2026-033",
+        "z2026-034",
+        "z2026-035",
+        "z2026-036",
+        "z2026-037",
+        "z2026-038",
+        "z2026-039",
+        "z2026-040",
+        "z2026-041",
+        "z2026-042",
+        "z2026-043",
+        "z2026-044",
+        "z2026-045",
+        "z2026-046",
+        "z2026-047",
+        "z2026-048",
+        "z2026-049",
+        "z2026-050",
+        "z2026-051",
+        "z2026-052",
+        "z2026-053",
+        "z2026-054",
+        "z2026-055",
+        "z2026-056",
+        "z2026-057",
+        "z2026-058",
+        "z2026-059",
+        "z2026-060",
+        "z2026-061",
+        "z2026-062",
+        "z2026-063",
+        "z2026-064",
+        "z2026-065",
+        "z2026-066",
+        "z2026-067",
+        "z2026-068",
+        "z2026-069",
+        "z2026-070",
+        "z2026-071",
+        "z2026-072",
+        "z2026-073",
+        "z2026-074",
+        "z2026-075",
+        "z2026-076",
+        "z2026-077",
+        "z2026-078",
+        "z2026-079",
+        "z2026-080",
+        "z2026-081",
+        "z2026-082",
+        "z2026-083",
+        "z2026-084",
+        "z2026-085",
+        "z2026-086",
+        "z2026-087",
+        "z2026-088",
+        "z2026-089",
+        "z2026-090",
+        "z2026-091",
+        "z2026-092",
+        "z2026-093",
+        "z2026-094",
+        "z2026-095",
+        "z2026-096",
+        "z2026-097",
+        "z2026-098",
+        "z2026-099",
+        "z2026-100",
+        "z2026-101",
+        "z2026-102",
+        "z2026-103",
+        "z2026-104",
+        "z2026-105",
+        "z2026-106",
+        "z2026-107",
+        "z2026-108",
+        "z2026-109",
+        "z2026-110",
+        "z2026-111",
+        "z2026-112",
+        "z2026-113",
+        "z2026-114"
+      ],
+      "anzahl": 131,
+      "von_datum": "2026-06-01",
+      "summe_cent": 1335899,
+      "bezahlt_a_cent": 542238,
+      "bezahlt_b_cent": 793661,
+      "anteil_a_cent": 720265,
+      "anteil_b_cent": 615634,
+      "saldo_cent": -178027
+    }
+  },
+  "testfilter": {
+    "FA": {
+      "ids": [
+        "z2026-001",
+        "z2026-002",
+        "s30",
+        "s28",
+        "z2026-003",
+        "s29",
+        "w-strom-2026-06-05",
+        "z2026-004",
+        "z2026-005",
+        "s16",
+        "z2026-006",
+        "z2026-007",
+        "s25a",
+        "z2026-008",
+        "z2026-009",
+        "z2026-010",
+        "z2026-011",
+        "z2026-012",
+        "z2026-013",
+        "z2026-014",
+        "z2026-015",
+        "z2026-016",
+        "z2026-017",
+        "z2026-018",
+        "z2026-019",
+        "z2026-020",
+        "z2026-021",
+        "z2026-022",
+        "z2026-023",
+        "z2026-024",
+        "s18",
+        "z2026-025",
+        "z2026-026",
+        "z2026-027",
+        "z2026-028",
+        "z2026-029",
+        "z2026-030",
+        "z2026-031",
+        "z2026-032",
+        "z2026-033",
+        "z2026-034",
+        "z2026-035",
+        "z2026-036",
+        "s02",
+        "z2026-037",
+        "w-strom-2026-07-05",
+        "z2026-038",
+        "z2026-039",
+        "z2026-040",
+        "s25b",
+        "z2026-041",
+        "z2026-042",
+        "z2026-043",
+        "z2026-044",
+        "z2026-045",
+        "z2026-046",
+        "z2026-047",
+        "z2026-048",
+        "z2026-049",
+        "s10",
+        "z2026-050",
+        "z2026-051",
+        "z2026-052",
+        "z2026-053",
+        "z2026-054",
+        "z2026-055",
+        "z2026-056",
+        "z2026-057",
+        "z2026-058",
+        "z2026-059",
+        "z2026-060",
+        "z2026-061",
+        "z2026-062",
+        "z2026-063",
+        "z2026-064",
+        "z2026-065",
+        "z2026-066",
+        "z2026-067",
+        "z2026-068",
+        "z2026-069",
+        "z2026-070",
+        "z2026-071",
+        "z2026-072",
+        "z2026-073",
+        "z2026-074",
+        "z2026-075",
+        "z2026-076",
+        "z2026-077",
+        "z2026-078",
+        "z2026-079",
+        "z2026-080",
+        "z2026-081",
+        "z2026-082",
+        "s26b",
+        "w-strom-2026-08-05",
+        "z2026-083",
+        "z2026-084",
+        "z2026-085",
+        "z2026-086",
+        "z2026-087",
+        "s13",
+        "s26c",
+        "s26d",
+        "s25c",
+        "z2026-088",
+        "z2026-089",
+        "z2026-090",
+        "z2026-091",
+        "z2026-092",
+        "z2026-093",
+        "z2026-094",
+        "z2026-095",
+        "z2026-096",
+        "z2026-097",
+        "z2026-098",
+        "s08",
+        "z2026-099",
+        "z2026-100",
+        "z2026-101",
+        "z2026-102",
+        "z2026-103",
+        "z2026-104",
+        "z2026-105",
+        "z2026-106",
+        "z2026-107",
+        "z2026-108",
+        "z2026-109",
+        "z2026-110",
+        "z2026-111",
+        "z2026-112",
+        "z2026-113",
+        "z2026-114",
+        "s06a",
+        "z2026-115",
+        "z2026-116",
+        "z2026-117",
+        "z2026-118",
+        "z2026-119",
+        "w-strom-2026-09-05",
+        "z2026-120",
+        "z2026-121",
+        "z2026-122",
+        "z2026-123",
+        "s06b",
+        "z2026-124",
+        "z2026-125",
+        "s27a",
+        "z2026-126",
+        "z2026-127",
+        "z2026-128",
+        "z2026-129",
+        "z2026-130",
+        "s01",
+        "s27b",
+        "z2026-131",
+        "z2026-132",
+        "z2026-133",
+        "z2026-134",
+        "z2026-135",
+        "z2026-136",
+        "z2026-137",
+        "s27c",
+        "z2026-138",
+        "z2026-139",
+        "z2026-140",
+        "z2026-141",
+        "z2026-142",
+        "z2026-143",
+        "z2026-144",
+        "z2026-145",
+        "z2026-146",
+        "z2026-147",
+        "z2026-148",
+        "z2026-149",
+        "z2026-150",
+        "z2026-151",
+        "z2026-152",
+        "z2026-153",
+        "s05a",
+        "s24a",
+        "z2026-154",
+        "z2026-155",
+        "z2026-156",
+        "z2026-157",
+        "w-strom-2026-10-05",
+        "z2026-158",
+        "s05b",
+        "z2026-159",
+        "z2026-160",
+        "z2026-161",
+        "s03",
+        "z2026-162",
+        "s10n",
+        "s10s",
+        "z2026-163",
+        "z2026-164",
+        "z2026-165",
+        "s25d",
+        "s24b",
+        "z2026-166",
+        "z2026-167",
+        "z2026-168",
+        "z2026-169",
+        "z2026-170",
+        "z2026-171",
+        "z2026-172",
+        "z2026-173",
+        "z2026-174",
+        "z2026-175",
+        "z2026-176",
+        "s14",
+        "z2026-177",
+        "z2026-178",
+        "z2026-179",
+        "z2026-180",
+        "z2026-181",
+        "z2026-182",
+        "z2026-183",
+        "z2026-184",
+        "s24c",
+        "z2026-185",
+        "z2026-186",
+        "z2026-187",
+        "z2026-188",
+        "z2026-189",
+        "z2026-190",
+        "s11",
+        "w-strom-2026-11-05",
+        "z2026-191",
+        "z2026-192",
+        "s24d",
+        "z2026-193",
+        "z2026-194",
+        "z2026-195",
+        "z2026-196",
+        "z2026-197",
+        "z2026-198",
+        "s25e",
+        "z2026-199",
+        "z2026-200",
+        "s15",
+        "z2026-201",
+        "s24e",
+        "z2026-202",
+        "s12",
+        "z2026-203",
+        "z2026-204",
+        "s21",
+        "z2026-205",
+        "z2026-206",
+        "s22",
+        "z2026-207",
+        "s23",
+        "z2026-208",
+        "s04a",
+        "z2026-209",
+        "z2026-210",
+        "z2026-211",
+        "z2026-212",
+        "s04b",
+        "z2026-213",
+        "z2026-214",
+        "z2026-215",
+        "s17b",
+        "z2026-216",
+        "s17c",
+        "s17a",
+        "s24f",
+        "z2026-217",
+        "z2026-218",
+        "z2026-219",
+        "z2026-220",
+        "z2026-221",
+        "z2026-222",
+        "z2026-223",
+        "z2026-224"
+      ],
+      "kennzahlen": {
+        "zeitraum": {
+          "von": "2026-01-01",
+          "bis": "2026-12-31"
+        },
+        "summe_cent": 2007764,
+        "anzahl": 276,
+        "monate": 12,
+        "durchschnitt_je_monat_cent": 167314,
+        "durchschnitt_je_eintrag_cent": 7275,
+        "vorperiode": {
+          "zeitraum": {
+            "von": "2025-01-01",
+            "bis": "2025-12-31"
+          },
+          "summe_cent": 1759901,
+          "veraenderung_cent": 247863,
+          "veraenderung_promille": 141
+        },
+        "vorjahr": {
+          "zeitraum": {
+            "von": "2025-01-01",
+            "bis": "2025-12-31"
+          },
+          "summe_cent": 1759901,
+          "veraenderung_cent": 247863,
+          "veraenderung_promille": 141
+        },
+        "groesste_kategorie": {
+          "kategorie_id": "lebensmittel",
+          "summe_cent": 701993
+        },
+        "groesster_eintrag_id": "s13"
+      },
+      "verlauf": {
+        "monat": [
+          {
+            "schluessel": "2026-01",
+            "von": "2026-01-01",
+            "bis": "2026-01-31",
+            "summe_cent": 0,
+            "anzahl": 0,
+            "anteil_a_cent": 0,
+            "anteil_b_cent": 0,
+            "bezahlt_a_cent": 0,
+            "bezahlt_b_cent": 0,
+            "vorjahr_summe_cent": null,
+            "gleitend_cent": null
+          },
+          {
+            "schluessel": "2026-02",
+            "von": "2026-02-01",
+            "bis": "2026-02-28",
+            "summe_cent": 0,
+            "anzahl": 0,
+            "anteil_a_cent": 0,
+            "anteil_b_cent": 0,
+            "bezahlt_a_cent": 0,
+            "bezahlt_b_cent": 0,
+            "vorjahr_summe_cent": null,
+            "gleitend_cent": null
+          },
+          {
+            "schluessel": "2026-03",
+            "von": "2026-03-01",
+            "bis": "2026-03-31",
+            "summe_cent": 0,
+            "anzahl": 0,
+            "anteil_a_cent": 0,
+            "anteil_b_cent": 0,
+            "bezahlt_a_cent": 0,
+            "bezahlt_b_cent": 0,
+            "vorjahr_summe_cent": null,
+            "gleitend_cent": 0
+          },
+          {
+            "schluessel": "2026-04",
+            "von": "2026-04-01",
+            "bis": "2026-04-30",
+            "summe_cent": 0,
+            "anzahl": 0,
+            "anteil_a_cent": 0,
+            "anteil_b_cent": 0,
+            "bezahlt_a_cent": 0,
+            "bezahlt_b_cent": 0,
+            "vorjahr_summe_cent": null,
+            "gleitend_cent": 0
+          },
+          {
+            "schluessel": "2026-05",
+            "von": "2026-05-01",
+            "bis": "2026-05-31",
+            "summe_cent": 0,
+            "anzahl": 0,
+            "anteil_a_cent": 0,
+            "anteil_b_cent": 0,
+            "bezahlt_a_cent": 0,
+            "bezahlt_b_cent": 0,
+            "vorjahr_summe_cent": null,
+            "gleitend_cent": 0
+          },
+          {
+            "schluessel": "2026-06",
+            "von": "2026-06-01",
+            "bis": "2026-06-30",
+            "summe_cent": 221264,
+            "anzahl": 41,
+            "anteil_a_cent": 105657,
+            "anteil_b_cent": 115607,
+            "bezahlt_a_cent": 144968,
+            "bezahlt_b_cent": 76296,
+            "vorjahr_summe_cent": 177606,
+            "gleitend_cent": 73755
+          },
+          {
+            "schluessel": "2026-07",
+            "von": "2026-07-01",
+            "bis": "2026-07-31",
+            "summe_cent": 485346,
+            "anzahl": 45,
+            "anteil_a_cent": 291739,
+            "anteil_b_cent": 193607,
+            "bezahlt_a_cent": 174483,
+            "bezahlt_b_cent": 310863,
+            "vorjahr_summe_cent": 530142,
+            "gleitend_cent": 235537
+          },
+          {
+            "schluessel": "2026-08",
+            "von": "2026-08-01",
+            "bis": "2026-08-31",
+            "summe_cent": 632929,
+            "anzahl": 46,
+            "anteil_a_cent": 324689,
+            "anteil_b_cent": 308240,
+            "bezahlt_a_cent": 226427,
+            "bezahlt_b_cent": 406502,
+            "vorjahr_summe_cent": 542687,
+            "gleitend_cent": 446513
+          },
+          {
+            "schluessel": "2026-09",
+            "von": "2026-09-01",
+            "bis": "2026-09-30",
+            "summe_cent": 217324,
+            "anzahl": 45,
+            "anteil_a_cent": 99070,
+            "anteil_b_cent": 118254,
+            "bezahlt_a_cent": 129661,
+            "bezahlt_b_cent": 87663,
+            "vorjahr_summe_cent": 190212,
+            "gleitend_cent": 445200
+          },
+          {
+            "schluessel": "2026-10",
+            "von": "2026-10-01",
+            "bis": "2026-10-31",
+            "summe_cent": 206037,
+            "anzahl": 44,
+            "anteil_a_cent": 82421,
+            "anteil_b_cent": 123616,
+            "bezahlt_a_cent": 115748,
+            "bezahlt_b_cent": 90289,
+            "vorjahr_summe_cent": 130778,
+            "gleitend_cent": 352097
+          },
+          {
+            "schluessel": "2026-11",
+            "von": "2026-11-01",
+            "bis": "2026-11-30",
+            "summe_cent": 244864,
+            "anzahl": 55,
+            "anteil_a_cent": 120701,
+            "anteil_b_cent": 124163,
+            "bezahlt_a_cent": 132690,
+            "bezahlt_b_cent": 112174,
+            "vorjahr_summe_cent": 188476,
+            "gleitend_cent": 222742
+          },
+          {
+            "schluessel": "2026-12",
+            "von": "2026-12-01",
+            "bis": "2026-12-31",
+            "summe_cent": 0,
+            "anzahl": 0,
+            "anteil_a_cent": 0,
+            "anteil_b_cent": 0,
+            "bezahlt_a_cent": 0,
+            "bezahlt_b_cent": 0,
+            "vorjahr_summe_cent": null,
+            "gleitend_cent": 150300
+          }
+        ],
+        "quartal": [
+          {
+            "schluessel": "2026-Q1",
+            "von": "2026-01-01",
+            "bis": "2026-03-31",
+            "summe_cent": 0,
+            "anzahl": 0,
+            "anteil_a_cent": 0,
+            "anteil_b_cent": 0,
+            "bezahlt_a_cent": 0,
+            "bezahlt_b_cent": 0,
+            "vorjahr_summe_cent": null,
+            "gleitend_cent": null
+          },
+          {
+            "schluessel": "2026-Q2",
+            "von": "2026-04-01",
+            "bis": "2026-06-30",
+            "summe_cent": 221264,
+            "anzahl": 41,
+            "anteil_a_cent": 105657,
+            "anteil_b_cent": 115607,
+            "bezahlt_a_cent": 144968,
+            "bezahlt_b_cent": 76296,
+            "vorjahr_summe_cent": 177606,
+            "gleitend_cent": null
+          },
+          {
+            "schluessel": "2026-Q3",
+            "von": "2026-07-01",
+            "bis": "2026-09-30",
+            "summe_cent": 1335599,
+            "anzahl": 136,
+            "anteil_a_cent": 715498,
+            "anteil_b_cent": 620101,
+            "bezahlt_a_cent": 530571,
+            "bezahlt_b_cent": 805028,
+            "vorjahr_summe_cent": 1263041,
+            "gleitend_cent": 518954
+          },
+          {
+            "schluessel": "2026-Q4",
+            "von": "2026-10-01",
+            "bis": "2026-12-31",
+            "summe_cent": 450901,
+            "anzahl": 99,
+            "anteil_a_cent": 203122,
+            "anteil_b_cent": 247779,
+            "bezahlt_a_cent": 248438,
+            "bezahlt_b_cent": 202463,
+            "vorjahr_summe_cent": 319254,
+            "gleitend_cent": 669255
+          }
+        ]
+      },
+      "rangliste": {
+        "kategorie": [
+          {
+            "gruppe": "lebensmittel",
+            "summe_cent": 701993,
+            "anzahl": 149,
+            "promille": 349,
+            "durchschnitt_je_eintrag_cent": 4711,
+            "durchschnitt_je_monat_cent": 58499,
+            "vorperiode_cent": 544380,
+            "vorjahr_cent": 544380
+          },
+          {
+            "gruppe": "urlaub",
+            "summe_cent": 635738,
+            "anzahl": 8,
+            "promille": 316,
+            "durchschnitt_je_eintrag_cent": 79467,
+            "durchschnitt_je_monat_cent": 52978,
+            "vorperiode_cent": 649037,
+            "vorjahr_cent": 649037
+          },
+          {
+            "gruppe": "garten",
+            "summe_cent": 179989,
+            "anzahl": 19,
+            "promille": 89,
+            "durchschnitt_je_eintrag_cent": 9473,
+            "durchschnitt_je_monat_cent": 14999,
+            "vorperiode_cent": 86438,
+            "vorjahr_cent": 86438
+          },
+          {
+            "gruppe": "tanken",
+            "summe_cent": 136614,
+            "anzahl": 20,
+            "promille": 68,
+            "durchschnitt_je_eintrag_cent": 6831,
+            "durchschnitt_je_monat_cent": 11385,
+            "vorperiode_cent": 96362,
+            "vorjahr_cent": 96362
+          },
+          {
+            "gruppe": "restaurant",
+            "summe_cent": 131022,
+            "anzahl": 17,
+            "promille": 65,
+            "durchschnitt_je_eintrag_cent": 7707,
+            "durchschnitt_je_monat_cent": 10919,
+            "vorperiode_cent": 114498,
+            "vorjahr_cent": 114498
+          },
+          {
+            "gruppe": "drogerie",
+            "summe_cent": 65716,
+            "anzahl": 29,
+            "promille": 32,
+            "durchschnitt_je_eintrag_cent": 2266,
+            "durchschnitt_je_monat_cent": 5476,
+            "vorperiode_cent": 29129,
+            "vorjahr_cent": 29129
+          },
+          {
+            "gruppe": "strom",
+            "summe_cent": 53400,
+            "anzahl": 6,
+            "promille": 26,
+            "durchschnitt_je_eintrag_cent": 8900,
+            "durchschnitt_je_monat_cent": 4450,
+            "vorperiode_cent": 50196,
+            "vorjahr_cent": 50196
+          },
+          {
+            "gruppe": "haushalt",
+            "summe_cent": 40097,
+            "anzahl": 5,
+            "promille": 19,
+            "durchschnitt_je_eintrag_cent": 8019,
+            "durchschnitt_je_monat_cent": 3341,
+            "vorperiode_cent": 132314,
+            "vorjahr_cent": 132314
+          },
+          {
+            "gruppe": "geschenke",
+            "summe_cent": 37187,
+            "anzahl": 6,
+            "promille": 18,
+            "durchschnitt_je_eintrag_cent": 6198,
+            "durchschnitt_je_monat_cent": 3099,
+            "vorperiode_cent": 35569,
+            "vorjahr_cent": 35569
+          },
+          {
+            "gruppe": "apotheke",
+            "summe_cent": 11878,
+            "anzahl": 8,
+            "promille": 5,
+            "durchschnitt_je_eintrag_cent": 1485,
+            "durchschnitt_je_monat_cent": 990,
+            "vorperiode_cent": 16558,
+            "vorjahr_cent": 16558
+          },
+          {
+            "gruppe": "sonstiges",
+            "summe_cent": 11030,
+            "anzahl": 8,
+            "promille": 5,
+            "durchschnitt_je_eintrag_cent": 1379,
+            "durchschnitt_je_monat_cent": 919,
+            "vorperiode_cent": 5420,
+            "vorjahr_cent": 5420
+          },
+          {
+            "gruppe": "haustier",
+            "summe_cent": 3100,
+            "anzahl": 1,
+            "promille": 1,
+            "durchschnitt_je_eintrag_cent": 3100,
+            "durchschnitt_je_monat_cent": 258,
+            "vorperiode_cent": 0,
+            "vorjahr_cent": 0
+          }
+        ],
+        "zahlungsart": [
+          {
+            "gruppe": "konto",
+            "summe_cent": 1784633,
+            "anzahl": 218,
+            "promille": 888,
+            "durchschnitt_je_eintrag_cent": 8186,
+            "durchschnitt_je_monat_cent": 148719,
+            "vorperiode_cent": 1600246,
+            "vorjahr_cent": 1600246
+          },
+          {
+            "gruppe": "pluxee",
+            "summe_cent": 168595,
+            "anzahl": 30,
+            "promille": 83,
+            "durchschnitt_je_eintrag_cent": 5620,
+            "durchschnitt_je_monat_cent": 14050,
+            "vorperiode_cent": 133272,
+            "vorjahr_cent": 133272
+          },
+          {
+            "gruppe": "bar",
+            "summe_cent": 49536,
+            "anzahl": 27,
+            "promille": 24,
+            "durchschnitt_je_eintrag_cent": 1835,
+            "durchschnitt_je_monat_cent": 4128,
+            "vorperiode_cent": 26383,
+            "vorjahr_cent": 26383
+          },
+          {
+            "gruppe": "za-lagerhaus",
+            "summe_cent": 5000,
+            "anzahl": 1,
+            "promille": 2,
+            "durchschnitt_je_eintrag_cent": 5000,
+            "durchschnitt_je_monat_cent": 417,
+            "vorperiode_cent": 0,
+            "vorjahr_cent": 0
+          }
+        ],
+        "haendler": [
+          {
+            "gruppe": "Hotel Seeblick",
+            "summe_cent": 379005,
+            "anzahl": 4,
+            "promille": 188,
+            "durchschnitt_je_eintrag_cent": 94751,
+            "durchschnitt_je_monat_cent": 31584,
+            "vorperiode_cent": 117770,
+            "vorjahr_cent": 117770
+          },
+          {
+            "gruppe": "Billa",
+            "summe_cent": 316446,
+            "anzahl": 59,
+            "promille": 157,
+            "durchschnitt_je_eintrag_cent": 5363,
+            "durchschnitt_je_monat_cent": 26371,
+            "vorperiode_cent": 223406,
+            "vorjahr_cent": 223406
+          },
+          {
+            "gruppe": "ÖBB",
+            "summe_cent": 256733,
+            "anzahl": 4,
+            "promille": 127,
+            "durchschnitt_je_eintrag_cent": 64183,
+            "durchschnitt_je_monat_cent": 21394,
+            "vorperiode_cent": 447801,
+            "vorjahr_cent": 447801
+          },
+          {
+            "gruppe": "Hofer",
+            "summe_cent": 209885,
+            "anzahl": 28,
+            "promille": 104,
+            "durchschnitt_je_eintrag_cent": 7496,
+            "durchschnitt_je_monat_cent": 17490,
+            "vorperiode_cent": 170804,
+            "vorjahr_cent": 170804
+          },
+          {
+            "gruppe": "Spar",
+            "summe_cent": 159934,
+            "anzahl": 39,
+            "promille": 79,
+            "durchschnitt_je_eintrag_cent": 4101,
+            "durchschnitt_je_monat_cent": 13328,
+            "vorperiode_cent": 138171,
+            "vorjahr_cent": 138171
+          },
+          {
+            "gruppe": "OMV",
+            "summe_cent": 126603,
+            "anzahl": 18,
+            "promille": 63,
+            "durchschnitt_je_eintrag_cent": 7034,
+            "durchschnitt_je_monat_cent": 10550,
+            "vorperiode_cent": 69790,
+            "vorjahr_cent": 69790
+          },
+          {
+            "gruppe": "Lagerhaus",
+            "summe_cent": 103256,
+            "anzahl": 8,
+            "promille": 51,
+            "durchschnitt_je_eintrag_cent": 12907,
+            "durchschnitt_je_monat_cent": 8605,
+            "vorperiode_cent": 60690,
+            "vorjahr_cent": 60690
+          },
+          {
+            "gruppe": "Bauhaus",
+            "summe_cent": 71213,
+            "anzahl": 9,
+            "promille": 35,
+            "durchschnitt_je_eintrag_cent": 7913,
+            "durchschnitt_je_monat_cent": 5934,
+            "vorperiode_cent": 25748,
+            "vorjahr_cent": 25748
+          },
+          {
+            "gruppe": "Energie AG",
+            "summe_cent": 53400,
+            "anzahl": 6,
+            "promille": 26,
+            "durchschnitt_je_eintrag_cent": 8900,
+            "durchschnitt_je_monat_cent": 4450,
+            "vorperiode_cent": 50196,
+            "vorjahr_cent": 50196
+          },
+          {
+            "gruppe": "Pizzeria Bella Vista",
+            "summe_cent": 52658,
+            "anzahl": 6,
+            "promille": 26,
+            "durchschnitt_je_eintrag_cent": 8776,
+            "durchschnitt_je_monat_cent": 4388,
+            "vorperiode_cent": 50702,
+            "vorjahr_cent": 50702
+          },
+          {
+            "gruppe": "Café am Platz",
+            "summe_cent": 51364,
+            "anzahl": 8,
+            "promille": 25,
+            "durchschnitt_je_eintrag_cent": 6421,
+            "durchschnitt_je_monat_cent": 4280,
+            "vorperiode_cent": 29895,
+            "vorjahr_cent": 29895
+          },
+          {
+            "gruppe": "dm",
+            "summe_cent": 35206,
+            "anzahl": 14,
+            "promille": 17,
+            "durchschnitt_je_eintrag_cent": 2515,
+            "durchschnitt_je_monat_cent": 2934,
+            "vorperiode_cent": 18551,
+            "vorjahr_cent": 18551
+          },
+          {
+            "gruppe": "Gasthaus Zur Linde",
+            "summe_cent": 27000,
+            "anzahl": 3,
+            "promille": 13,
+            "durchschnitt_je_eintrag_cent": 9000,
+            "durchschnitt_je_monat_cent": 2250,
+            "vorperiode_cent": 33901,
+            "vorjahr_cent": 33901
+          },
+          {
+            "gruppe": "BIPA",
+            "summe_cent": 23715,
+            "anzahl": 10,
+            "promille": 11,
+            "durchschnitt_je_eintrag_cent": 2372,
+            "durchschnitt_je_monat_cent": 1976,
+            "vorperiode_cent": 10578,
+            "vorjahr_cent": 10578
+          },
+          {
+            "gruppe": "Thalia",
+            "summe_cent": 19855,
+            "anzahl": 3,
+            "promille": 9,
+            "durchschnitt_je_eintrag_cent": 6618,
+            "durchschnitt_je_monat_cent": 1655,
+            "vorperiode_cent": 29111,
+            "vorjahr_cent": 29111
+          },
+          {
+            "gruppe": "Blumen Rosenstock",
+            "summe_cent": 17332,
+            "anzahl": 3,
+            "promille": 8,
+            "durchschnitt_je_eintrag_cent": 5777,
+            "durchschnitt_je_monat_cent": 1444,
+            "vorperiode_cent": 6458,
+            "vorjahr_cent": 6458
+          },
+          {
+            "gruppe": "MediaMarkt",
+            "summe_cent": 16133,
+            "anzahl": 2,
+            "promille": 8,
+            "durchschnitt_je_eintrag_cent": 8067,
+            "durchschnitt_je_monat_cent": 1344,
+            "vorperiode_cent": 93387,
+            "vorjahr_cent": 93387
+          },
+          {
+            "gruppe": "Bäckerei Hofmann",
+            "summe_cent": 12848,
+            "anzahl": 17,
+            "promille": 6,
+            "durchschnitt_je_eintrag_cent": 756,
+            "durchschnitt_je_monat_cent": 1071,
+            "vorperiode_cent": 11999,
+            "vorjahr_cent": 11999
+          },
+          {
+            "gruppe": "Stadt-Apotheke",
+            "summe_cent": 11878,
+            "anzahl": 8,
+            "promille": 5,
+            "durchschnitt_je_eintrag_cent": 1485,
+            "durchschnitt_je_monat_cent": 990,
+            "vorperiode_cent": 16558,
+            "vorjahr_cent": 16558
+          },
+          {
+            "gruppe": "IKEA",
+            "summe_cent": 11499,
+            "anzahl": 1,
+            "promille": 5,
+            "durchschnitt_je_eintrag_cent": 11499,
+            "durchschnitt_je_monat_cent": 958,
+            "vorperiode_cent": 7572,
+            "vorjahr_cent": 7572
+          },
+          {
+            "gruppe": "Turmöl",
+            "summe_cent": 10011,
+            "anzahl": 2,
+            "promille": 4,
+            "durchschnitt_je_eintrag_cent": 5006,
+            "durchschnitt_je_monat_cent": 834,
+            "vorperiode_cent": 26572,
+            "vorjahr_cent": 26572
+          },
+          {
+            "gruppe": "Drogerie Maier",
+            "summe_cent": 6795,
+            "anzahl": 5,
+            "promille": 3,
+            "durchschnitt_je_eintrag_cent": 1359,
+            "durchschnitt_je_monat_cent": 566,
+            "vorperiode_cent": 0,
+            "vorjahr_cent": 0
+          },
+          {
+            "gruppe": "Libro",
+            "summe_cent": 6565,
+            "anzahl": 1,
+            "promille": 3,
+            "durchschnitt_je_eintrag_cent": 6565,
+            "durchschnitt_je_monat_cent": 547,
+            "vorperiode_cent": 31355,
+            "vorjahr_cent": 31355
+          },
+          {
+            "gruppe": "Post",
+            "summe_cent": 6019,
+            "anzahl": 5,
+            "promille": 2,
+            "durchschnitt_je_eintrag_cent": 1204,
+            "durchschnitt_je_monat_cent": 502,
+            "vorperiode_cent": 3245,
+            "vorjahr_cent": 3245
+          },
+          {
+            "gruppe": "@home Möbel",
+            "summe_cent": 5900,
+            "anzahl": 1,
+            "promille": 2,
+            "durchschnitt_je_eintrag_cent": 5900,
+            "durchschnitt_je_monat_cent": 492,
+            "vorperiode_cent": 0,
+            "vorjahr_cent": 0
+          },
+          {
+            "gruppe": "Gärtnerei Öhlinger",
+            "summe_cent": 5520,
+            "anzahl": 2,
+            "promille": 2,
+            "durchschnitt_je_eintrag_cent": 2760,
+            "durchschnitt_je_monat_cent": 460,
+            "vorperiode_cent": 0,
+            "vorjahr_cent": 0
+          },
+          {
+            "gruppe": "Trafik",
+            "summe_cent": 5011,
+            "anzahl": 3,
+            "promille": 2,
+            "durchschnitt_je_eintrag_cent": 1670,
+            "durchschnitt_je_monat_cent": 418,
+            "vorperiode_cent": 2175,
+            "vorjahr_cent": 2175
+          },
+          {
+            "gruppe": "Tierbedarf Pfote",
+            "summe_cent": 3100,
+            "anzahl": 1,
+            "promille": 1,
+            "durchschnitt_je_eintrag_cent": 3100,
+            "durchschnitt_je_monat_cent": 258,
+            "vorperiode_cent": 0,
+            "vorjahr_cent": 0
+          },
+          {
+            "gruppe": "Bäckerei Brandl",
+            "summe_cent": 2880,
+            "anzahl": 6,
+            "promille": 1,
+            "durchschnitt_je_eintrag_cent": 480,
+            "durchschnitt_je_monat_cent": 240,
+            "vorperiode_cent": 0,
+            "vorjahr_cent": 0
+          }
+        ],
+        "anlass": [
+          {
+            "gruppe": "",
+            "summe_cent": 1855064,
+            "anzahl": 272,
+            "promille": 923,
+            "durchschnitt_je_eintrag_cent": 6820,
+            "durchschnitt_je_monat_cent": 154589,
+            "vorperiode_cent": 1759901,
+            "vorjahr_cent": 1759901
+          },
+          {
+            "gruppe": "Urlaub Kärnten 2026",
+            "summe_cent": 152700,
+            "anzahl": 4,
+            "promille": 76,
+            "durchschnitt_je_eintrag_cent": 38175,
+            "durchschnitt_je_monat_cent": 12725,
+            "vorperiode_cent": 0,
+            "vorjahr_cent": 0
+          }
+        ]
+      },
+      "nachPerson": {
+        "bezahlt": {
+          "a": 923977,
+          "b": 1083787
+        },
+        "getragen": {
+          "a": 1024277,
+          "b": 983487
+        }
+      },
+      "kreuztabelle": {
+        "monat_kategorie": {
+          "spalten": [
+            {
+              "schluessel": "2026-01",
+              "von": "2026-01-01",
+              "bis": "2026-01-31",
+              "summe_cent": 0
+            },
+            {
+              "schluessel": "2026-02",
+              "von": "2026-02-01",
+              "bis": "2026-02-28",
+              "summe_cent": 0
+            },
+            {
+              "schluessel": "2026-03",
+              "von": "2026-03-01",
+              "bis": "2026-03-31",
+              "summe_cent": 0
+            },
+            {
+              "schluessel": "2026-04",
+              "von": "2026-04-01",
+              "bis": "2026-04-30",
+              "summe_cent": 0
+            },
+            {
+              "schluessel": "2026-05",
+              "von": "2026-05-01",
+              "bis": "2026-05-31",
+              "summe_cent": 0
+            },
+            {
+              "schluessel": "2026-06",
+              "von": "2026-06-01",
+              "bis": "2026-06-30",
+              "summe_cent": 221264
+            },
+            {
+              "schluessel": "2026-07",
+              "von": "2026-07-01",
+              "bis": "2026-07-31",
+              "summe_cent": 485346
+            },
+            {
+              "schluessel": "2026-08",
+              "von": "2026-08-01",
+              "bis": "2026-08-31",
+              "summe_cent": 632929
+            },
+            {
+              "schluessel": "2026-09",
+              "von": "2026-09-01",
+              "bis": "2026-09-30",
+              "summe_cent": 217324
+            },
+            {
+              "schluessel": "2026-10",
+              "von": "2026-10-01",
+              "bis": "2026-10-31",
+              "summe_cent": 206037
+            },
+            {
+              "schluessel": "2026-11",
+              "von": "2026-11-01",
+              "bis": "2026-11-30",
+              "summe_cent": 244864
+            },
+            {
+              "schluessel": "2026-12",
+              "von": "2026-12-01",
+              "bis": "2026-12-31",
+              "summe_cent": 0
+            }
+          ],
+          "zeilen": [
+            {
+              "gruppe": "lebensmittel",
+              "werte_cent": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                92637,
+                131985,
+                126671,
+                112615,
+                109889,
+                128196,
+                0
+              ],
+              "summe_cent": 701993
+            },
+            {
+              "gruppe": "urlaub",
+              "werte_cent": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                242205,
+                393533,
+                0,
+                0,
+                0,
+                0
+              ],
+              "summe_cent": 635738
+            },
+            {
+              "gruppe": "garten",
+              "werte_cent": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                53783,
+                38340,
+                43551,
+                25767,
+                21049,
+                -2501,
+                0
+              ],
+              "summe_cent": 179989
+            },
+            {
+              "gruppe": "tanken",
+              "werte_cent": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                16313,
+                23618,
+                22197,
+                20771,
+                27093,
+                26622,
+                0
+              ],
+              "summe_cent": 136614
+            },
+            {
+              "gruppe": "restaurant",
+              "werte_cent": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                26663,
+                20619,
+                18550,
+                21309,
+                13089,
+                30792,
+                0
+              ],
+              "summe_cent": 131022
+            }
+          ],
+          "uebrige": {
+            "werte_cent": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              31868,
+              28579,
+              28427,
+              36862,
+              34917,
+              61755,
+              0
+            ],
+            "summe_cent": 222408,
+            "anzahl_gruppen": 7
+          },
+          "summe_cent": 2007764
+        },
+        "quartal_kategorie": {
+          "spalten": [
+            {
+              "schluessel": "2026-Q1",
+              "von": "2026-01-01",
+              "bis": "2026-03-31",
+              "summe_cent": 0
+            },
+            {
+              "schluessel": "2026-Q2",
+              "von": "2026-04-01",
+              "bis": "2026-06-30",
+              "summe_cent": 221264
+            },
+            {
+              "schluessel": "2026-Q3",
+              "von": "2026-07-01",
+              "bis": "2026-09-30",
+              "summe_cent": 1335599
+            },
+            {
+              "schluessel": "2026-Q4",
+              "von": "2026-10-01",
+              "bis": "2026-12-31",
+              "summe_cent": 450901
+            }
+          ],
+          "zeilen": [
+            {
+              "gruppe": "lebensmittel",
+              "werte_cent": [
+                0,
+                92637,
+                371271,
+                238085
+              ],
+              "summe_cent": 701993
+            },
+            {
+              "gruppe": "urlaub",
+              "werte_cent": [
+                0,
+                0,
+                635738,
+                0
+              ],
+              "summe_cent": 635738
+            },
+            {
+              "gruppe": "garten",
+              "werte_cent": [
+                0,
+                53783,
+                107658,
+                18548
+              ],
+              "summe_cent": 179989
+            },
+            {
+              "gruppe": "tanken",
+              "werte_cent": [
+                0,
+                16313,
+                66586,
+                53715
+              ],
+              "summe_cent": 136614
+            },
+            {
+              "gruppe": "restaurant",
+              "werte_cent": [
+                0,
+                26663,
+                60478,
+                43881
+              ],
+              "summe_cent": 131022
+            }
+          ],
+          "uebrige": {
+            "werte_cent": [
+              0,
+              31868,
+              93868,
+              96672
+            ],
+            "summe_cent": 222408,
+            "anzahl_gruppen": 7
+          },
+          "summe_cent": 2007764
+        }
+      }
+    },
+    "FB": {
+      "ids": [
+        "z2026-035",
+        "z2026-036",
+        "z2026-037",
+        "z2026-041",
+        "z2026-045",
+        "z2026-047",
+        "z2026-048",
+        "z2026-050",
+        "z2026-054",
+        "z2026-056",
+        "z2026-057",
+        "z2026-061",
+        "z2026-062",
+        "z2026-064",
+        "z2026-065",
+        "z2026-069",
+        "z2026-070",
+        "z2026-071",
+        "z2026-072",
+        "z2026-073",
+        "z2026-074",
+        "z2026-075",
+        "z2026-076",
+        "z2026-077",
+        "z2026-078",
+        "z2026-079",
+        "z2026-080",
+        "z2026-081",
+        "z2026-085",
+        "z2026-086",
+        "s26d",
+        "z2026-090",
+        "z2026-092",
+        "z2026-093",
+        "z2026-095",
+        "z2026-099",
+        "z2026-102",
+        "z2026-103",
+        "z2026-104",
+        "z2026-105",
+        "z2026-107",
+        "z2026-108",
+        "z2026-109",
+        "z2026-110",
+        "z2026-111",
+        "z2026-114",
+        "s06a",
+        "z2026-115",
+        "s06b",
+        "z2026-125",
+        "z2026-126",
+        "z2026-127",
+        "z2026-129",
+        "z2026-130",
+        "s01",
+        "z2026-131",
+        "z2026-132",
+        "z2026-133",
+        "z2026-134",
+        "z2026-135",
+        "z2026-136",
+        "z2026-137",
+        "z2026-139",
+        "z2026-140",
+        "z2026-143",
+        "z2026-144",
+        "z2026-146",
+        "z2026-147",
+        "z2026-148",
+        "z2026-149",
+        "z2026-150",
+        "z2026-151"
+      ],
+      "kennzahlen": {
+        "zeitraum": {
+          "von": "2026-07-01",
+          "bis": "2026-09-30"
+        },
+        "summe_cent": 371271,
+        "anzahl": 72,
+        "monate": 3,
+        "durchschnitt_je_monat_cent": 123757,
+        "durchschnitt_je_eintrag_cent": 5157,
+        "vorperiode": {
+          "zeitraum": {
+            "von": "2026-04-01",
+            "bis": "2026-06-30"
+          },
+          "summe_cent": 92637,
+          "veraenderung_cent": 278634,
+          "veraenderung_promille": 3008
+        },
+        "vorjahr": {
+          "zeitraum": {
+            "von": "2025-07-01",
+            "bis": "2025-09-30"
+          },
+          "summe_cent": 273434,
+          "veraenderung_cent": 97837,
+          "veraenderung_promille": 358
+        },
+        "groesste_kategorie": {
+          "kategorie_id": "lebensmittel",
+          "summe_cent": 371271
+        },
+        "groesster_eintrag_id": "z2026-057"
+      },
+      "verlauf": {
+        "monat": [
+          {
+            "schluessel": "2026-07",
+            "von": "2026-07-01",
+            "bis": "2026-07-31",
+            "summe_cent": 131985,
+            "anzahl": 22,
+            "anteil_a_cent": 69316,
+            "anteil_b_cent": 62669,
+            "bezahlt_a_cent": 75706,
+            "bezahlt_b_cent": 56279,
+            "vorjahr_summe_cent": 82571,
+            "gleitend_cent": null
+          },
+          {
+            "schluessel": "2026-08",
+            "von": "2026-08-01",
+            "bis": "2026-08-31",
+            "summe_cent": 126671,
+            "anzahl": 24,
+            "anteil_a_cent": 65314,
+            "anteil_b_cent": 61357,
+            "bezahlt_a_cent": 65100,
+            "bezahlt_b_cent": 61571,
+            "vorjahr_summe_cent": 88583,
+            "gleitend_cent": null
+          },
+          {
+            "schluessel": "2026-09",
+            "von": "2026-09-01",
+            "bis": "2026-09-30",
+            "summe_cent": 112615,
+            "anzahl": 26,
+            "anteil_a_cent": 50392,
+            "anteil_b_cent": 62223,
+            "bezahlt_a_cent": 77555,
+            "bezahlt_b_cent": 35060,
+            "vorjahr_summe_cent": 102280,
+            "gleitend_cent": 123757
+          }
+        ],
+        "quartal": [
+          {
+            "schluessel": "2026-Q3",
+            "von": "2026-07-01",
+            "bis": "2026-09-30",
+            "summe_cent": 371271,
+            "anzahl": 72,
+            "anteil_a_cent": 185022,
+            "anteil_b_cent": 186249,
+            "bezahlt_a_cent": 218361,
+            "bezahlt_b_cent": 152910,
+            "vorjahr_summe_cent": 273434,
+            "gleitend_cent": null
+          }
+        ]
+      },
+      "rangliste": {
+        "kategorie": [
+          {
+            "gruppe": "lebensmittel",
+            "summe_cent": 371271,
+            "anzahl": 72,
+            "promille": 1000,
+            "durchschnitt_je_eintrag_cent": 5157,
+            "durchschnitt_je_monat_cent": 123757,
+            "vorperiode_cent": 92637,
+            "vorjahr_cent": 273434
+          }
+        ],
+        "zahlungsart": [
+          {
+            "gruppe": "konto",
+            "summe_cent": 292018,
+            "anzahl": 54,
+            "promille": 786,
+            "durchschnitt_je_eintrag_cent": 5408,
+            "durchschnitt_je_monat_cent": 97339,
+            "vorperiode_cent": 64871,
+            "vorjahr_cent": 210788
+          },
+          {
+            "gruppe": "pluxee",
+            "summe_cent": 74398,
+            "anzahl": 12,
+            "promille": 200,
+            "durchschnitt_je_eintrag_cent": 6200,
+            "durchschnitt_je_monat_cent": 24799,
+            "vorperiode_cent": 27766,
+            "vorjahr_cent": 59725
+          },
+          {
+            "gruppe": "bar",
+            "summe_cent": 4855,
+            "anzahl": 6,
+            "promille": 13,
+            "durchschnitt_je_eintrag_cent": 809,
+            "durchschnitt_je_monat_cent": 1618,
+            "vorperiode_cent": 0,
+            "vorjahr_cent": 2921
+          }
+        ],
+        "haendler": [
+          {
+            "gruppe": "Billa",
+            "summe_cent": 145353,
+            "anzahl": 28,
+            "promille": 391,
+            "durchschnitt_je_eintrag_cent": 5191,
+            "durchschnitt_je_monat_cent": 48451,
+            "vorperiode_cent": 52115,
+            "vorjahr_cent": 109468
+          },
+          {
+            "gruppe": "Hofer",
+            "summe_cent": 129490,
+            "anzahl": 14,
+            "promille": 348,
+            "durchschnitt_je_eintrag_cent": 9249,
+            "durchschnitt_je_monat_cent": 43163,
+            "vorperiode_cent": 25075,
+            "vorjahr_cent": 80268
+          },
+          {
+            "gruppe": "Spar",
+            "summe_cent": 88831,
+            "anzahl": 21,
+            "promille": 239,
+            "durchschnitt_je_eintrag_cent": 4230,
+            "durchschnitt_je_monat_cent": 29610,
+            "vorperiode_cent": 14823,
+            "vorjahr_cent": 79298
+          },
+          {
+            "gruppe": "Bäckerei Hofmann",
+            "summe_cent": 7597,
+            "anzahl": 9,
+            "promille": 20,
+            "durchschnitt_je_eintrag_cent": 844,
+            "durchschnitt_je_monat_cent": 2532,
+            "vorperiode_cent": 624,
+            "vorjahr_cent": 4400
+          }
+        ],
+        "anlass": [
+          {
+            "gruppe": "",
+            "summe_cent": 368941,
+            "anzahl": 71,
+            "promille": 993,
+            "durchschnitt_je_eintrag_cent": 5196,
+            "durchschnitt_je_monat_cent": 122980,
+            "vorperiode_cent": 92637,
+            "vorjahr_cent": 273434
+          },
+          {
+            "gruppe": "Urlaub Kärnten 2026",
+            "summe_cent": 2330,
+            "anzahl": 1,
+            "promille": 6,
+            "durchschnitt_je_eintrag_cent": 2330,
+            "durchschnitt_je_monat_cent": 777,
+            "vorperiode_cent": 0,
+            "vorjahr_cent": 0
+          }
+        ]
+      },
+      "nachPerson": {
+        "bezahlt": {
+          "a": 218361,
+          "b": 152910
+        },
+        "getragen": {
+          "a": 185022,
+          "b": 186249
+        }
+      }
+    },
+    "FC": {
+      "ids": [
+        "z2026-001",
+        "z2026-005",
+        "z2026-007",
+        "z2026-010",
+        "z2026-016",
+        "z2026-056",
+        "z2026-057",
+        "z2026-064",
+        "z2026-073",
+        "z2026-074",
+        "z2026-086",
+        "z2026-103",
+        "z2026-113",
+        "z2026-127",
+        "z2026-134",
+        "z2026-140",
+        "z2026-147",
+        "z2026-150",
+        "z2026-155",
+        "z2026-156",
+        "z2026-166",
+        "z2026-183",
+        "z2026-185",
+        "z2026-187",
+        "z2026-190",
+        "z2026-195",
+        "z2026-199",
+        "s21",
+        "s22",
+        "z2026-216"
+      ],
+      "kennzahlen": {
+        "zeitraum": {
+          "von": "2026-01-01",
+          "bis": "2026-12-01"
+        },
+        "summe_cent": 168595,
+        "anzahl": 30,
+        "monate": 12,
+        "durchschnitt_je_monat_cent": 14050,
+        "durchschnitt_je_eintrag_cent": 5620,
+        "vorperiode": {
+          "zeitraum": {
+            "von": "2025-01-01",
+            "bis": "2025-12-01"
+          },
+          "summe_cent": 133272,
+          "veraenderung_cent": 35323,
+          "veraenderung_promille": 265
+        },
+        "vorjahr": {
+          "zeitraum": {
+            "von": "2025-01-01",
+            "bis": "2025-12-01"
+          },
+          "summe_cent": 133272,
+          "veraenderung_cent": 35323,
+          "veraenderung_promille": 265
+        },
+        "groesste_kategorie": {
+          "kategorie_id": "lebensmittel",
+          "summe_cent": 142175
+        },
+        "groesster_eintrag_id": "z2026-057"
+      },
+      "verlauf": {
+        "monat": [
+          {
+            "schluessel": "2026-01",
+            "von": "2026-01-01",
+            "bis": "2026-01-31",
+            "summe_cent": 0,
+            "anzahl": 0,
+            "anteil_a_cent": 0,
+            "anteil_b_cent": 0,
+            "bezahlt_a_cent": 0,
+            "bezahlt_b_cent": 0,
+            "vorjahr_summe_cent": null,
+            "gleitend_cent": null
+          },
+          {
+            "schluessel": "2026-02",
+            "von": "2026-02-01",
+            "bis": "2026-02-28",
+            "summe_cent": 0,
+            "anzahl": 0,
+            "anteil_a_cent": 0,
+            "anteil_b_cent": 0,
+            "bezahlt_a_cent": 0,
+            "bezahlt_b_cent": 0,
+            "vorjahr_summe_cent": null,
+            "gleitend_cent": null
+          },
+          {
+            "schluessel": "2026-03",
+            "von": "2026-03-01",
+            "bis": "2026-03-31",
+            "summe_cent": 0,
+            "anzahl": 0,
+            "anteil_a_cent": 0,
+            "anteil_b_cent": 0,
+            "bezahlt_a_cent": 0,
+            "bezahlt_b_cent": 0,
+            "vorjahr_summe_cent": null,
+            "gleitend_cent": 0
+          },
+          {
+            "schluessel": "2026-04",
+            "von": "2026-04-01",
+            "bis": "2026-04-30",
+            "summe_cent": 0,
+            "anzahl": 0,
+            "anteil_a_cent": 0,
+            "anteil_b_cent": 0,
+            "bezahlt_a_cent": 0,
+            "bezahlt_b_cent": 0,
+            "vorjahr_summe_cent": null,
+            "gleitend_cent": 0
+          },
+          {
+            "schluessel": "2026-05",
+            "von": "2026-05-01",
+            "bis": "2026-05-31",
+            "summe_cent": 0,
+            "anzahl": 0,
+            "anteil_a_cent": 0,
+            "anteil_b_cent": 0,
+            "bezahlt_a_cent": 0,
+            "bezahlt_b_cent": 0,
+            "vorjahr_summe_cent": null,
+            "gleitend_cent": 0
+          },
+          {
+            "schluessel": "2026-06",
+            "von": "2026-06-01",
+            "bis": "2026-06-30",
+            "summe_cent": 27766,
+            "anzahl": 5,
+            "anteil_a_cent": 13825,
+            "anteil_b_cent": 13941,
+            "bezahlt_a_cent": 25017,
+            "bezahlt_b_cent": 2749,
+            "vorjahr_summe_cent": 28662,
+            "gleitend_cent": 9255
+          },
+          {
+            "schluessel": "2026-07",
+            "von": "2026-07-01",
+            "bis": "2026-07-31",
+            "summe_cent": 38555,
+            "anzahl": 5,
+            "anteil_a_cent": 20845,
+            "anteil_b_cent": 17710,
+            "bezahlt_a_cent": 34865,
+            "bezahlt_b_cent": 3690,
+            "vorjahr_summe_cent": 31484,
+            "gleitend_cent": 22107
+          },
+          {
+            "schluessel": "2026-08",
+            "von": "2026-08-01",
+            "bis": "2026-08-31",
+            "summe_cent": 13222,
+            "anzahl": 3,
+            "anteil_a_cent": 6611,
+            "anteil_b_cent": 6611,
+            "bezahlt_a_cent": 11273,
+            "bezahlt_b_cent": 1949,
+            "vorjahr_summe_cent": 16122,
+            "gleitend_cent": 26514
+          },
+          {
+            "schluessel": "2026-09",
+            "von": "2026-09-01",
+            "bis": "2026-09-30",
+            "summe_cent": 24570,
+            "anzahl": 5,
+            "anteil_a_cent": 12286,
+            "anteil_b_cent": 12284,
+            "bezahlt_a_cent": 21673,
+            "bezahlt_b_cent": 2897,
+            "vorjahr_summe_cent": 12119,
+            "gleitend_cent": 25449
+          },
+          {
+            "schluessel": "2026-10",
+            "von": "2026-10-01",
+            "bis": "2026-10-31",
+            "summe_cent": 32883,
+            "anzahl": 5,
+            "anteil_a_cent": 11590,
+            "anteil_b_cent": 21293,
+            "bezahlt_a_cent": 15111,
+            "bezahlt_b_cent": 17772,
+            "vorjahr_summe_cent": 20420,
+            "gleitend_cent": 23558
+          },
+          {
+            "schluessel": "2026-11",
+            "von": "2026-11-01",
+            "bis": "2026-11-30",
+            "summe_cent": 31599,
+            "anzahl": 7,
+            "anteil_a_cent": 15384,
+            "anteil_b_cent": 16215,
+            "bezahlt_a_cent": 21633,
+            "bezahlt_b_cent": 9966,
+            "vorjahr_summe_cent": 24465,
+            "gleitend_cent": 29684
+          },
+          {
+            "schluessel": "2026-12",
+            "von": "2026-12-01",
+            "bis": "2026-12-01",
+            "summe_cent": 0,
+            "anzahl": 0,
+            "anteil_a_cent": 0,
+            "anteil_b_cent": 0,
+            "bezahlt_a_cent": 0,
+            "bezahlt_b_cent": 0,
+            "vorjahr_summe_cent": null,
+            "gleitend_cent": 21494
+          }
+        ],
+        "quartal": [
+          {
+            "schluessel": "2026-Q1",
+            "von": "2026-01-01",
+            "bis": "2026-03-31",
+            "summe_cent": 0,
+            "anzahl": 0,
+            "anteil_a_cent": 0,
+            "anteil_b_cent": 0,
+            "bezahlt_a_cent": 0,
+            "bezahlt_b_cent": 0,
+            "vorjahr_summe_cent": null,
+            "gleitend_cent": null
+          },
+          {
+            "schluessel": "2026-Q2",
+            "von": "2026-04-01",
+            "bis": "2026-06-30",
+            "summe_cent": 27766,
+            "anzahl": 5,
+            "anteil_a_cent": 13825,
+            "anteil_b_cent": 13941,
+            "bezahlt_a_cent": 25017,
+            "bezahlt_b_cent": 2749,
+            "vorjahr_summe_cent": 28662,
+            "gleitend_cent": null
+          },
+          {
+            "schluessel": "2026-Q3",
+            "von": "2026-07-01",
+            "bis": "2026-09-30",
+            "summe_cent": 76347,
+            "anzahl": 13,
+            "anteil_a_cent": 39742,
+            "anteil_b_cent": 36605,
+            "bezahlt_a_cent": 67811,
+            "bezahlt_b_cent": 8536,
+            "vorjahr_summe_cent": 59725,
+            "gleitend_cent": 34704
+          },
+          {
+            "schluessel": "2026-Q4",
+            "von": "2026-10-01",
+            "bis": "2026-12-01",
+            "summe_cent": 64482,
+            "anzahl": 12,
+            "anteil_a_cent": 26974,
+            "anteil_b_cent": 37508,
+            "bezahlt_a_cent": 36744,
+            "bezahlt_b_cent": 27738,
+            "vorjahr_summe_cent": 44885,
+            "gleitend_cent": 56198
+          }
+        ]
+      },
+      "rangliste": {
+        "kategorie": [
+          {
+            "gruppe": "lebensmittel",
+            "summe_cent": 142175,
+            "anzahl": 26,
+            "promille": 843,
+            "durchschnitt_je_eintrag_cent": 5468,
+            "durchschnitt_je_monat_cent": 11848,
+            "vorperiode_cent": 133272,
+            "vorjahr_cent": 133272
+          },
+          {
+            "gruppe": "restaurant",
+            "summe_cent": 26420,
+            "anzahl": 4,
+            "promille": 156,
+            "durchschnitt_je_eintrag_cent": 6605,
+            "durchschnitt_je_monat_cent": 2202,
+            "vorperiode_cent": 0,
+            "vorjahr_cent": 0
+          }
+        ],
+        "zahlungsart": [
+          {
+            "gruppe": "pluxee",
+            "summe_cent": 168595,
+            "anzahl": 30,
+            "promille": 1000,
+            "durchschnitt_je_eintrag_cent": 5620,
+            "durchschnitt_je_monat_cent": 14050,
+            "vorperiode_cent": 133272,
+            "vorjahr_cent": 133272
+          }
+        ],
+        "haendler": [
+          {
+            "gruppe": "Billa",
+            "summe_cent": 61826,
+            "anzahl": 10,
+            "promille": 366,
+            "durchschnitt_je_eintrag_cent": 6183,
+            "durchschnitt_je_monat_cent": 5152,
+            "vorperiode_cent": 68512,
+            "vorjahr_cent": 68512
+          },
+          {
+            "gruppe": "Hofer",
+            "summe_cent": 45185,
+            "anzahl": 6,
+            "promille": 268,
+            "durchschnitt_je_eintrag_cent": 7531,
+            "durchschnitt_je_monat_cent": 3765,
+            "vorperiode_cent": 26160,
+            "vorjahr_cent": 26160
+          },
+          {
+            "gruppe": "Spar",
+            "summe_cent": 33623,
+            "anzahl": 7,
+            "promille": 199,
+            "durchschnitt_je_eintrag_cent": 4803,
+            "durchschnitt_je_monat_cent": 2802,
+            "vorperiode_cent": 37651,
+            "vorjahr_cent": 37651
+          },
+          {
+            "gruppe": "Café am Platz",
+            "summe_cent": 15038,
+            "anzahl": 3,
+            "promille": 89,
+            "durchschnitt_je_eintrag_cent": 5013,
+            "durchschnitt_je_monat_cent": 1253,
+            "vorperiode_cent": 0,
+            "vorjahr_cent": 0
+          },
+          {
+            "gruppe": "Pizzeria Bella Vista",
+            "summe_cent": 11382,
+            "anzahl": 1,
+            "promille": 67,
+            "durchschnitt_je_eintrag_cent": 11382,
+            "durchschnitt_je_monat_cent": 949,
+            "vorperiode_cent": 0,
+            "vorjahr_cent": 0
+          },
+          {
+            "gruppe": "Bäckerei Hofmann",
+            "summe_cent": 1541,
+            "anzahl": 3,
+            "promille": 9,
+            "durchschnitt_je_eintrag_cent": 514,
+            "durchschnitt_je_monat_cent": 128,
+            "vorperiode_cent": 949,
+            "vorjahr_cent": 949
+          }
+        ],
+        "anlass": [
+          {
+            "gruppe": "",
+            "summe_cent": 168595,
+            "anzahl": 30,
+            "promille": 1000,
+            "durchschnitt_je_eintrag_cent": 5620,
+            "durchschnitt_je_monat_cent": 14050,
+            "vorperiode_cent": 133272,
+            "vorjahr_cent": 133272
+          }
+        ]
+      },
+      "nachPerson": {
+        "bezahlt": {
+          "a": 129572,
+          "b": 39023
+        },
+        "getragen": {
+          "a": 80541,
+          "b": 88054
+        }
+      }
+    },
+    "FD": {
+      "ids": [
+        "z2026-038",
+        "z2026-044",
+        "z2026-058",
+        "z2026-084",
+        "s13",
+        "s26c",
+        "z2026-096",
+        "z2026-113",
+        "z2026-185",
+        "z2026-201",
+        "s12",
+        "z2026-214"
+      ],
+      "kennzahlen": {
+        "zeitraum": {
+          "von": "2026-06-01",
+          "bis": "2026-11-30"
+        },
+        "summe_cent": 589009,
+        "anzahl": 12,
+        "monate": 6,
+        "durchschnitt_je_monat_cent": 98168,
+        "durchschnitt_je_eintrag_cent": 49084,
+        "vorperiode": null,
+        "vorjahr": {
+          "zeitraum": {
+            "von": "2025-06-01",
+            "bis": "2025-11-30"
+          },
+          "summe_cent": 551778,
+          "veraenderung_cent": 37231,
+          "veraenderung_promille": 67
+        },
+        "groesste_kategorie": {
+          "kategorie_id": "urlaub",
+          "summe_cent": 553190
+        },
+        "groesster_eintrag_id": "s13"
+      },
+      "verlauf": {
+        "monat": [
+          {
+            "schluessel": "2026-06",
+            "von": "2026-06-01",
+            "bis": "2026-06-30",
+            "summe_cent": 0,
+            "anzahl": 0,
+            "anteil_a_cent": 0,
+            "anteil_b_cent": 0,
+            "bezahlt_a_cent": 0,
+            "bezahlt_b_cent": 0,
+            "vorjahr_summe_cent": 0,
+            "gleitend_cent": null
+          },
+          {
+            "schluessel": "2026-07",
+            "von": "2026-07-01",
+            "bis": "2026-07-31",
+            "summe_cent": 242205,
+            "anzahl": 3,
+            "anteil_a_cent": 155909,
+            "anteil_b_cent": 86296,
+            "bezahlt_a_cent": 0,
+            "bezahlt_b_cent": 242205,
+            "vorjahr_summe_cent": 192003,
+            "gleitend_cent": null
+          },
+          {
+            "schluessel": "2026-08",
+            "von": "2026-08-01",
+            "bis": "2026-08-31",
+            "summe_cent": 319384,
+            "anzahl": 5,
+            "anteil_a_cent": 159691,
+            "anteil_b_cent": 159693,
+            "bezahlt_a_cent": 0,
+            "bezahlt_b_cent": 319384,
+            "vorjahr_summe_cent": 343826,
+            "gleitend_cent": 187196
+          },
+          {
+            "schluessel": "2026-09",
+            "von": "2026-09-01",
+            "bis": "2026-09-30",
+            "summe_cent": 0,
+            "anzahl": 0,
+            "anteil_a_cent": 0,
+            "anteil_b_cent": 0,
+            "bezahlt_a_cent": 0,
+            "bezahlt_b_cent": 0,
+            "vorjahr_summe_cent": 3772,
+            "gleitend_cent": 187196
+          },
+          {
+            "schluessel": "2026-10",
+            "von": "2026-10-01",
+            "bis": "2026-10-31",
+            "summe_cent": 8990,
+            "anzahl": 1,
+            "anteil_a_cent": 0,
+            "anteil_b_cent": 8990,
+            "bezahlt_a_cent": 0,
+            "bezahlt_b_cent": 8990,
+            "vorjahr_summe_cent": 0,
+            "gleitend_cent": 109458
+          },
+          {
+            "schluessel": "2026-11",
+            "von": "2026-11-01",
+            "bis": "2026-11-30",
+            "summe_cent": 18430,
+            "anzahl": 3,
+            "anteil_a_cent": 9945,
+            "anteil_b_cent": 8485,
+            "bezahlt_a_cent": 0,
+            "bezahlt_b_cent": 18430,
+            "vorjahr_summe_cent": 12177,
+            "gleitend_cent": 9140
+          }
+        ],
+        "quartal": [
+          {
+            "schluessel": "2026-Q2",
+            "von": "2026-06-01",
+            "bis": "2026-06-30",
+            "summe_cent": 0,
+            "anzahl": 0,
+            "anteil_a_cent": 0,
+            "anteil_b_cent": 0,
+            "bezahlt_a_cent": 0,
+            "bezahlt_b_cent": 0,
+            "vorjahr_summe_cent": 0,
+            "gleitend_cent": null
+          },
+          {
+            "schluessel": "2026-Q3",
+            "von": "2026-07-01",
+            "bis": "2026-09-30",
+            "summe_cent": 561589,
+            "anzahl": 8,
+            "anteil_a_cent": 315600,
+            "anteil_b_cent": 245989,
+            "bezahlt_a_cent": 0,
+            "bezahlt_b_cent": 561589,
+            "vorjahr_summe_cent": 539601,
+            "gleitend_cent": null
+          },
+          {
+            "schluessel": "2026-Q4",
+            "von": "2026-10-01",
+            "bis": "2026-11-30",
+            "summe_cent": 27420,
+            "anzahl": 4,
+            "anteil_a_cent": 9945,
+            "anteil_b_cent": 17475,
+            "bezahlt_a_cent": 0,
+            "bezahlt_b_cent": 27420,
+            "vorjahr_summe_cent": 12177,
+            "gleitend_cent": 196336
+          }
+        ]
+      },
+      "rangliste": {
+        "kategorie": [
+          {
+            "gruppe": "urlaub",
+            "summe_cent": 553190,
+            "anzahl": 6,
+            "promille": 939,
+            "durchschnitt_je_eintrag_cent": 92198,
+            "durchschnitt_je_monat_cent": 92198,
+            "vorperiode_cent": null,
+            "vorjahr_cent": 509067
+          },
+          {
+            "gruppe": "restaurant",
+            "summe_cent": 35819,
+            "anzahl": 6,
+            "promille": 60,
+            "durchschnitt_je_eintrag_cent": 5970,
+            "durchschnitt_je_monat_cent": 5970,
+            "vorperiode_cent": null,
+            "vorjahr_cent": 42711
+          }
+        ],
+        "zahlungsart": [
+          {
+            "gruppe": "konto",
+            "summe_cent": 575960,
+            "anzahl": 9,
+            "promille": 977,
+            "durchschnitt_je_eintrag_cent": 63996,
+            "durchschnitt_je_monat_cent": 95993,
+            "vorperiode_cent": null,
+            "vorjahr_cent": 548006
+          },
+          {
+            "gruppe": "pluxee",
+            "summe_cent": 10939,
+            "anzahl": 2,
+            "promille": 18,
+            "durchschnitt_je_eintrag_cent": 5470,
+            "durchschnitt_je_monat_cent": 1823,
+            "vorperiode_cent": null,
+            "vorjahr_cent": 0
+          },
+          {
+            "gruppe": "bar",
+            "summe_cent": 2110,
+            "anzahl": 1,
+            "promille": 3,
+            "durchschnitt_je_eintrag_cent": 2110,
+            "durchschnitt_je_monat_cent": 352,
+            "vorperiode_cent": null,
+            "vorjahr_cent": 3772
+          }
+        ],
+        "haendler": [
+          {
+            "gruppe": "Hotel Seeblick",
+            "summe_cent": 379005,
+            "anzahl": 4,
+            "promille": 643,
+            "durchschnitt_je_eintrag_cent": 94751,
+            "durchschnitt_je_monat_cent": 63168,
+            "vorperiode_cent": null,
+            "vorjahr_cent": 83649
+          },
+          {
+            "gruppe": "ÖBB",
+            "summe_cent": 174185,
+            "anzahl": 2,
+            "promille": 295,
+            "durchschnitt_je_eintrag_cent": 87093,
+            "durchschnitt_je_monat_cent": 29031,
+            "vorperiode_cent": null,
+            "vorjahr_cent": 341952
+          },
+          {
+            "gruppe": "Café am Platz",
+            "summe_cent": 18509,
+            "anzahl": 3,
+            "promille": 31,
+            "durchschnitt_je_eintrag_cent": 6170,
+            "durchschnitt_je_monat_cent": 3085,
+            "vorperiode_cent": null,
+            "vorjahr_cent": 12127
+          },
+          {
+            "gruppe": "Gasthaus Zur Linde",
+            "summe_cent": 15200,
+            "anzahl": 2,
+            "promille": 25,
+            "durchschnitt_je_eintrag_cent": 7600,
+            "durchschnitt_je_monat_cent": 2533,
+            "vorperiode_cent": null,
+            "vorjahr_cent": 16548
+          },
+          {
+            "gruppe": "Pizzeria Bella Vista",
+            "summe_cent": 2110,
+            "anzahl": 1,
+            "promille": 3,
+            "durchschnitt_je_eintrag_cent": 2110,
+            "durchschnitt_je_monat_cent": 352,
+            "vorperiode_cent": null,
+            "vorjahr_cent": 14036
+          }
+        ],
+        "anlass": [
+          {
+            "gruppe": "",
+            "summe_cent": 445759,
+            "anzahl": 10,
+            "promille": 756,
+            "durchschnitt_je_eintrag_cent": 44576,
+            "durchschnitt_je_monat_cent": 74293,
+            "vorperiode_cent": null,
+            "vorjahr_cent": 551778
+          },
+          {
+            "gruppe": "Urlaub Kärnten 2026",
+            "summe_cent": 143250,
+            "anzahl": 2,
+            "promille": 243,
+            "durchschnitt_je_eintrag_cent": 71625,
+            "durchschnitt_je_monat_cent": 23875,
+            "vorperiode_cent": null,
+            "vorjahr_cent": 0
+          }
+        ]
+      },
+      "nachPerson": {
+        "bezahlt": {
+          "a": 0,
+          "b": 589009
+        },
+        "getragen": {
+          "a": 325545,
+          "b": 263464
+        }
+      },
+      "kreuztabelle": {
+        "monat_kategorie": {
+          "spalten": [
+            {
+              "schluessel": "2026-06",
+              "von": "2026-06-01",
+              "bis": "2026-06-30",
+              "summe_cent": 0
+            },
+            {
+              "schluessel": "2026-07",
+              "von": "2026-07-01",
+              "bis": "2026-07-31",
+              "summe_cent": 242205
+            },
+            {
+              "schluessel": "2026-08",
+              "von": "2026-08-01",
+              "bis": "2026-08-31",
+              "summe_cent": 319384
+            },
+            {
+              "schluessel": "2026-09",
+              "von": "2026-09-01",
+              "bis": "2026-09-30",
+              "summe_cent": 0
+            },
+            {
+              "schluessel": "2026-10",
+              "von": "2026-10-01",
+              "bis": "2026-10-31",
+              "summe_cent": 8990
+            },
+            {
+              "schluessel": "2026-11",
+              "von": "2026-11-01",
+              "bis": "2026-11-30",
+              "summe_cent": 18430
+            }
+          ],
+          "zeilen": [
+            {
+              "gruppe": "urlaub",
+              "werte_cent": [
+                0,
+                242205,
+                310985,
+                0,
+                0,
+                0
+              ],
+              "summe_cent": 553190
+            },
+            {
+              "gruppe": "restaurant",
+              "werte_cent": [
+                0,
+                0,
+                8399,
+                0,
+                8990,
+                18430
+              ],
+              "summe_cent": 35819
+            }
+          ],
+          "uebrige": null,
+          "summe_cent": 589009
+        },
+        "quartal_kategorie": {
+          "spalten": [
+            {
+              "schluessel": "2026-Q2",
+              "von": "2026-06-01",
+              "bis": "2026-06-30",
+              "summe_cent": 0
+            },
+            {
+              "schluessel": "2026-Q3",
+              "von": "2026-07-01",
+              "bis": "2026-09-30",
+              "summe_cent": 561589
+            },
+            {
+              "schluessel": "2026-Q4",
+              "von": "2026-10-01",
+              "bis": "2026-11-30",
+              "summe_cent": 27420
+            }
+          ],
+          "zeilen": [
+            {
+              "gruppe": "urlaub",
+              "werte_cent": [
+                0,
+                553190,
+                0
+              ],
+              "summe_cent": 553190
+            },
+            {
+              "gruppe": "restaurant",
+              "werte_cent": [
+                0,
+                8399,
+                27420
+              ],
+              "summe_cent": 35819
+            }
+          ],
+          "uebrige": null,
+          "summe_cent": 589009
+        }
+      }
+    },
+    "FE": {
+      "ids": [
+        "s26b",
+        "s13",
+        "s26c",
+        "s26d"
+      ],
+      "kennzahlen": {
+        "zeitraum": {
+          "von": "2025-06-01",
+          "bis": "2026-12-01"
+        },
+        "summe_cent": 152700,
+        "anzahl": 4,
+        "monate": 19,
+        "durchschnitt_je_monat_cent": 8037,
+        "durchschnitt_je_eintrag_cent": 38175,
+        "vorperiode": null,
+        "vorjahr": {
+          "zeitraum": {
+            "von": "2024-06-01",
+            "bis": "2025-12-01"
+          },
+          "summe_cent": 0,
+          "veraenderung_cent": 152700,
+          "veraenderung_promille": null
+        },
+        "groesste_kategorie": {
+          "kategorie_id": "urlaub",
+          "summe_cent": 136800
+        },
+        "groesster_eintrag_id": "s13"
+      },
+      "verlauf": {
+        "monat": [
+          {
+            "schluessel": "2025-06",
+            "von": "2025-06-01",
+            "bis": "2025-06-30",
+            "summe_cent": 0,
+            "anzahl": 0,
+            "anteil_a_cent": 0,
+            "anteil_b_cent": 0,
+            "bezahlt_a_cent": 0,
+            "bezahlt_b_cent": 0,
+            "vorjahr_summe_cent": null,
+            "gleitend_cent": null
+          },
+          {
+            "schluessel": "2025-07",
+            "von": "2025-07-01",
+            "bis": "2025-07-31",
+            "summe_cent": 0,
+            "anzahl": 0,
+            "anteil_a_cent": 0,
+            "anteil_b_cent": 0,
+            "bezahlt_a_cent": 0,
+            "bezahlt_b_cent": 0,
+            "vorjahr_summe_cent": null,
+            "gleitend_cent": null
+          },
+          {
+            "schluessel": "2025-08",
+            "von": "2025-08-01",
+            "bis": "2025-08-31",
+            "summe_cent": 0,
+            "anzahl": 0,
+            "anteil_a_cent": 0,
+            "anteil_b_cent": 0,
+            "bezahlt_a_cent": 0,
+            "bezahlt_b_cent": 0,
+            "vorjahr_summe_cent": null,
+            "gleitend_cent": 0
+          },
+          {
+            "schluessel": "2025-09",
+            "von": "2025-09-01",
+            "bis": "2025-09-30",
+            "summe_cent": 0,
+            "anzahl": 0,
+            "anteil_a_cent": 0,
+            "anteil_b_cent": 0,
+            "bezahlt_a_cent": 0,
+            "bezahlt_b_cent": 0,
+            "vorjahr_summe_cent": null,
+            "gleitend_cent": 0
+          },
+          {
+            "schluessel": "2025-10",
+            "von": "2025-10-01",
+            "bis": "2025-10-31",
+            "summe_cent": 0,
+            "anzahl": 0,
+            "anteil_a_cent": 0,
+            "anteil_b_cent": 0,
+            "bezahlt_a_cent": 0,
+            "bezahlt_b_cent": 0,
+            "vorjahr_summe_cent": null,
+            "gleitend_cent": 0
+          },
+          {
+            "schluessel": "2025-11",
+            "von": "2025-11-01",
+            "bis": "2025-11-30",
+            "summe_cent": 0,
+            "anzahl": 0,
+            "anteil_a_cent": 0,
+            "anteil_b_cent": 0,
+            "bezahlt_a_cent": 0,
+            "bezahlt_b_cent": 0,
+            "vorjahr_summe_cent": null,
+            "gleitend_cent": 0
+          },
+          {
+            "schluessel": "2025-12",
+            "von": "2025-12-01",
+            "bis": "2025-12-31",
+            "summe_cent": 0,
+            "anzahl": 0,
+            "anteil_a_cent": 0,
+            "anteil_b_cent": 0,
+            "bezahlt_a_cent": 0,
+            "bezahlt_b_cent": 0,
+            "vorjahr_summe_cent": null,
+            "gleitend_cent": 0
+          },
+          {
+            "schluessel": "2026-01",
+            "von": "2026-01-01",
+            "bis": "2026-01-31",
+            "summe_cent": 0,
+            "anzahl": 0,
+            "anteil_a_cent": 0,
+            "anteil_b_cent": 0,
+            "bezahlt_a_cent": 0,
+            "bezahlt_b_cent": 0,
+            "vorjahr_summe_cent": null,
+            "gleitend_cent": 0
+          },
+          {
+            "schluessel": "2026-02",
+            "von": "2026-02-01",
+            "bis": "2026-02-28",
+            "summe_cent": 0,
+            "anzahl": 0,
+            "anteil_a_cent": 0,
+            "anteil_b_cent": 0,
+            "bezahlt_a_cent": 0,
+            "bezahlt_b_cent": 0,
+            "vorjahr_summe_cent": null,
+            "gleitend_cent": 0
+          },
+          {
+            "schluessel": "2026-03",
+            "von": "2026-03-01",
+            "bis": "2026-03-31",
+            "summe_cent": 0,
+            "anzahl": 0,
+            "anteil_a_cent": 0,
+            "anteil_b_cent": 0,
+            "bezahlt_a_cent": 0,
+            "bezahlt_b_cent": 0,
+            "vorjahr_summe_cent": null,
+            "gleitend_cent": 0
+          },
+          {
+            "schluessel": "2026-04",
+            "von": "2026-04-01",
+            "bis": "2026-04-30",
+            "summe_cent": 0,
+            "anzahl": 0,
+            "anteil_a_cent": 0,
+            "anteil_b_cent": 0,
+            "bezahlt_a_cent": 0,
+            "bezahlt_b_cent": 0,
+            "vorjahr_summe_cent": null,
+            "gleitend_cent": 0
+          },
+          {
+            "schluessel": "2026-05",
+            "von": "2026-05-01",
+            "bis": "2026-05-31",
+            "summe_cent": 0,
+            "anzahl": 0,
+            "anteil_a_cent": 0,
+            "anteil_b_cent": 0,
+            "bezahlt_a_cent": 0,
+            "bezahlt_b_cent": 0,
+            "vorjahr_summe_cent": null,
+            "gleitend_cent": 0
+          },
+          {
+            "schluessel": "2026-06",
+            "von": "2026-06-01",
+            "bis": "2026-06-30",
+            "summe_cent": 0,
+            "anzahl": 0,
+            "anteil_a_cent": 0,
+            "anteil_b_cent": 0,
+            "bezahlt_a_cent": 0,
+            "bezahlt_b_cent": 0,
+            "vorjahr_summe_cent": 0,
+            "gleitend_cent": 0
+          },
+          {
+            "schluessel": "2026-07",
+            "von": "2026-07-01",
+            "bis": "2026-07-31",
+            "summe_cent": 0,
+            "anzahl": 0,
+            "anteil_a_cent": 0,
+            "anteil_b_cent": 0,
+            "bezahlt_a_cent": 0,
+            "bezahlt_b_cent": 0,
+            "vorjahr_summe_cent": 0,
+            "gleitend_cent": 0
+          },
+          {
+            "schluessel": "2026-08",
+            "von": "2026-08-01",
+            "bis": "2026-08-31",
+            "summe_cent": 152700,
+            "anzahl": 4,
+            "anteil_a_cent": 76350,
+            "anteil_b_cent": 76350,
+            "bezahlt_a_cent": 9450,
+            "bezahlt_b_cent": 143250,
+            "vorjahr_summe_cent": 0,
+            "gleitend_cent": 50900
+          },
+          {
+            "schluessel": "2026-09",
+            "von": "2026-09-01",
+            "bis": "2026-09-30",
+            "summe_cent": 0,
+            "anzahl": 0,
+            "anteil_a_cent": 0,
+            "anteil_b_cent": 0,
+            "bezahlt_a_cent": 0,
+            "bezahlt_b_cent": 0,
+            "vorjahr_summe_cent": 0,
+            "gleitend_cent": 50900
+          },
+          {
+            "schluessel": "2026-10",
+            "von": "2026-10-01",
+            "bis": "2026-10-31",
+            "summe_cent": 0,
+            "anzahl": 0,
+            "anteil_a_cent": 0,
+            "anteil_b_cent": 0,
+            "bezahlt_a_cent": 0,
+            "bezahlt_b_cent": 0,
+            "vorjahr_summe_cent": 0,
+            "gleitend_cent": 50900
+          },
+          {
+            "schluessel": "2026-11",
+            "von": "2026-11-01",
+            "bis": "2026-11-30",
+            "summe_cent": 0,
+            "anzahl": 0,
+            "anteil_a_cent": 0,
+            "anteil_b_cent": 0,
+            "bezahlt_a_cent": 0,
+            "bezahlt_b_cent": 0,
+            "vorjahr_summe_cent": 0,
+            "gleitend_cent": 0
+          },
+          {
+            "schluessel": "2026-12",
+            "von": "2026-12-01",
+            "bis": "2026-12-01",
+            "summe_cent": 0,
+            "anzahl": 0,
+            "anteil_a_cent": 0,
+            "anteil_b_cent": 0,
+            "bezahlt_a_cent": 0,
+            "bezahlt_b_cent": 0,
+            "vorjahr_summe_cent": null,
+            "gleitend_cent": 0
+          }
+        ],
+        "quartal": [
+          {
+            "schluessel": "2025-Q2",
+            "von": "2025-06-01",
+            "bis": "2025-06-30",
+            "summe_cent": 0,
+            "anzahl": 0,
+            "anteil_a_cent": 0,
+            "anteil_b_cent": 0,
+            "bezahlt_a_cent": 0,
+            "bezahlt_b_cent": 0,
+            "vorjahr_summe_cent": null,
+            "gleitend_cent": null
+          },
+          {
+            "schluessel": "2025-Q3",
+            "von": "2025-07-01",
+            "bis": "2025-09-30",
+            "summe_cent": 0,
+            "anzahl": 0,
+            "anteil_a_cent": 0,
+            "anteil_b_cent": 0,
+            "bezahlt_a_cent": 0,
+            "bezahlt_b_cent": 0,
+            "vorjahr_summe_cent": null,
+            "gleitend_cent": null
+          },
+          {
+            "schluessel": "2025-Q4",
+            "von": "2025-10-01",
+            "bis": "2025-12-31",
+            "summe_cent": 0,
+            "anzahl": 0,
+            "anteil_a_cent": 0,
+            "anteil_b_cent": 0,
+            "bezahlt_a_cent": 0,
+            "bezahlt_b_cent": 0,
+            "vorjahr_summe_cent": null,
+            "gleitend_cent": 0
+          },
+          {
+            "schluessel": "2026-Q1",
+            "von": "2026-01-01",
+            "bis": "2026-03-31",
+            "summe_cent": 0,
+            "anzahl": 0,
+            "anteil_a_cent": 0,
+            "anteil_b_cent": 0,
+            "bezahlt_a_cent": 0,
+            "bezahlt_b_cent": 0,
+            "vorjahr_summe_cent": null,
+            "gleitend_cent": 0
+          },
+          {
+            "schluessel": "2026-Q2",
+            "von": "2026-04-01",
+            "bis": "2026-06-30",
+            "summe_cent": 0,
+            "anzahl": 0,
+            "anteil_a_cent": 0,
+            "anteil_b_cent": 0,
+            "bezahlt_a_cent": 0,
+            "bezahlt_b_cent": 0,
+            "vorjahr_summe_cent": 0,
+            "gleitend_cent": 0
+          },
+          {
+            "schluessel": "2026-Q3",
+            "von": "2026-07-01",
+            "bis": "2026-09-30",
+            "summe_cent": 152700,
+            "anzahl": 4,
+            "anteil_a_cent": 76350,
+            "anteil_b_cent": 76350,
+            "bezahlt_a_cent": 9450,
+            "bezahlt_b_cent": 143250,
+            "vorjahr_summe_cent": 0,
+            "gleitend_cent": 50900
+          },
+          {
+            "schluessel": "2026-Q4",
+            "von": "2026-10-01",
+            "bis": "2026-12-01",
+            "summe_cent": 0,
+            "anzahl": 0,
+            "anteil_a_cent": 0,
+            "anteil_b_cent": 0,
+            "bezahlt_a_cent": 0,
+            "bezahlt_b_cent": 0,
+            "vorjahr_summe_cent": 0,
+            "gleitend_cent": 50900
+          }
+        ]
+      },
+      "rangliste": {
+        "kategorie": [
+          {
+            "gruppe": "urlaub",
+            "summe_cent": 136800,
+            "anzahl": 1,
+            "promille": 895,
+            "durchschnitt_je_eintrag_cent": 136800,
+            "durchschnitt_je_monat_cent": 7200,
+            "vorperiode_cent": null,
+            "vorjahr_cent": 0
+          },
+          {
+            "gruppe": "tanken",
+            "summe_cent": 7120,
+            "anzahl": 1,
+            "promille": 46,
+            "durchschnitt_je_eintrag_cent": 7120,
+            "durchschnitt_je_monat_cent": 375,
+            "vorperiode_cent": null,
+            "vorjahr_cent": 0
+          },
+          {
+            "gruppe": "restaurant",
+            "summe_cent": 6450,
+            "anzahl": 1,
+            "promille": 42,
+            "durchschnitt_je_eintrag_cent": 6450,
+            "durchschnitt_je_monat_cent": 339,
+            "vorperiode_cent": null,
+            "vorjahr_cent": 0
+          },
+          {
+            "gruppe": "lebensmittel",
+            "summe_cent": 2330,
+            "anzahl": 1,
+            "promille": 15,
+            "durchschnitt_je_eintrag_cent": 2330,
+            "durchschnitt_je_monat_cent": 123,
+            "vorperiode_cent": null,
+            "vorjahr_cent": 0
+          }
+        ],
+        "zahlungsart": [
+          {
+            "gruppe": "konto",
+            "summe_cent": 152700,
+            "anzahl": 4,
+            "promille": 1000,
+            "durchschnitt_je_eintrag_cent": 38175,
+            "durchschnitt_je_monat_cent": 8037,
+            "vorperiode_cent": null,
+            "vorjahr_cent": 0
+          }
+        ],
+        "haendler": [
+          {
+            "gruppe": "Hotel Seeblick",
+            "summe_cent": 136800,
+            "anzahl": 1,
+            "promille": 895,
+            "durchschnitt_je_eintrag_cent": 136800,
+            "durchschnitt_je_monat_cent": 7200,
+            "vorperiode_cent": null,
+            "vorjahr_cent": 0
+          },
+          {
+            "gruppe": "OMV",
+            "summe_cent": 7120,
+            "anzahl": 1,
+            "promille": 46,
+            "durchschnitt_je_eintrag_cent": 7120,
+            "durchschnitt_je_monat_cent": 375,
+            "vorperiode_cent": null,
+            "vorjahr_cent": 0
+          },
+          {
+            "gruppe": "Gasthaus Zur Linde",
+            "summe_cent": 6450,
+            "anzahl": 1,
+            "promille": 42,
+            "durchschnitt_je_eintrag_cent": 6450,
+            "durchschnitt_je_monat_cent": 339,
+            "vorperiode_cent": null,
+            "vorjahr_cent": 0
+          },
+          {
+            "gruppe": "Spar",
+            "summe_cent": 2330,
+            "anzahl": 1,
+            "promille": 15,
+            "durchschnitt_je_eintrag_cent": 2330,
+            "durchschnitt_je_monat_cent": 123,
+            "vorperiode_cent": null,
+            "vorjahr_cent": 0
+          }
+        ],
+        "anlass": [
+          {
+            "gruppe": "Urlaub Kärnten 2026",
+            "summe_cent": 152700,
+            "anzahl": 4,
+            "promille": 1000,
+            "durchschnitt_je_eintrag_cent": 38175,
+            "durchschnitt_je_monat_cent": 8037,
+            "vorperiode_cent": null,
+            "vorjahr_cent": 0
+          }
+        ]
+      },
+      "nachPerson": {
+        "bezahlt": {
+          "a": 9450,
+          "b": 143250
+        },
+        "getragen": {
+          "a": 76350,
+          "b": 76350
+        }
+      }
+    },
+    "FF": {
+      "ids": [
+        "s27a",
+        "s27b",
+        "s27c"
+      ],
+      "kennzahlen": {
+        "zeitraum": {
+          "von": "2026-09-01",
+          "bis": "2026-11-30"
+        },
+        "summe_cent": 17490,
+        "anzahl": 3,
+        "monate": 3,
+        "durchschnitt_je_monat_cent": 5830,
+        "durchschnitt_je_eintrag_cent": 5830,
+        "vorperiode": {
+          "zeitraum": {
+            "von": "2026-06-01",
+            "bis": "2026-08-31"
+          },
+          "summe_cent": 0,
+          "veraenderung_cent": 17490,
+          "veraenderung_promille": null
+        },
+        "vorjahr": {
+          "zeitraum": {
+            "von": "2025-09-01",
+            "bis": "2025-11-30"
+          },
+          "summe_cent": 0,
+          "veraenderung_cent": 17490,
+          "veraenderung_promille": null
+        },
+        "groesste_kategorie": {
+          "kategorie_id": "restaurant",
+          "summe_cent": 11800
+        },
+        "groesster_eintrag_id": "s27c"
+      },
+      "verlauf": {
+        "monat": [
+          {
+            "schluessel": "2026-09",
+            "von": "2026-09-01",
+            "bis": "2026-09-30",
+            "summe_cent": 17490,
+            "anzahl": 3,
+            "anteil_a_cent": 8745,
+            "anteil_b_cent": 8745,
+            "bezahlt_a_cent": 15200,
+            "bezahlt_b_cent": 2290,
+            "vorjahr_summe_cent": 0,
+            "gleitend_cent": null
+          },
+          {
+            "schluessel": "2026-10",
+            "von": "2026-10-01",
+            "bis": "2026-10-31",
+            "summe_cent": 0,
+            "anzahl": 0,
+            "anteil_a_cent": 0,
+            "anteil_b_cent": 0,
+            "bezahlt_a_cent": 0,
+            "bezahlt_b_cent": 0,
+            "vorjahr_summe_cent": 0,
+            "gleitend_cent": null
+          },
+          {
+            "schluessel": "2026-11",
+            "von": "2026-11-01",
+            "bis": "2026-11-30",
+            "summe_cent": 0,
+            "anzahl": 0,
+            "anteil_a_cent": 0,
+            "anteil_b_cent": 0,
+            "bezahlt_a_cent": 0,
+            "bezahlt_b_cent": 0,
+            "vorjahr_summe_cent": 0,
+            "gleitend_cent": 5830
+          }
+        ],
+        "quartal": [
+          {
+            "schluessel": "2026-Q3",
+            "von": "2026-09-01",
+            "bis": "2026-09-30",
+            "summe_cent": 17490,
+            "anzahl": 3,
+            "anteil_a_cent": 8745,
+            "anteil_b_cent": 8745,
+            "bezahlt_a_cent": 15200,
+            "bezahlt_b_cent": 2290,
+            "vorjahr_summe_cent": 0,
+            "gleitend_cent": null
+          },
+          {
+            "schluessel": "2026-Q4",
+            "von": "2026-10-01",
+            "bis": "2026-11-30",
+            "summe_cent": 0,
+            "anzahl": 0,
+            "anteil_a_cent": 0,
+            "anteil_b_cent": 0,
+            "bezahlt_a_cent": 0,
+            "bezahlt_b_cent": 0,
+            "vorjahr_summe_cent": 0,
+            "gleitend_cent": null
+          }
+        ]
+      },
+      "rangliste": {
+        "kategorie": [
+          {
+            "gruppe": "restaurant",
+            "summe_cent": 11800,
+            "anzahl": 1,
+            "promille": 674,
+            "durchschnitt_je_eintrag_cent": 11800,
+            "durchschnitt_je_monat_cent": 3933,
+            "vorperiode_cent": 0,
+            "vorjahr_cent": 0
+          },
+          {
+            "gruppe": "geschenke",
+            "summe_cent": 5690,
+            "anzahl": 2,
+            "promille": 325,
+            "durchschnitt_je_eintrag_cent": 2845,
+            "durchschnitt_je_monat_cent": 1897,
+            "vorperiode_cent": 0,
+            "vorjahr_cent": 0
+          }
+        ],
+        "zahlungsart": [
+          {
+            "gruppe": "konto",
+            "summe_cent": 17490,
+            "anzahl": 3,
+            "promille": 1000,
+            "durchschnitt_je_eintrag_cent": 5830,
+            "durchschnitt_je_monat_cent": 5830,
+            "vorperiode_cent": 0,
+            "vorjahr_cent": 0
+          }
+        ],
+        "haendler": [
+          {
+            "gruppe": "Gasthaus Zur Linde",
+            "summe_cent": 11800,
+            "anzahl": 1,
+            "promille": 674,
+            "durchschnitt_je_eintrag_cent": 11800,
+            "durchschnitt_je_monat_cent": 3933,
+            "vorperiode_cent": 0,
+            "vorjahr_cent": 0
+          },
+          {
+            "gruppe": "Blumen Rosenstock",
+            "summe_cent": 3400,
+            "anzahl": 1,
+            "promille": 194,
+            "durchschnitt_je_eintrag_cent": 3400,
+            "durchschnitt_je_monat_cent": 1133,
+            "vorperiode_cent": 0,
+            "vorjahr_cent": 0
+          },
+          {
+            "gruppe": "Thalia",
+            "summe_cent": 2290,
+            "anzahl": 1,
+            "promille": 130,
+            "durchschnitt_je_eintrag_cent": 2290,
+            "durchschnitt_je_monat_cent": 763,
+            "vorperiode_cent": 0,
+            "vorjahr_cent": 0
+          }
+        ],
+        "anlass": [
+          {
+            "gruppe": "",
+            "summe_cent": 17490,
+            "anzahl": 3,
+            "promille": 1000,
+            "durchschnitt_je_eintrag_cent": 5830,
+            "durchschnitt_je_monat_cent": 5830,
+            "vorperiode_cent": 0,
+            "vorjahr_cent": 0
+          }
+        ]
+      },
+      "nachPerson": {
+        "bezahlt": {
+          "a": 15200,
+          "b": 2290
+        },
+        "getragen": {
+          "a": 8745,
+          "b": 8745
+        }
+      }
+    },
+    "FG": {
+      "ids": [
+        "z2026-197",
+        "z2026-202",
+        "s21",
+        "z2026-206",
+        "s04a",
+        "s04b",
+        "z2026-216",
+        "z2026-219"
+      ],
+      "kennzahlen": {
+        "zeitraum": {
+          "von": "2026-11-01",
+          "bis": "2026-11-30"
+        },
+        "summe_cent": 29976,
+        "anzahl": 8,
+        "monate": 1,
+        "durchschnitt_je_monat_cent": 29976,
+        "durchschnitt_je_eintrag_cent": 3747,
+        "vorperiode": {
+          "zeitraum": {
+            "von": "2026-10-01",
+            "bis": "2026-10-31"
+          },
+          "summe_cent": 2149,
+          "veraenderung_cent": 27827,
+          "veraenderung_promille": 12949
+        },
+        "vorjahr": {
+          "zeitraum": {
+            "von": "2025-11-01",
+            "bis": "2025-11-30"
+          },
+          "summe_cent": 13368,
+          "veraenderung_cent": 16608,
+          "veraenderung_promille": 1242
+        },
+        "groesste_kategorie": {
+          "kategorie_id": "lebensmittel",
+          "summe_cent": 29976
+        },
+        "groesster_eintrag_id": "z2026-202"
+      },
+      "verlauf": {
+        "monat": [
+          {
+            "schluessel": "2026-11",
+            "von": "2026-11-01",
+            "bis": "2026-11-30",
+            "summe_cent": 29976,
+            "anzahl": 8,
+            "anteil_a_cent": 14988,
+            "anteil_b_cent": 14988,
+            "bezahlt_a_cent": 14261,
+            "bezahlt_b_cent": 15715,
+            "vorjahr_summe_cent": 13368,
+            "gleitend_cent": null
+          }
+        ],
+        "quartal": [
+          {
+            "schluessel": "2026-Q4",
+            "von": "2026-11-01",
+            "bis": "2026-11-30",
+            "summe_cent": 29976,
+            "anzahl": 8,
+            "anteil_a_cent": 14988,
+            "anteil_b_cent": 14988,
+            "bezahlt_a_cent": 14261,
+            "bezahlt_b_cent": 15715,
+            "vorjahr_summe_cent": 13368,
+            "gleitend_cent": null
+          }
+        ]
+      },
+      "rangliste": {
+        "kategorie": [
+          {
+            "gruppe": "lebensmittel",
+            "summe_cent": 29976,
+            "anzahl": 8,
+            "promille": 1000,
+            "durchschnitt_je_eintrag_cent": 3747,
+            "durchschnitt_je_monat_cent": 29976,
+            "vorperiode_cent": 2149,
+            "vorjahr_cent": 13368
+          }
+        ],
+        "zahlungsart": [
+          {
+            "gruppe": "konto",
+            "summe_cent": 24134,
+            "anzahl": 6,
+            "promille": 805,
+            "durchschnitt_je_eintrag_cent": 4022,
+            "durchschnitt_je_monat_cent": 24134,
+            "vorperiode_cent": 0,
+            "vorjahr_cent": 10514
+          },
+          {
+            "gruppe": "pluxee",
+            "summe_cent": 5842,
+            "anzahl": 2,
+            "promille": 194,
+            "durchschnitt_je_eintrag_cent": 2921,
+            "durchschnitt_je_monat_cent": 5842,
+            "vorperiode_cent": 2149,
+            "vorjahr_cent": 2854
+          }
+        ],
+        "haendler": [
+          {
+            "gruppe": "Billa",
+            "summe_cent": 29976,
+            "anzahl": 8,
+            "promille": 1000,
+            "durchschnitt_je_eintrag_cent": 3747,
+            "durchschnitt_je_monat_cent": 29976,
+            "vorperiode_cent": 2149,
+            "vorjahr_cent": 13368
+          }
+        ],
+        "anlass": [
+          {
+            "gruppe": "",
+            "summe_cent": 29976,
+            "anzahl": 8,
+            "promille": 1000,
+            "durchschnitt_je_eintrag_cent": 3747,
+            "durchschnitt_je_monat_cent": 29976,
+            "vorperiode_cent": 2149,
+            "vorjahr_cent": 13368
+          }
+        ]
+      },
+      "nachPerson": {
+        "bezahlt": {
+          "a": 14261,
+          "b": 15715
+        },
+        "getragen": {
+          "a": 14988,
+          "b": 14988
+        }
+      }
+    },
+    "FH": {
+      "ids": [
+        "s08",
+        "s06a",
+        "z2026-115",
+        "z2026-116",
+        "z2026-117",
+        "z2026-118",
+        "z2026-119",
+        "w-strom-2026-09-05",
+        "z2026-120",
+        "z2026-121",
+        "z2026-122",
+        "z2026-123",
+        "s06b",
+        "z2026-124",
+        "z2026-125",
+        "s27a",
+        "z2026-126",
+        "z2026-127",
+        "z2026-128",
+        "z2026-129",
+        "z2026-130",
+        "s01",
+        "s27b",
+        "z2026-131",
+        "z2026-132",
+        "z2026-133",
+        "z2026-134",
+        "z2026-135",
+        "z2026-136",
+        "z2026-137",
+        "s27c",
+        "z2026-138",
+        "z2026-139",
+        "z2026-140",
+        "z2026-141",
+        "z2026-142",
+        "z2026-143",
+        "z2026-144",
+        "z2026-145",
+        "z2026-146",
+        "z2026-147",
+        "z2026-148",
+        "z2026-149",
+        "z2026-150",
+        "z2026-151",
+        "z2026-152",
+        "z2026-153",
+        "s05a",
+        "s24a",
+        "z2026-154",
+        "z2026-155",
+        "z2026-156",
+        "z2026-157",
+        "w-strom-2026-10-05",
+        "z2026-158",
+        "s05b",
+        "z2026-159",
+        "z2026-160",
+        "z2026-161",
+        "s03",
+        "z2026-162",
+        "s10n",
+        "s10s",
+        "z2026-163",
+        "z2026-164",
+        "z2026-165",
+        "s25d",
+        "s24b",
+        "z2026-166",
+        "z2026-167",
+        "z2026-168",
+        "z2026-169",
+        "z2026-170",
+        "z2026-171",
+        "z2026-172",
+        "z2026-173",
+        "z2026-174",
+        "z2026-175",
+        "z2026-176",
+        "s14",
+        "z2026-177",
+        "z2026-178",
+        "z2026-179",
+        "z2026-180",
+        "z2026-181",
+        "z2026-182",
+        "z2026-183",
+        "z2026-184",
+        "s24c",
+        "z2026-185",
+        "z2026-186",
+        "z2026-187",
+        "z2026-188",
+        "z2026-189",
+        "z2026-190",
+        "s11",
+        "w-strom-2026-11-05",
+        "z2026-191",
+        "z2026-192",
+        "s24d",
+        "z2026-193",
+        "z2026-194",
+        "z2026-195",
+        "z2026-196",
+        "z2026-197",
+        "z2026-198",
+        "s25e",
+        "z2026-199",
+        "z2026-200",
+        "s15",
+        "z2026-201",
+        "s24e",
+        "z2026-202",
+        "s12",
+        "z2026-203",
+        "z2026-204",
+        "s21",
+        "z2026-205",
+        "z2026-206",
+        "s22",
+        "z2026-207",
+        "s23",
+        "z2026-208",
+        "s04a",
+        "z2026-209",
+        "z2026-210",
+        "z2026-211",
+        "z2026-212",
+        "s04b",
+        "z2026-213",
+        "z2026-214",
+        "z2026-215",
+        "s17b",
+        "z2026-216",
+        "s17c",
+        "s17a",
+        "s24f",
+        "z2026-217",
+        "z2026-218",
+        "z2026-219",
+        "z2026-220",
+        "z2026-221",
+        "z2026-222",
+        "z2026-223",
+        "z2026-224"
+      ],
+      "kennzahlen": {
+        "zeitraum": {
+          "von": "2026-01-01",
+          "bis": "2026-12-31"
+        },
+        "summe_cent": 671865,
+        "anzahl": 145,
+        "monate": 12,
+        "durchschnitt_je_monat_cent": 55989,
+        "durchschnitt_je_eintrag_cent": 4634,
+        "vorperiode": {
+          "zeitraum": {
+            "von": "2025-01-01",
+            "bis": "2025-12-31"
+          },
+          "summe_cent": 0,
+          "veraenderung_cent": 671865,
+          "veraenderung_promille": null
+        },
+        "vorjahr": {
+          "zeitraum": {
+            "von": "2025-01-01",
+            "bis": "2025-12-31"
+          },
+          "summe_cent": 0,
+          "veraenderung_cent": 671865,
+          "veraenderung_promille": null
+        },
+        "groesste_kategorie": {
+          "kategorie_id": "lebensmittel",
+          "summe_cent": 350700
+        },
+        "groesster_eintrag_id": "z2026-174"
+      },
+      "verlauf": {
+        "monat": [
+          {
+            "schluessel": "2026-01",
+            "von": "2026-01-01",
+            "bis": "2026-01-31",
+            "summe_cent": 0,
+            "anzahl": 0,
+            "anteil_a_cent": 0,
+            "anteil_b_cent": 0,
+            "bezahlt_a_cent": 0,
+            "bezahlt_b_cent": 0,
+            "vorjahr_summe_cent": null,
+            "gleitend_cent": null
+          },
+          {
+            "schluessel": "2026-02",
+            "von": "2026-02-01",
+            "bis": "2026-02-28",
+            "summe_cent": 0,
+            "anzahl": 0,
+            "anteil_a_cent": 0,
+            "anteil_b_cent": 0,
+            "bezahlt_a_cent": 0,
+            "bezahlt_b_cent": 0,
+            "vorjahr_summe_cent": null,
+            "gleitend_cent": null
+          },
+          {
+            "schluessel": "2026-03",
+            "von": "2026-03-01",
+            "bis": "2026-03-31",
+            "summe_cent": 0,
+            "anzahl": 0,
+            "anteil_a_cent": 0,
+            "anteil_b_cent": 0,
+            "bezahlt_a_cent": 0,
+            "bezahlt_b_cent": 0,
+            "vorjahr_summe_cent": null,
+            "gleitend_cent": 0
+          },
+          {
+            "schluessel": "2026-04",
+            "von": "2026-04-01",
+            "bis": "2026-04-30",
+            "summe_cent": 0,
+            "anzahl": 0,
+            "anteil_a_cent": 0,
+            "anteil_b_cent": 0,
+            "bezahlt_a_cent": 0,
+            "bezahlt_b_cent": 0,
+            "vorjahr_summe_cent": null,
+            "gleitend_cent": 0
+          },
+          {
+            "schluessel": "2026-05",
+            "von": "2026-05-01",
+            "bis": "2026-05-31",
+            "summe_cent": 0,
+            "anzahl": 0,
+            "anteil_a_cent": 0,
+            "anteil_b_cent": 0,
+            "bezahlt_a_cent": 0,
+            "bezahlt_b_cent": 0,
+            "vorjahr_summe_cent": null,
+            "gleitend_cent": 0
+          },
+          {
+            "schluessel": "2026-06",
+            "von": "2026-06-01",
+            "bis": "2026-06-30",
+            "summe_cent": 0,
+            "anzahl": 0,
+            "anteil_a_cent": 0,
+            "anteil_b_cent": 0,
+            "bezahlt_a_cent": 0,
+            "bezahlt_b_cent": 0,
+            "vorjahr_summe_cent": 0,
+            "gleitend_cent": 0
+          },
+          {
+            "schluessel": "2026-07",
+            "von": "2026-07-01",
+            "bis": "2026-07-31",
+            "summe_cent": 0,
+            "anzahl": 0,
+            "anteil_a_cent": 0,
+            "anteil_b_cent": 0,
+            "bezahlt_a_cent": 0,
+            "bezahlt_b_cent": 0,
+            "vorjahr_summe_cent": 0,
+            "gleitend_cent": 0
+          },
+          {
+            "schluessel": "2026-08",
+            "von": "2026-08-01",
+            "bis": "2026-08-31",
+            "summe_cent": 3640,
+            "anzahl": 1,
+            "anteil_a_cent": 1820,
+            "anteil_b_cent": 1820,
+            "bezahlt_a_cent": 3640,
+            "bezahlt_b_cent": 0,
+            "vorjahr_summe_cent": 0,
+            "gleitend_cent": 1213
+          },
+          {
+            "schluessel": "2026-09",
+            "von": "2026-09-01",
+            "bis": "2026-09-30",
+            "summe_cent": 217324,
+            "anzahl": 45,
+            "anteil_a_cent": 99070,
+            "anteil_b_cent": 118254,
+            "bezahlt_a_cent": 129661,
+            "bezahlt_b_cent": 87663,
+            "vorjahr_summe_cent": 0,
+            "gleitend_cent": 73655
+          },
+          {
+            "schluessel": "2026-10",
+            "von": "2026-10-01",
+            "bis": "2026-10-31",
+            "summe_cent": 206037,
+            "anzahl": 44,
+            "anteil_a_cent": 82421,
+            "anteil_b_cent": 123616,
+            "bezahlt_a_cent": 115748,
+            "bezahlt_b_cent": 90289,
+            "vorjahr_summe_cent": 0,
+            "gleitend_cent": 142334
+          },
+          {
+            "schluessel": "2026-11",
+            "von": "2026-11-01",
+            "bis": "2026-11-30",
+            "summe_cent": 244864,
+            "anzahl": 55,
+            "anteil_a_cent": 120701,
+            "anteil_b_cent": 124163,
+            "bezahlt_a_cent": 132690,
+            "bezahlt_b_cent": 112174,
+            "vorjahr_summe_cent": 0,
+            "gleitend_cent": 222742
+          },
+          {
+            "schluessel": "2026-12",
+            "von": "2026-12-01",
+            "bis": "2026-12-31",
+            "summe_cent": 0,
+            "anzahl": 0,
+            "anteil_a_cent": 0,
+            "anteil_b_cent": 0,
+            "bezahlt_a_cent": 0,
+            "bezahlt_b_cent": 0,
+            "vorjahr_summe_cent": null,
+            "gleitend_cent": 150300
+          }
+        ],
+        "quartal": [
+          {
+            "schluessel": "2026-Q1",
+            "von": "2026-01-01",
+            "bis": "2026-03-31",
+            "summe_cent": 0,
+            "anzahl": 0,
+            "anteil_a_cent": 0,
+            "anteil_b_cent": 0,
+            "bezahlt_a_cent": 0,
+            "bezahlt_b_cent": 0,
+            "vorjahr_summe_cent": null,
+            "gleitend_cent": null
+          },
+          {
+            "schluessel": "2026-Q2",
+            "von": "2026-04-01",
+            "bis": "2026-06-30",
+            "summe_cent": 0,
+            "anzahl": 0,
+            "anteil_a_cent": 0,
+            "anteil_b_cent": 0,
+            "bezahlt_a_cent": 0,
+            "bezahlt_b_cent": 0,
+            "vorjahr_summe_cent": 0,
+            "gleitend_cent": null
+          },
+          {
+            "schluessel": "2026-Q3",
+            "von": "2026-07-01",
+            "bis": "2026-09-30",
+            "summe_cent": 220964,
+            "anzahl": 46,
+            "anteil_a_cent": 100890,
+            "anteil_b_cent": 120074,
+            "bezahlt_a_cent": 133301,
+            "bezahlt_b_cent": 87663,
+            "vorjahr_summe_cent": 0,
+            "gleitend_cent": 73655
+          },
+          {
+            "schluessel": "2026-Q4",
+            "von": "2026-10-01",
+            "bis": "2026-12-31",
+            "summe_cent": 450901,
+            "anzahl": 99,
+            "anteil_a_cent": 203122,
+            "anteil_b_cent": 247779,
+            "bezahlt_a_cent": 248438,
+            "bezahlt_b_cent": 202463,
+            "vorjahr_summe_cent": 0,
+            "gleitend_cent": 223955
+          }
+        ]
+      },
+      "rangliste": {
+        "kategorie": [
+          {
+            "gruppe": "lebensmittel",
+            "summe_cent": 350700,
+            "anzahl": 83,
+            "promille": 521,
+            "durchschnitt_je_eintrag_cent": 4225,
+            "durchschnitt_je_monat_cent": 29225,
+            "vorperiode_cent": 0,
+            "vorjahr_cent": 0
+          },
+          {
+            "gruppe": "tanken",
+            "summe_cent": 74486,
+            "anzahl": 11,
+            "promille": 110,
+            "durchschnitt_je_eintrag_cent": 6771,
+            "durchschnitt_je_monat_cent": 6207,
+            "vorperiode_cent": 0,
+            "vorjahr_cent": 0
+          },
+          {
+            "gruppe": "restaurant",
+            "summe_cent": 65190,
+            "anzahl": 10,
+            "promille": 97,
+            "durchschnitt_je_eintrag_cent": 6519,
+            "durchschnitt_je_monat_cent": 5433,
+            "vorperiode_cent": 0,
+            "vorjahr_cent": 0
+          },
+          {
+            "gruppe": "garten",
+            "summe_cent": 47955,
+            "anzahl": 7,
+            "promille": 71,
+            "durchschnitt_je_eintrag_cent": 6851,
+            "durchschnitt_je_monat_cent": 3996,
+            "vorperiode_cent": 0,
+            "vorjahr_cent": 0
+          },
+          {
+            "gruppe": "haushalt",
+            "summe_cent": 33532,
+            "anzahl": 4,
+            "promille": 49,
+            "durchschnitt_je_eintrag_cent": 8383,
+            "durchschnitt_je_monat_cent": 2794,
+            "vorperiode_cent": 0,
+            "vorjahr_cent": 0
+          },
+          {
+            "gruppe": "drogerie",
+            "summe_cent": 31560,
+            "anzahl": 14,
+            "promille": 46,
+            "durchschnitt_je_eintrag_cent": 2254,
+            "durchschnitt_je_monat_cent": 2630,
+            "vorperiode_cent": 0,
+            "vorjahr_cent": 0
+          },
+          {
+            "gruppe": "geschenke",
+            "summe_cent": 29854,
+            "anzahl": 5,
+            "promille": 44,
+            "durchschnitt_je_eintrag_cent": 5971,
+            "durchschnitt_je_monat_cent": 2488,
+            "vorperiode_cent": 0,
+            "vorjahr_cent": 0
+          },
+          {
+            "gruppe": "strom",
+            "summe_cent": 26700,
+            "anzahl": 3,
+            "promille": 39,
+            "durchschnitt_je_eintrag_cent": 8900,
+            "durchschnitt_je_monat_cent": 2225,
+            "vorperiode_cent": 0,
+            "vorjahr_cent": 0
+          },
+          {
+            "gruppe": "apotheke",
+            "summe_cent": 7518,
+            "anzahl": 4,
+            "promille": 11,
+            "durchschnitt_je_eintrag_cent": 1880,
+            "durchschnitt_je_monat_cent": 627,
+            "vorperiode_cent": 0,
+            "vorjahr_cent": 0
+          },
+          {
+            "gruppe": "sonstiges",
+            "summe_cent": 4370,
+            "anzahl": 4,
+            "promille": 6,
+            "durchschnitt_je_eintrag_cent": 1093,
+            "durchschnitt_je_monat_cent": 364,
+            "vorperiode_cent": 0,
+            "vorjahr_cent": 0
+          }
+        ],
+        "zahlungsart": [
+          {
+            "gruppe": "konto",
+            "summe_cent": 563961,
+            "anzahl": 108,
+            "promille": 839,
+            "durchschnitt_je_eintrag_cent": 5222,
+            "durchschnitt_je_monat_cent": 46997,
+            "vorperiode_cent": 0,
+            "vorjahr_cent": 0
+          },
+          {
+            "gruppe": "pluxee",
+            "summe_cent": 89052,
+            "anzahl": 17,
+            "promille": 132,
+            "durchschnitt_je_eintrag_cent": 5238,
+            "durchschnitt_je_monat_cent": 7421,
+            "vorperiode_cent": 0,
+            "vorjahr_cent": 0
+          },
+          {
+            "gruppe": "bar",
+            "summe_cent": 18852,
+            "anzahl": 20,
+            "promille": 28,
+            "durchschnitt_je_eintrag_cent": 943,
+            "durchschnitt_je_monat_cent": 1571,
+            "vorperiode_cent": 0,
+            "vorjahr_cent": 0
+          }
+        ],
+        "haendler": [
+          {
+            "gruppe": "Billa",
+            "summe_cent": 164012,
+            "anzahl": 33,
+            "promille": 244,
+            "durchschnitt_je_eintrag_cent": 4970,
+            "durchschnitt_je_monat_cent": 13668,
+            "vorperiode_cent": 0,
+            "vorjahr_cent": 0
+          },
+          {
+            "gruppe": "Hofer",
+            "summe_cent": 95793,
+            "anzahl": 14,
+            "promille": 142,
+            "durchschnitt_je_eintrag_cent": 6842,
+            "durchschnitt_je_monat_cent": 7983,
+            "vorperiode_cent": 0,
+            "vorjahr_cent": 0
+          },
+          {
+            "gruppe": "Spar",
+            "summe_cent": 79897,
+            "anzahl": 20,
+            "promille": 118,
+            "durchschnitt_je_eintrag_cent": 3995,
+            "durchschnitt_je_monat_cent": 6658,
+            "vorperiode_cent": 0,
+            "vorjahr_cent": 0
+          },
+          {
+            "gruppe": "OMV",
+            "summe_cent": 64475,
+            "anzahl": 9,
+            "promille": 95,
+            "durchschnitt_je_eintrag_cent": 7164,
+            "durchschnitt_je_monat_cent": 5373,
+            "vorperiode_cent": 0,
+            "vorjahr_cent": 0
+          },
+          {
+            "gruppe": "Lagerhaus",
+            "summe_cent": 29407,
+            "anzahl": 3,
+            "promille": 43,
+            "durchschnitt_je_eintrag_cent": 9802,
+            "durchschnitt_je_monat_cent": 2451,
+            "vorperiode_cent": 0,
+            "vorjahr_cent": 0
+          },
+          {
+            "gruppe": "Café am Platz",
+            "summe_cent": 28796,
+            "anzahl": 5,
+            "promille": 42,
+            "durchschnitt_je_eintrag_cent": 5759,
+            "durchschnitt_je_monat_cent": 2400,
+            "vorperiode_cent": 0,
+            "vorjahr_cent": 0
+          },
+          {
+            "gruppe": "Energie AG",
+            "summe_cent": 26700,
+            "anzahl": 3,
+            "promille": 39,
+            "durchschnitt_je_eintrag_cent": 8900,
+            "durchschnitt_je_monat_cent": 2225,
+            "vorperiode_cent": 0,
+            "vorjahr_cent": 0
+          },
+          {
+            "gruppe": "Gasthaus Zur Linde",
+            "summe_cent": 20550,
+            "anzahl": 2,
+            "promille": 30,
+            "durchschnitt_je_eintrag_cent": 10275,
+            "durchschnitt_je_monat_cent": 1713,
+            "vorperiode_cent": 0,
+            "vorjahr_cent": 0
+          },
+          {
+            "gruppe": "Thalia",
+            "summe_cent": 19855,
+            "anzahl": 3,
+            "promille": 29,
+            "durchschnitt_je_eintrag_cent": 6618,
+            "durchschnitt_je_monat_cent": 1655,
+            "vorperiode_cent": 0,
+            "vorjahr_cent": 0
+          },
+          {
+            "gruppe": "Bauhaus",
+            "summe_cent": 18548,
+            "anzahl": 4,
+            "promille": 27,
+            "durchschnitt_je_eintrag_cent": 4637,
+            "durchschnitt_je_monat_cent": 1546,
+            "vorperiode_cent": 0,
+            "vorjahr_cent": 0
+          },
+          {
+            "gruppe": "dm",
+            "summe_cent": 17496,
+            "anzahl": 7,
+            "promille": 26,
+            "durchschnitt_je_eintrag_cent": 2499,
+            "durchschnitt_je_monat_cent": 1458,
+            "vorperiode_cent": 0,
+            "vorjahr_cent": 0
+          },
+          {
+            "gruppe": "MediaMarkt",
+            "summe_cent": 16133,
+            "anzahl": 2,
+            "promille": 24,
+            "durchschnitt_je_eintrag_cent": 8067,
+            "durchschnitt_je_monat_cent": 1344,
+            "vorperiode_cent": 0,
+            "vorjahr_cent": 0
+          },
+          {
+            "gruppe": "Pizzeria Bella Vista",
+            "summe_cent": 15844,
+            "anzahl": 3,
+            "promille": 23,
+            "durchschnitt_je_eintrag_cent": 5281,
+            "durchschnitt_je_monat_cent": 1320,
+            "vorperiode_cent": 0,
+            "vorjahr_cent": 0
+          },
+          {
+            "gruppe": "BIPA",
+            "summe_cent": 11509,
+            "anzahl": 5,
+            "promille": 17,
+            "durchschnitt_je_eintrag_cent": 2302,
+            "durchschnitt_je_monat_cent": 959,
+            "vorperiode_cent": 0,
+            "vorjahr_cent": 0
+          },
+          {
+            "gruppe": "IKEA",
+            "summe_cent": 11499,
+            "anzahl": 1,
+            "promille": 17,
+            "durchschnitt_je_eintrag_cent": 11499,
+            "durchschnitt_je_monat_cent": 958,
+            "vorperiode_cent": 0,
+            "vorjahr_cent": 0
+          },
+          {
+            "gruppe": "Turmöl",
+            "summe_cent": 10011,
+            "anzahl": 2,
+            "promille": 14,
+            "durchschnitt_je_eintrag_cent": 5006,
+            "durchschnitt_je_monat_cent": 834,
+            "vorperiode_cent": 0,
+            "vorjahr_cent": 0
+          },
+          {
+            "gruppe": "Blumen Rosenstock",
+            "summe_cent": 9999,
+            "anzahl": 2,
+            "promille": 14,
+            "durchschnitt_je_eintrag_cent": 5000,
+            "durchschnitt_je_monat_cent": 833,
+            "vorperiode_cent": 0,
+            "vorjahr_cent": 0
+          },
+          {
+            "gruppe": "Bäckerei Hofmann",
+            "summe_cent": 8118,
+            "anzahl": 10,
+            "promille": 12,
+            "durchschnitt_je_eintrag_cent": 812,
+            "durchschnitt_je_monat_cent": 677,
+            "vorperiode_cent": 0,
+            "vorjahr_cent": 0
+          },
+          {
+            "gruppe": "Stadt-Apotheke",
+            "summe_cent": 7518,
+            "anzahl": 4,
+            "promille": 11,
+            "durchschnitt_je_eintrag_cent": 1880,
+            "durchschnitt_je_monat_cent": 627,
+            "vorperiode_cent": 0,
+            "vorjahr_cent": 0
+          },
+          {
+            "gruppe": "@home Möbel",
+            "summe_cent": 5900,
+            "anzahl": 1,
+            "promille": 8,
+            "durchschnitt_je_eintrag_cent": 5900,
+            "durchschnitt_je_monat_cent": 492,
+            "vorperiode_cent": 0,
+            "vorjahr_cent": 0
+          },
+          {
+            "gruppe": "Post",
+            "summe_cent": 4370,
+            "anzahl": 4,
+            "promille": 6,
+            "durchschnitt_je_eintrag_cent": 1093,
+            "durchschnitt_je_monat_cent": 364,
+            "vorperiode_cent": 0,
+            "vorjahr_cent": 0
+          },
+          {
+            "gruppe": "Bäckerei Brandl",
+            "summe_cent": 2880,
+            "anzahl": 6,
+            "promille": 4,
+            "durchschnitt_je_eintrag_cent": 480,
+            "durchschnitt_je_monat_cent": 240,
+            "vorperiode_cent": 0,
+            "vorjahr_cent": 0
+          },
+          {
+            "gruppe": "Drogerie Maier",
+            "summe_cent": 2555,
+            "anzahl": 2,
+            "promille": 3,
+            "durchschnitt_je_eintrag_cent": 1278,
+            "durchschnitt_je_monat_cent": 213,
+            "vorperiode_cent": 0,
+            "vorjahr_cent": 0
+          }
+        ],
+        "anlass": [
+          {
+            "gruppe": "",
+            "summe_cent": 671865,
+            "anzahl": 145,
+            "promille": 1000,
+            "durchschnitt_je_eintrag_cent": 4634,
+            "durchschnitt_je_monat_cent": 55989,
+            "vorperiode_cent": 0,
+            "vorjahr_cent": 0
+          }
+        ]
+      },
+      "nachPerson": {
+        "bezahlt": {
+          "a": 381739,
+          "b": 290126
+        },
+        "getragen": {
+          "a": 304012,
+          "b": 367853
+        }
+      }
+    }
+  },
+  "trend": {
+    "leer": {
+      "richtung": "weniger",
+      "mittel_neu_cent": 222742,
+      "mittel_alt_cent": 446513,
+      "veraenderung_cent": -223771,
+      "veraenderung_promille": -501,
+      "neu": {
+        "von": "2026-09-01",
+        "bis": "2026-11-30"
+      },
+      "alt": {
+        "von": "2026-06-01",
+        "bis": "2026-08-31"
+      }
+    },
+    "lebensmittel": {
+      "richtung": "gleich",
+      "mittel_neu_cent": 116900,
+      "mittel_alt_cent": 117098,
+      "veraenderung_cent": -198,
+      "veraenderung_promille": -2,
+      "neu": {
+        "von": "2026-09-01",
+        "bis": "2026-11-30"
+      },
+      "alt": {
+        "von": "2026-06-01",
+        "bis": "2026-08-31"
+      }
+    }
+  },
+  "zahlungsarten": {
+    "zeitraum": {
+      "von": "2026-06-01",
+      "bis": "2026-11-30"
+    },
+    "vorjahr_zeitraum": {
+      "von": "2025-06-01",
+      "bis": "2025-11-30"
+    },
+    "je_zahlungsart": {
+      "bar": {
+        "anzahl": 27,
+        "summe_cent": 49536,
+        "bezahlt_a_cent": 38940,
+        "bezahlt_b_cent": 10596,
+        "vorjahr": {
+          "anzahl": 16,
+          "summe_cent": 26383,
+          "bezahlt_a_cent": 19137,
+          "bezahlt_b_cent": 7246
+        }
+      },
+      "konto": {
+        "anzahl": 218,
+        "summe_cent": 1784633,
+        "bezahlt_a_cent": 755465,
+        "bezahlt_b_cent": 1029168,
+        "vorjahr": {
+          "anzahl": 170,
+          "summe_cent": 1600246,
+          "bezahlt_a_cent": 752516,
+          "bezahlt_b_cent": 847730
+        }
+      },
+      "pluxee": {
+        "anzahl": 30,
+        "summe_cent": 168595,
+        "bezahlt_a_cent": 129572,
+        "bezahlt_b_cent": 39023,
+        "vorjahr": {
+          "anzahl": 27,
+          "summe_cent": 133272,
+          "bezahlt_a_cent": 86186,
+          "bezahlt_b_cent": 47086
+        }
+      },
+      "za-lagerhaus": {
+        "anzahl": 1,
+        "summe_cent": 5000,
+        "bezahlt_a_cent": 0,
+        "bezahlt_b_cent": 5000,
+        "vorjahr": {
+          "anzahl": 0,
+          "summe_cent": 0,
+          "bezahlt_a_cent": 0,
+          "bezahlt_b_cent": 0
+        }
+      }
+    }
+  },
+  "moegliche_doppelte": [
+    [
+      "s04a",
+      "s04b"
+    ],
+    [
+      "s24c",
+      "s24d"
+    ],
+    [
+      "s24d",
+      "s24e"
+    ]
+  ],
+  "betragssuche": [
+    {
+      "betrag_cent": 6437,
+      "bezug_datum": "2026-11-28",
+      "zweck": "s17: genau s17a, ähnlich s17b, s17c nicht (1,03 € entfernt)",
+      "treffer": [
+        {
+          "id": "s17a",
+          "genau": true,
+          "differenz_cent": 0,
+          "tage_abstand": 1
+        },
+        {
+          "id": "s17b",
+          "genau": false,
+          "differenz_cent": 53,
+          "tage_abstand": 3
+        }
+      ]
+    },
+    {
+      "betrag_cent": 4780,
+      "bezug_datum": "2026-11-22",
+      "zweck": "s04: beide Billa-Einträge",
+      "treffer": [
+        {
+          "id": "s04b",
+          "genau": true,
+          "differenz_cent": 0,
+          "tage_abstand": 1
+        },
+        {
+          "id": "s04a",
+          "genau": true,
+          "differenz_cent": 0,
+          "tage_abstand": 1
+        },
+        {
+          "id": "z2026-202",
+          "genau": false,
+          "differenz_cent": 2,
+          "tage_abstand": 9
+        },
+        {
+          "id": "z2026-144",
+          "genau": false,
+          "differenz_cent": 62,
+          "tage_abstand": 60
+        },
+        {
+          "id": "z2026-189",
+          "genau": false,
+          "differenz_cent": 76,
+          "tage_abstand": 20
+        }
+      ]
+    },
+    {
+      "betrag_cent": 6000,
+      "bezug_datum": "2026-10-06",
+      "zweck": "s05: beide OMV-Einträge",
+      "treffer": [
+        {
+          "id": "s05b",
+          "genau": true,
+          "differenz_cent": 0,
+          "tage_abstand": 0
+        },
+        {
+          "id": "s05a",
+          "genau": true,
+          "differenz_cent": 0,
+          "tage_abstand": 4
+        },
+        {
+          "id": "z2026-139",
+          "genau": false,
+          "differenz_cent": 58,
+          "tage_abstand": 15
+        },
+        {
+          "id": "z2026-089",
+          "genau": false,
+          "differenz_cent": 90,
+          "tage_abstand": 55
+        }
+      ]
+    },
+    {
+      "betrag_cent": 2501,
+      "bezug_datum": "2026-11-10",
+      "zweck": "s11: Gutschrift über den Betrag ohne Vorzeichen",
+      "treffer": [
+        {
+          "id": "s11",
+          "genau": true,
+          "differenz_cent": 0,
+          "tage_abstand": 5
+        }
+      ]
+    },
+    {
+      "betrag_cent": 7777,
+      "bezug_datum": "2026-11-28",
+      "zweck": "kein Treffer erwartet (Nachtragen, E6)",
+      "treffer": []
+    }
+  ]
+}

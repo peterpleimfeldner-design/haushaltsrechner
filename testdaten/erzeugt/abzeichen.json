@@ -1,0 +1,28 @@
+[
+  {
+    "id": "erster_abschluss-A",
+    "abzeichen_id": "erster_abschluss",
+    "empfaenger": "A",
+    "team": true,
+    "erreicht_am": "2026-01-02",
+    "wunsch_text": "Frühstück ans Bett",
+    "status": "eingeloest",
+    "eingeloest_am": "2026-01-11",
+    "geaendert_von": "A",
+    "geaendert_am": "2026-01-11T09:00:00Z",
+    "rev": 1
+  },
+  {
+    "id": "erster_abschluss-B",
+    "abzeichen_id": "erster_abschluss",
+    "empfaenger": "B",
+    "team": true,
+    "erreicht_am": "2026-01-02",
+    "wunsch_text": "Lieblingsschokolade",
+    "status": "offen",
+    "eingeloest_am": "",
+    "geaendert_von": "B",
+    "geaendert_am": "2026-01-03T18:00:00Z",
+    "rev": 2
+  }
+]

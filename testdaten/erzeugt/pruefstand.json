@@ -1,0 +1,16 @@
+[
+  {
+    "person": "A",
+    "geprueft_bis": "2026-11-20",
+    "geaendert_von": "A",
+    "geaendert_am": "2026-11-21T19:00:00Z",
+    "rev": 1
+  },
+  {
+    "person": "B",
+    "geprueft_bis": "2026-10-31",
+    "geaendert_von": "B",
+    "geaendert_am": "2026-11-02T19:00:00Z",
+    "rev": 2
+  }
+]

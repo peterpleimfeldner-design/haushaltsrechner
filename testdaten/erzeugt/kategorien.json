@@ -1,0 +1,110 @@
+[
+  {
+    "id": "lebensmittel",
+    "name": "Lebensmittel",
+    "symbol": "korb",
+    "reihenfolge": 1,
+    "aktiv": true,
+    "geaendert_am": "2026-06-01T08:00:00Z",
+    "rev": 1
+  },
+  {
+    "id": "drogerie",
+    "name": "Drogerie",
+    "symbol": "flasche",
+    "reihenfolge": 2,
+    "aktiv": true,
+    "geaendert_am": "2026-06-01T08:00:00Z",
+    "rev": 2
+  },
+  {
+    "id": "apotheke",
+    "name": "Apotheke",
+    "symbol": "kreuz",
+    "reihenfolge": 3,
+    "aktiv": true,
+    "geaendert_am": "2026-06-01T08:00:00Z",
+    "rev": 3
+  },
+  {
+    "id": "garten",
+    "name": "Garten",
+    "symbol": "blatt",
+    "reihenfolge": 4,
+    "aktiv": true,
+    "geaendert_am": "2026-06-01T08:00:00Z",
+    "rev": 4
+  },
+  {
+    "id": "haushalt",
+    "name": "Haushalt",
+    "symbol": "haus",
+    "reihenfolge": 5,
+    "aktiv": true,
+    "geaendert_am": "2026-06-01T08:00:00Z",
+    "rev": 5
+  },
+  {
+    "id": "strom",
+    "name": "Strom/Energie",
+    "symbol": "blitz",
+    "reihenfolge": 6,
+    "aktiv": true,
+    "geaendert_am": "2026-06-01T08:00:00Z",
+    "rev": 6
+  },
+  {
+    "id": "tanken",
+    "name": "Tanken",
+    "symbol": "zapfsaeule",
+    "reihenfolge": 7,
+    "aktiv": true,
+    "geaendert_am": "2026-06-01T08:00:00Z",
+    "rev": 7
+  },
+  {
+    "id": "restaurant",
+    "name": "Restaurant",
+    "symbol": "besteck",
+    "reihenfolge": 8,
+    "aktiv": true,
+    "geaendert_am": "2026-06-01T08:00:00Z",
+    "rev": 8
+  },
+  {
+    "id": "urlaub",
+    "name": "Hotel/Urlaub",
+    "symbol": "koffer",
+    "reihenfolge": 9,
+    "aktiv": true,
+    "geaendert_am": "2026-06-01T08:00:00Z",
+    "rev": 9
+  },
+  {
+    "id": "geschenke",
+    "name": "Geschenke",
+    "symbol": "geschenk",
+    "reihenfolge": 10,
+    "aktiv": true,
+    "geaendert_am": "2026-06-01T08:00:00Z",
+    "rev": 10
+  },
+  {
+    "id": "sonstiges",
+    "name": "Sonstiges",
+    "symbol": "punkt",
+    "reihenfolge": 11,
+    "aktiv": true,
+    "geaendert_am": "2026-06-01T08:00:00Z",
+    "rev": 11
+  },
+  {
+    "id": "haustier",
+    "name": "Haustier",
+    "symbol": "punkt",
+    "reihenfolge": 12,
+    "aktiv": false,
+    "geaendert_am": "2026-07-01T08:00:00Z",
+    "rev": 12
+  }
+]
