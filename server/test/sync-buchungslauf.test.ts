@@ -105,6 +105,23 @@ describe('K8 sync', () => {
     expect(antwort.eintraege).toEqual([expect.objectContaining({ id: e.id, geloescht: true })]);
   });
 
+  it('liest alles unter der Sperre (kein halber Stand eines gleichzeitigen Schreibers) und nimmt sie nur einmal', () => {
+    const u = umgebungMitStart();
+    vorlageImBlatt(u);
+    const lies = u.tabellen.lies.bind(u.tabellen);
+    const ohneSperre: string[] = [];
+    u.tabellen.lies = (blatt) => {
+      if (!u.sperre.gehalten) ohneSperre.push(blatt);
+      return lies(blatt);
+    };
+    const vorher = u.sperre.aufrufe;
+    const antwort = sync(kontext(u), { seit_rev: 0 });
+    expect(antwort.neu_gebucht).toHaveLength(3);
+    expect(ohneSperre).toEqual([]);
+    // Die Sperre von Apps Script ist nicht schachtelbar: Eine innere Freigabe gäbe auch die äußere frei.
+    expect(u.sperre.aufrufe).toBe(vorher + 1);
+  });
+
   it('ungültiges seit_rev ergibt UNGUELTIG', () => {
     const u = umgebungMitStart();
     erwarteFehler(() => sync(kontext(u), { seit_rev: -1 }), 'UNGUELTIG');
@@ -191,10 +208,8 @@ describe('K9 Buchungslauf', () => {
     expect(erste.eintraege).toHaveLength(3);
     expect(erste.wiederkehrend[0]).toMatchObject({ id: v.id, naechste_faelligkeit: '2026-12-05' });
     expect(metaWert(u, META.wiederkehrend_lauf)).toBe('2026-12-01');
-    const sperrenVorher = u.sperre.aufrufe;
     const zweite = sync(kontext(u), { seit_rev: erste.rev });
     expect(zweite.neu_gebucht).toEqual([]);
-    expect(u.sperre.aufrufe).toBe(sperrenVorher);
     // nächster Tag nach der Fälligkeit: bucht wieder
     u.uhr.stelle('2026-12-05T08:00:00Z');
     expect(sync(kontext(u), { seit_rev: erste.rev }).neu_gebucht).toEqual([`w-${v.id}-2026-12-05`]);

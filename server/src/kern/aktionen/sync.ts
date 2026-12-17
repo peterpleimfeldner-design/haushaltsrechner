@@ -37,17 +37,13 @@ function setzeLauf(tabellen: Tabellen, heute: string): void {
   else tabellen.schreibe('Meta', nr, zeile);
 }
 
-/** Bucht unter der Sperre, falls heute noch kein Lauf war. Liefert die IDs der neuen Einträge. */
+/** Bucht, falls heute noch kein Lauf war. Nur unter der Sperre aufrufen. Liefert die IDs der neuen Einträge. */
 function bucheEinmalAmTag(kontext: AktionsKontext): string[] {
-  const { tabellen, sperre } = kontext.umgebung;
+  const { tabellen } = kontext.umgebung;
   if (letzterLauf(tabellen).wert >= kontext.heute) return [];
-  return sperre.mit(() => {
-    // Ein zweiter Aufruf kann inzwischen gebucht haben.
-    if (letzterLauf(tabellen).wert >= kontext.heute) return [];
-    const ids = buchungslauf(tabellen, kontext.heute, kontext.jetzt_text, personAus(kontext));
-    setzeLauf(tabellen, kontext.heute);
-    return ids;
-  });
+  const ids = buchungslauf(tabellen, kontext.heute, kontext.jetzt_text, personAus(kontext));
+  setzeLauf(tabellen, kontext.heute);
+  return ids;
 }
 
 /** Erste Spalte des Blatts ist der Schlüssel; Zeilen ohne Schlüssel sind leer und fallen weg. */
@@ -72,30 +68,34 @@ export function sync(kontext: AktionsKontext, daten: Anfrage['sync']): Antwort['
   const seit_rev = daten?.seit_rev;
   if (!Number.isInteger(seit_rev) || seit_rev < 0) throw ungueltig([{ feld: 'seit_rev', grund: 'ungueltig' }]);
 
-  const neu_gebucht = bucheEinmalAmTag(kontext);
-  const { tabellen } = kontext.umgebung;
-  const rev = aktuelleRev(tabellen);
-  const voll = seit_rev === 0 || seit_rev > rev;
-  const seit = voll ? 0 : seit_rev;
+  // Alles unter einer Sperre: Ein gleichzeitiger Schreiber erhöht zuerst `Meta.rev` und schreibt danach
+  // seine Zeilen. Ohne Sperre könnte `sync` die neue rev ohne die Zeilen liefern; das Gerät bekäme sie nie mehr.
+  return kontext.umgebung.sperre.mit(() => {
+    const neu_gebucht = bucheEinmalAmTag(kontext);
+    const { tabellen } = kontext.umgebung;
+    const rev = aktuelleRev(tabellen);
+    const voll = seit_rev === 0 || seit_rev > rev;
+    const seit = voll ? 0 : seit_rev;
 
-  return {
-    rev,
-    voll,
-    eintraege: liesEintraege(tabellen)
-      .map((x) => x.eintrag)
-      .filter((e) => e.id !== '' && e.rev > seit)
-      .map(fuerAntwort),
-    kategorien: zeilen<Kategorie>(tabellen, 'Kategorien', seit),
-    zahlungsarten: zeilen<Zahlungsart>(tabellen, 'Zahlungsarten', seit),
-    filter: zeilen<GespeicherterFilter>(tabellen, 'Filter', seit),
-    abrechnungen: zeilen<Abrechnung>(tabellen, 'Abrechnungen', seit),
-    pruefstand: zeilen<Pruefstand>(tabellen, 'Prüfstand', seit),
-    wiederkehrend: zeilen<Vorlage>(tabellen, 'Wiederkehrend', seit),
-    neu_gebucht,
-    einstellungen: einstellungen(tabellen),
-    budgets: zeilen<Budget>(tabellen, 'Budgets', seit),
-    anlaesse: zeilen<Anlass>(tabellen, 'Anlässe', seit),
-    abzeichen: zeilen<AbzeichenZeile>(tabellen, 'Abzeichen', seit),
-    wuensche: zeilen<Wunsch>(tabellen, 'Wünsche', seit),
-  };
+    return {
+      rev,
+      voll,
+      eintraege: liesEintraege(tabellen)
+        .map((x) => x.eintrag)
+        .filter((e) => e.id !== '' && e.rev > seit)
+        .map(fuerAntwort),
+      kategorien: zeilen<Kategorie>(tabellen, 'Kategorien', seit),
+      zahlungsarten: zeilen<Zahlungsart>(tabellen, 'Zahlungsarten', seit),
+      filter: zeilen<GespeicherterFilter>(tabellen, 'Filter', seit),
+      abrechnungen: zeilen<Abrechnung>(tabellen, 'Abrechnungen', seit),
+      pruefstand: zeilen<Pruefstand>(tabellen, 'Prüfstand', seit),
+      wiederkehrend: zeilen<Vorlage>(tabellen, 'Wiederkehrend', seit),
+      neu_gebucht,
+      einstellungen: einstellungen(tabellen),
+      budgets: zeilen<Budget>(tabellen, 'Budgets', seit),
+      anlaesse: zeilen<Anlass>(tabellen, 'Anlässe', seit),
+      abzeichen: zeilen<AbzeichenZeile>(tabellen, 'Abzeichen', seit),
+      wuensche: zeilen<Wunsch>(tabellen, 'Wünsche', seit),
+    };
+  });
 }
