@@ -52,10 +52,10 @@ describe('K14 Router', () => {
     expect(antwort.ok && antwort.daten).toBe('2027-01-01');
   });
 
-  it('die echte Tabelle mit noch nicht gebauter Aktion ergibt SERVER als JSON', () => {
+  it('eine Aktion, die unerwartet wirft, ergibt SERVER als JSON', () => {
     const u = erzeugeTestUmgebung();
     const fehler = vi.spyOn(console, 'error').mockImplementation(() => {});
-    const antwort = verarbeiteAnfrage(u, anfrage('wunsch_speichern', sitzungFuer(u), { op_id: 'x' }));
+    const antwort = verarbeiteAnfrage(u, anfrage('wunsch_speichern', sitzungFuer(u), { op_id: 'x' }), tabelleMit('wunsch_speichern', () => { throw new Error('x'); }));
     expect(antwort).toEqual({ ok: false, fehler: { code: 'SERVER', text: expect.any(String) } });
     expect(JSON.parse(JSON.stringify(antwort))).toEqual(antwort);
     fehler.mockRestore();

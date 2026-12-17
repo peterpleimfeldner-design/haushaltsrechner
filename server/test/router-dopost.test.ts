@@ -72,12 +72,13 @@ describe('A4 doPost liefert immer JSON', () => {
     expect(lies(doPost({ postData: { contents: '{nicht json' } }))).toMatchObject({ ok: false, fehler: { code: 'UNGUELTIG' } });
   });
 
-  it('Rumpf-Aktion aus Welle 0 → SERVER als JSON, kein HTML', async () => {
+  it('Aktion wirft unerwartet → SERVER als JSON, kein HTML', async () => {
     const u = erzeugeTestUmgebung();
     zustand.umgebung = u;
     const { doPost } = await import('../src/haupt');
     const { stelleSitzungAus } = await import('../src/kern/sitzung');
-    const contents = JSON.stringify({ v: API_VERSION, aktion: 'wunsch_speichern', sitzung: stelleSitzungAus(u, 'A').sitzung, daten: { op_id: 'o1' } });
+    const contents = JSON.stringify({ v: API_VERSION, aktion: 'sync', sitzung: stelleSitzungAus(u, 'A').sitzung, daten: { seit_rev: 0 } });
+    vi.spyOn(u.tabellen, 'lies').mockImplementation(() => { throw new Error('x'); });
     expect(lies(doPost({ postData: { contents } }))).toMatchObject({ ok: false, fehler: { code: 'SERVER' } });
   });
 
