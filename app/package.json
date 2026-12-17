@@ -7,7 +7,8 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "vorschau": "vite preview"
+    "vorschau": "vite preview",
+    "symbole": "node skripte/symbole.mjs"
   },
   "dependencies": {
     "@haushalt/shared": "*",
@@ -20,6 +21,7 @@
     "@testing-library/preact": "^3.2.6",
     "fake-indexeddb": "^6.2.9",
     "happy-dom": "^21.0.4",
+    "sharp": "^0.35.6",
     "vite": "^8.4.4"
   }
 }
