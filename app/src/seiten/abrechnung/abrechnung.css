@@ -1,0 +1,291 @@
+/* B5 Abrechnung – nur Tokens, keine Farbwerte. Die große Zahl ist die eine laute Stelle. */
+
+.abrechnung {
+  display: flex;
+  flex-direction: column;
+  gap: var(--abstand-4);
+}
+
+.abrechnung-kopf {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--abstand-2);
+}
+
+.abrechnung-kopf h1 {
+  margin: 0;
+}
+
+.abrechnung-kopf .symbolknopf {
+  color: var(--tinte);
+}
+
+.abrechnung-stichtag {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--abstand-2) var(--abstand-3);
+}
+
+.abrechnung-datum {
+  min-height: var(--treffer);
+  padding: 0 var(--abstand-3);
+  border: 1px solid var(--linie);
+  border-radius: var(--rund-chip);
+  background: var(--flaeche);
+  color: var(--tinte);
+  font: inherit;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.abrechnung-datum:focus-visible {
+  outline: 2px solid var(--tinte);
+  outline-offset: 2px;
+}
+
+.abrechnung-stand {
+  display: flex;
+  align-items: center;
+  gap: var(--abstand-1);
+  margin: 0;
+}
+
+.abrechnung-laedt {
+  display: flex;
+  flex-direction: column;
+  gap: var(--abstand-2);
+}
+
+/* Ergebnis: Satz, große Zahl, Aufstellung, breiter Teilungsbalken. */
+.abrechnung-ergebnis {
+  display: flex;
+  flex-direction: column;
+  gap: var(--abstand-2);
+  margin: 0 calc(-1 * var(--seitenrand));
+  padding: var(--abstand-4) var(--seitenrand);
+  background: var(--flaeche);
+  border-top: 1px solid var(--linie);
+  border-bottom: 1px solid var(--linie);
+}
+
+.abrechnung-richtung {
+  margin: 0;
+  font-size: var(--schrift-mittel);
+  line-height: var(--zeile-mittel);
+  font-weight: 700;
+}
+
+.abrechnung-saldo {
+  margin: 0 0 var(--abstand-2);
+  font-family: var(--schrift-zahl);
+  font-size: var(--schrift-riesig);
+  line-height: var(--zeile-riesig);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+.abrechnung-aufstellung {
+  display: flex;
+  flex-direction: column;
+  gap: var(--abstand-1);
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.abrechnung-reihe {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--abstand-3);
+  min-height: 28px;
+}
+
+.abrechnung-reihe dt,
+.abrechnung-reihe dd {
+  margin: 0;
+}
+
+.abrechnung-reihe dd {
+  font-weight: 700;
+  text-align: right;
+}
+
+.abrechnung-summe {
+  padding-bottom: var(--abstand-1);
+}
+
+.abrechnung-art {
+  display: inline-block;
+  min-width: 5.5em;
+  color: var(--tinte-2);
+  font-size: var(--schrift-klein);
+}
+
+.abrechnung-reihe[data-person='A'] dt,
+.abrechnung-reihe[data-person='A'] dd {
+  color: var(--a-text);
+}
+
+.abrechnung-reihe[data-person='B'] dt,
+.abrechnung-reihe[data-person='B'] dd {
+  color: var(--b-text);
+}
+
+.abrechnung-reihe[data-person] dt {
+  font-weight: 700;
+}
+
+.abrechnung-reihe[data-person] .abrechnung-art {
+  font-weight: 400;
+}
+
+/* Die Beträge unter dem Balken stehen schon in der Aufstellung. */
+.abrechnung-ergebnis .teilung-betraege {
+  display: none;
+}
+
+.abrechnung-ergebnis .nebentext {
+  margin: 0;
+}
+
+/* Aufklappen: Einträge und Kategorien. */
+.abrechnung-aufklapp {
+  display: flex;
+  flex-direction: column;
+  margin: 0 calc(-1 * var(--seitenrand));
+}
+
+.abrechnung-aufklapp-knopf {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: var(--hauptknopf-hoehe);
+  padding: 0 var(--seitenrand);
+  border: 0;
+  border-bottom: 1px solid var(--linie);
+  background: var(--flaeche);
+  color: var(--tinte);
+  font: inherit;
+  text-align: left;
+}
+
+.abrechnung-aufklapp-knopf:focus-visible {
+  outline: 2px solid var(--tinte);
+  outline-offset: -2px;
+}
+
+.abrechnung-kategorien {
+  background: var(--flaeche);
+}
+
+.abrechnung-kategorien td,
+.abrechnung-kategorien thead th:not(:first-child) {
+  text-align: right;
+}
+
+.abrechnung-aktionen {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--abstand-2);
+}
+
+.abrechnung-grund {
+  margin: 0;
+  text-align: center;
+}
+
+.abrechnung-meldung {
+  margin: 0;
+  padding: var(--abstand-3);
+  border-radius: var(--rund-feld);
+  background: var(--warnung-fl);
+  color: var(--warnung-text);
+}
+
+.abrechnung-meldung[data-art='fehler'] {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--abstand-2);
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.abrechnung-meldung p {
+  margin: 0;
+}
+
+.abrechnung-blatt-knoepfe {
+  display: flex;
+  flex-direction: column;
+  gap: var(--abstand-2);
+}
+
+/* Frühere Abrechnungen */
+.abrechnung-frueher h2 {
+  margin: 0 0 var(--abstand-2);
+  font-size: var(--schrift-mittel);
+  line-height: var(--zeile-mittel);
+}
+
+.abrechnung-frueher .liste {
+  margin: 0 calc(-1 * var(--seitenrand));
+}
+
+.abrechnung-frueher-zeile {
+  border-bottom: 1px solid var(--linie);
+}
+
+.abrechnung-frueher-zeile a {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--abstand-3);
+  min-height: var(--treffer);
+  padding: var(--abstand-2) var(--seitenrand);
+  color: var(--tinte);
+  text-decoration: none;
+  font-variant-numeric: tabular-nums;
+}
+
+.abrechnung-frueher-betrag {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--abstand-1);
+}
+
+.abrechnung-haken {
+  color: var(--gut);
+}
+
+/* Seite „Abgeschlossen“ */
+.abrechnung-fertig {
+  align-items: stretch;
+  padding-top: var(--abstand-6);
+}
+
+.abrechnung-fertig-zeichen {
+  display: grid;
+  place-items: center;
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: var(--tinte);
+  color: var(--flaeche);
+}
+
+.abrechnung-fertig h1 {
+  font-variant-numeric: tabular-nums;
+}
+
+.abrechnung-fertig h1:focus {
+  outline: none;
+}
+
+.abrechnung-ausgleich .nebentext {
+  margin: 0;
+}
