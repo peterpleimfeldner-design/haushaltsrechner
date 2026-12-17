@@ -2,12 +2,12 @@
 import type { ComponentChildren } from 'preact';
 import type { Ergebnis } from '@haushalt/shared/api';
 import { geraetOnline } from '../../pwa/registrierung';
-import { geheZu } from '../../router';
 import { Gerippe } from '../../ui/Gerippe';
 import { HilfeKnopf } from '../../ui/HilfeKnopf';
 import { Symbol } from '../../ui/Symbol';
 import { geladen, netz, quellenArt } from '../../zustand/index';
 import { TEXT } from './texte';
+import { oeffneHilfe } from '../hilfe/blatt';
 
 export function Kopf({ titel, zurueck = '/mehr', tour }: { titel: string; zurueck?: string; tour?: string }) {
   return (
@@ -18,7 +18,7 @@ export function Kopf({ titel, zurueck = '/mehr', tour }: { titel: string; zuruec
       <h1 id="mehr-titel" data-tour={tour}>
         {titel}
       </h1>
-      <HilfeKnopf onClick={() => geheZu('/hilfe')} />
+      <HilfeKnopf onClick={oeffneHilfe} />
     </header>
   );
 }

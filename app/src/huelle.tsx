@@ -1,15 +1,33 @@
 /**
- * Leere Hülle aus Welle 0: Seitenbereich und Navigation unten (Teil 3, 3.7 `Navigation`, 3.10).
- * Navigation: Baustein `ui/Navigation` (seit Welle 1). Welle 3 (Agent 3E)
- * ergänzt Anmeldung, Tour-Angebot und Offline-Band. Die Hülle kennt keine Zusatzfunktion beim Namen.
+ * Hülle der App (Teil 3, 3.7 `Navigation`, 3.10; Zusammenbau Welle 4).
+ *
+ * - Oben die Bänder (`pwa/Baender`), darunter die Seite, unten die Navigation.
+ * - Blatt-Routen (`blatt: true`, z. B. Erfassen, Eintrag) liegen über der zuletzt gezeigten Hauptseite;
+ *   ohne vorherige Seite (Kurzbefehl, Link) liegt die Startseite darunter.
+ * - Ohne Anmeldung führt jede Seite außer Anmelden und Hilfe zum Anmelde-Bildschirm. In der Vorführung
+ *   (Tour, „Erst einmal ansehen“) ist alles erreichbar, auch ohne Anmeldung.
+ * - Je einmal über allem: Tour (`TourEbene`), Tipps (`TippEbene`), Hilfe-Blatt (`HilfeBlatt`), Hinweis nach
+ *   Aktionen (`Rueckmeldung`) und nach der ersten Anmeldung das Blatt „Willkommen“.
+ * - Wechsel zwischen Hauptseiten blenden kurz über (M4, `bewegung/uebergang`).
+ *
+ * Die Hülle kennt keine Zusatzfunktion beim Namen.
  */
 import { useComputed, useSignal, useSignalEffect } from '@preact/signals';
-import { EINSTELLUNGEN_STANDARD } from '@haushalt/shared/typen';
-import { konfig } from './konfig';
-import type { Erweiterung } from './erweiterungen/index';
-import { aktuellerPfad, alleRouten, passe, starteRouter, type Komponente } from './router';
 import { useEffect } from 'preact/hooks';
+import { uebergang } from './bewegung/index';
+import type { Erweiterung } from './erweiterungen/index';
+import { konfig } from './konfig';
+import { Baender } from './pwa/Baender';
+import { aktuellerPfad, alleRouten, geheZu, passe, starteRouter, type Komponente, type Route } from './router';
+import { HilfeBlatt } from './seiten/hilfe/blatt';
+import { TippEbene } from './tipps/TippEbene';
+import { freieVorfuehrung, laeuft as tourLaeuft } from './tour/index';
+import { TourEbene } from './tour/TourEbene';
+import { Willkommen } from './tour/Willkommen';
 import { Navigation } from './ui/Navigation';
+import { Rueckmeldung } from './ui/rueckmeldung';
+import { gemeinsameEinstellungen, geladen, quellenArt } from './zustand/index';
+import { zugriff } from './zustand/start';
 
 function NichtGefunden() {
   return (
@@ -26,44 +44,107 @@ export interface HuelleProps {
   erweiterungen: readonly Erweiterung[];
 }
 
+interface Gezeigt {
+  pfad: string;
+  Seite: Komponente;
+  params: Record<string, string>;
+  route: Route | null;
+}
+
+/** Wahr, wenn ohne Anmeldung nur Anmelden und Hilfe erreichbar sind. */
+export function brauchtAnmeldung(route: Route | null): boolean {
+  if (quellenArt.value === 'vorfuehrung') return false;
+  if (zugriff.value !== 'abgemeldet' && zugriff.value !== 'kein_zugriff' && zugriff.value !== 'gedrosselt') return false;
+  return !route?.ohneAnmeldung;
+}
+
+/** Navigation unten: nicht auf Anmelden und nicht, solange niemand angemeldet ist (außer in der Vorführung). */
+export function zeigtNavigation(pfad: string): boolean {
+  if (pfad === '/anmelden') return false;
+  if (quellenArt.value === 'vorfuehrung') return true;
+  return zugriff.value === 'angemeldet' || zugriff.value === 'unbekannt';
+}
+
 export function Huelle({ erweiterungen }: HuelleProps) {
   useEffect(() => starteRouter(), []);
 
-  // Bis Welle 2 die gemeinsamen Einstellungen liefert, gelten die Startwerte.
-  const routen = alleRouten(erweiterungen, { ...EINSTELLUNGEN_STANDARD }, { entwicklung: konfig.entwicklung });
-  const treffer = useComputed(() => passe(aktuellerPfad.value, routen));
-  const Seite = useSignal<Komponente | null>(null);
-  const geladenFuer = useSignal<string | null>(null);
+  const routen = useComputed(() =>
+    alleRouten(erweiterungen, gemeinsameEinstellungen.value as unknown as Record<string, string>, { entwicklung: konfig.entwicklung }),
+  );
+  const treffer = useComputed(() => passe(aktuellerPfad.value, routen.value));
+  /** Zuletzt gezeigte Hauptseite (kein Blatt). */
+  const haupt = useSignal<Gezeigt | null>(null);
+  /** Gezeigte Blatt-Seite über der Hauptseite. */
+  const blatt = useSignal<Gezeigt | null>(null);
+
+  // Ohne Anmeldung zum Anmelde-Bildschirm.
+  useSignalEffect(() => {
+    const t = treffer.value;
+    if (brauchtAnmeldung(t?.route ?? null)) geheZu('/anmelden', {}, { ersetzen: true });
+  });
 
   useSignalEffect(() => {
     const t = treffer.value;
     const pfad = aktuellerPfad.value;
     if (!t) {
-      Seite.value = NichtGefunden;
-      geladenFuer.value = pfad;
+      blatt.value = null;
+      haupt.value = { pfad, Seite: NichtGefunden, params: {}, route: null };
       return;
     }
     let aktuell = true;
-    void t.route.seite().then((k) => {
+    const istBlatt = !!t.route.blatt;
+    void t.route.seite().then(async (Seite) => {
       if (!aktuell) return;
-      Seite.value = k;
-      geladenFuer.value = pfad;
+      const neu: Gezeigt = { pfad, Seite, params: t.params, route: t.route };
+      if (istBlatt) {
+        // Darunter bleibt die letzte Hauptseite stehen; fehlt sie, die Startseite.
+        if (!haupt.peek()) {
+          const start = passe('/', routen.peek());
+          if (start) {
+            const S = await start.route.seite();
+            if (!aktuell) return;
+            if (!haupt.peek()) haupt.value = { pfad: '/', Seite: S, params: {}, route: start.route };
+          }
+        }
+        blatt.value = neu;
+        return;
+      }
+      const vorher = haupt.peek();
+      const wechsel = () => {
+        blatt.value = null;
+        haupt.value = neu;
+      };
+      // Überblenden nur zwischen verschiedenen Hauptseiten (M4), nicht beim ersten Zeichnen.
+      if (vorher && vorher.route !== neu.route && !blatt.peek()) void uebergang(wechsel);
+      else wechsel();
     });
     return () => {
       aktuell = false;
     };
   });
 
+  const pfad = aktuellerPfad.value;
   const t = treffer.value;
-  const Aktiv = Seite.value;
+  const H = haupt.value;
+  const B = blatt.value;
   const hervorgehoben = t?.route.navigation;
+  const nav = zeigtNavigation(pfad);
+  const vorfuehrBand = tourLaeuft.value || freieVorfuehrung.value;
+  const willkommen = pfad === '/' && zugriff.value === 'angemeldet' && quellenArt.value === 'echt' && geladen.value;
 
   return (
-    <div class="huelle">
+    <div class="huelle" data-navigation={nav ? 'ja' : 'nein'} data-vorfuehrung={vorfuehrBand ? 'ja' : 'nein'}>
+      <Baender ohneVorfuehrung={vorfuehrBand} />
       <main class="huelle-inhalt" id="inhalt">
-        {Aktiv && geladenFuer.value === aktuellerPfad.value ? <Aktiv params={t?.params ?? {}} /> : null}
+        {H ? <H.Seite key={H.pfad} params={H.params} /> : null}
+        {B && B.pfad === pfad ? <B.Seite key={B.pfad} params={B.params} /> : null}
       </main>
-      <Navigation aktiv={hervorgehoben} />
+      {nav ? <Navigation aktiv={hervorgehoben} /> : null}
+      <Rueckmeldung />
+      {willkommen ? <Willkommen /> : null}
+      <HilfeBlatt />
+      <TippEbene />
+      <TourEbene />
     </div>
   );
 }

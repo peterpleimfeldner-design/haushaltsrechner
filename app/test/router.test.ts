@@ -45,11 +45,12 @@ describe('Routentabelle', () => {
   });
 
   it('jede Seite lässt sich laden', async () => {
-    for (const r of GRUND_ROUTEN) {
-      expect(typeof (await r.seite())).toBe('function');
-    }
-    // Lädt alle Seiten samt Galerie; bei voller Testlast braucht das länger als 5 s.
-  }, 30_000);
+    // Gleichzeitig laden: Das Umwandeln der Quelltexte überlappt sich.
+    const seiten = await Promise.all(GRUND_ROUTEN.map((r) => r.seite()));
+    for (const s of seiten) expect(typeof s).toBe('function');
+    // Lädt alle Seiten samt Galerie kalt (ohne Zwischenspeicher). Allein etwa 4 s; unter voller Testlast
+    // (alle Arbeiter gleichzeitig) dauerte es bis zu 30 s, deshalb eine großzügige Grenze.
+  }, 120_000);
 });
 
 describe('alleRouten', () => {

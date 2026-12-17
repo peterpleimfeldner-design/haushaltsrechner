@@ -56,6 +56,7 @@ import {
 import { ansichtenListe, ladeAnsichten, type AnsichtEintrag } from './register';
 import { bestandAusZustand, ladeStand, merkeStand } from './stand';
 import type { AnsichtProps } from './vertrag';
+import { oeffneHilfe } from '../hilfe/blatt';
 import './auswertung.css';
 
 function heuteVonQuelle(): string {
@@ -250,7 +251,7 @@ export default function AuswertungSeite(_props: SeitenProps) {
     <section class="seite auswertung">
       <div class="auswertung-titelzeile">
         <h1>Auswertung</h1>
-        <HilfeKnopf onClick={() => geheZu('/hilfe/:thema', { thema: 'auswertung' })} />
+        <HilfeKnopf onClick={oeffneHilfe} />
         <button type="button" class="symbolknopf" aria-label="Speichern als Datei" aria-haspopup="dialog" onClick={() => setzeBlatt('export')}>
           {/* Symbol „Herunterladen“ fehlt in ui/Symbol (Bedarf an 1D gemeldet). */}
           <Download size={24} strokeWidth={2} class="symbol" aria-hidden="true" focusable="false" />

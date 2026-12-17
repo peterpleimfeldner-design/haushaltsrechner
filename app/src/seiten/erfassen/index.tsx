@@ -1,7 +1,12 @@
 /**
  * B2 Erfassen (`#/erfassen`): Blatt über volle Höhe. Legt neue Einträge an (`basis_version: null`).
  * Nach dem Speichern: Häkchen (M1), Blatt schließt, Hinweis „Gespeichert. Rückgängig“.
- * `?von=pruefen` zeigt „Speichern und nächster“, `?zurueck=/pfad` bestimmt das Ziel nach dem Schließen.
+ *
+ * Abfrage im Hash (Zusammenbau Welle 4):
+ * - `?betrag=<Cent>&datum=<JJJJ-MM-TT>&quelle=nachtrag&zurueck=pruefen` (Prüfen → Nachtragen): Betrag, Datum und
+ *   `quelle = nachtrag` sind gesetzt; „Speichern und nächster“ führt zurück zu Prüfen.
+ * - `?von=pruefen` zeigt ebenfalls „Speichern und nächster“; `?zurueck=/pfad` bestimmt das Ziel nach dem Schließen.
+ * - `?foto=1` (Kurzbefehl „Beleg fotografieren“) öffnet gleich die Kamera.
  */
 import { useState } from 'preact/hooks';
 import type { SeitenProps } from '../../router';
@@ -9,18 +14,32 @@ import { loescheEintrag, neueId, speichereEintrag } from '../../zustand/aktionen
 import * as z from '../../zustand/index';
 import { EintragFormular } from './EintragFormular';
 import { leseEntwurf } from './entwurf';
+import { eingabeAusBetrag } from '@haushalt/shared/geld';
+import { leseNachtragen } from '../pruefen/nachtragen';
 import { alsEingabe, neuesFormular, type Formular } from './formular';
-import { heute, verlasseBlattSeite, vonPruefen, zielAusHash } from './hilfen';
+import { fotoZuerst, heute, verlasseBlattSeite, vonPruefen, zielAusHash } from './hilfen';
 import { zeigeRueckmeldung } from './rueckmeldung';
 
 function frischesFormular(): Formular {
   return neuesFormular(neueId(), z.person.value, heute());
 }
 
+/** Formular mit Betrag, Datum und Quelle aus „Nachtragen“ (Prüfen); sonst `null`. */
+export function formularAusNachtragen(hash: string): Formular | null {
+  const n = leseNachtragen(hash);
+  if (!n) return null;
+  const f = frischesFormular();
+  return { ...f, betrag_text: eingabeAusBetrag(n.betrag_cent), datum: n.datum, quelle: 'nachtrag', angefasst: [...f.angefasst, 'betrag', 'datum'] };
+}
+
 export default function ErfassenSeite(_props: SeitenProps) {
   const [offen, setzeOffen] = useState(true);
-  const [start, setzeStart] = useState<{ nr: number; f: Formular }>(() => ({ nr: 0, f: leseEntwurf() ?? frischesFormular() }));
+  const [start, setzeStart] = useState<{ nr: number; f: Formular }>(() => ({
+    nr: 0,
+    f: formularAusNachtragen(location.hash) ?? leseEntwurf() ?? frischesFormular(),
+  }));
   const ziel = zielAusHash('/');
+  const zuPruefen = ziel === '/pruefen';
 
   const schliesse = () => {
     setzeOffen(false);
@@ -35,6 +54,7 @@ export default function ErfassenSeite(_props: SeitenProps) {
       art="neu"
       start={start.f}
       mitNaechster={vonPruefen()}
+      fotoZuerst={fotoZuerst()}
       onSpeichern={async (f) => {
         const r = await speichereEintrag(alsEingabe(f), null);
         if (r.ok) return { ok: true };
@@ -48,7 +68,8 @@ export default function ErfassenSeite(_props: SeitenProps) {
             if (e) void loescheEintrag(e.id, e.version, true);
           },
         });
-        if (naechster) setzeStart((s) => ({ nr: s.nr + 1, f: frischesFormular() }));
+        // Aus Prüfen: „Speichern und nächster“ führt zurück zur Suche (Betrag leer, Datum bleibt).
+        if (naechster && !zuPruefen) setzeStart((s) => ({ nr: s.nr + 1, f: frischesFormular() }));
         else schliesse();
       }}
       onAbbrechen={schliesse}

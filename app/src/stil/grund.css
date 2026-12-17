@@ -85,6 +85,22 @@ button:disabled {
   padding: var(--abstand-4) var(--seitenrand);
 }
 
+/* Ohne Navigation (Anmelden) braucht es unten keinen Platz für sie. */
+.huelle[data-navigation='nein'] {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+/* Bänder oben (Kein Netz, wird gesendet, neue Version) */
+.huelle > .baender {
+  margin: 0;
+  padding: var(--abstand-2) var(--seitenrand) 0;
+}
+
+/* Das Vorführ-Band der Tour steht fest oben; der Inhalt rückt darunter. */
+.huelle[data-vorfuehrung='ja'] {
+  padding-top: calc(var(--treffer) + var(--abstand-4));
+}
+
 .seite h1 {
   font-family: var(--schrift-zahl);
   font-size: var(--schrift-gross);

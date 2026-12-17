@@ -169,8 +169,18 @@ const THEMA_JE_PFAD: readonly [string, string][] = [
   ['/', 'abrechnen'],
 ];
 
+/** Ältere Verweise der Bildschirme (`#/hilfe/erfassen`, `#/hilfe/export`) zeigen auf das passende Thema. */
+const THEMA_ALIAS: Readonly<Record<string, string>> = {
+  erfassen: 'beleg-eintragen',
+  eintrag: 'beleg-eintragen',
+  export: 'auswertung',
+  pruefen: 'schon-erfasst',
+  abrechnung: 'abrechnen',
+};
+
 export function findeThema(id: string): HilfeThema | undefined {
-  return HILFE_THEMEN.find((t) => t.id === id);
+  const echt = THEMA_ALIAS[id] ?? id;
+  return HILFE_THEMEN.find((t) => t.id === echt);
 }
 
 /** Hilfethema für den Bildschirm `pfad`. */

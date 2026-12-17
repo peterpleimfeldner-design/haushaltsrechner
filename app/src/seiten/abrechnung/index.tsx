@@ -27,6 +27,7 @@ import * as z from '../../zustand/index';
 import { tagMonat, uhrzeit, zeileFuer } from '../pruefen/anzeige';
 import { abgeglichenUm, holeStand } from '../pruefen/stand';
 import { eintraegeZu, erklaerung, fruehere, gleich, LEER, nachKategorie, richtung, richtungKurz, vorschau } from './rechnung';
+import { oeffneHilfe } from '../hilfe/blatt';
 import './abrechnung.css';
 
 const TEXT = {
@@ -524,7 +525,7 @@ function Kopf({ titel, zurueck }: { titel: string; zurueck: string }) {
         <Symbol name="zurueck" />
       </a>
       <h1 id="abrechnung-titel">{titel}</h1>
-      <HilfeKnopf onClick={() => geheZu('/hilfe')} beschriftung="Hilfe zur Abrechnung" />
+      <HilfeKnopf onClick={oeffneHilfe} beschriftung="Hilfe zur Abrechnung" />
     </header>
   );
 }

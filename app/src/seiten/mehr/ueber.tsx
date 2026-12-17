@@ -27,9 +27,8 @@ export function Ueber() {
     if (!q) return;
     laedt.value = true;
     try {
-      // Die echte Quelle kann voll abgleichen (`seit_rev = 0`); der Vertrag `Datenquelle` nennt die Option nicht.
-      const voll = q.gleicheAb as (opt?: { voll?: boolean }) => Promise<void>;
-      await voll.call(q, { voll: true });
+      // Die echte Quelle gleicht voll ab (`seit_rev = 0`).
+      await q.gleicheAb({ voll: true });
       await ladeAusQuelle();
       meldung.value = { art: 'gut', text: TEXT.neuGeladen };
     } catch {

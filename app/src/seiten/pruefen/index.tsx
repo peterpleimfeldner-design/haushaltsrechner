@@ -12,7 +12,7 @@ import { istGueltigesDatum, plusTage } from '@haushalt/shared/datum';
 import { betragAusEingabe, tippeBetrag, zeigeBetrag, type Taste } from '@haushalt/shared/geld';
 import type { Person } from '@haushalt/shared/typen';
 import { useEffect, useState } from 'preact/hooks';
-import { geheZu, type SeitenProps } from '../../router';
+import type { SeitenProps } from '../../router';
 import { melde } from '../../tipps/index';
 import { ANKER } from '../../tour/index';
 import { Band, Betragsfeld, Blatt, Gerippe, HilfeKnopf, Hinweis, Knopf, Symbol, Zeile, Ziffernblock } from '../../ui/index';
@@ -21,6 +21,7 @@ import { aktiveQuelle, eintraege, geladen, kategorien, namen, netz, person, prue
 import { tagMonat, uhrzeit, zeileFuer } from './anzeige';
 import { nachtragenHash } from './nachtragen';
 import { abgeglichenUm, holeStand, standVeraltet } from './stand';
+import { oeffneHilfe } from '../hilfe/blatt';
 import './pruefen.css';
 
 /** Eingabe der Seite; überlebt das Verlassen. */
@@ -98,7 +99,7 @@ export default function PruefenSeite(_props: SeitenProps) {
     <section class="seite pruefen" aria-labelledby="pruefen-titel">
       <header class="pruefen-kopf">
         <h1 id="pruefen-titel">Schon erfasst?</h1>
-        <HilfeKnopf onClick={() => geheZu('/hilfe')} beschriftung="Hilfe zu „Schon erfasst?“" />
+        <HilfeKnopf onClick={oeffneHilfe} beschriftung="Hilfe zu „Schon erfasst?“" />
       </header>
 
       {offline ? (

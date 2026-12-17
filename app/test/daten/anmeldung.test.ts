@@ -89,7 +89,8 @@ describe('Google Identity Services', () => {
   it('holeIdTokenStill liefert das Token aus One Tap', async () => {
     const id = gisAttrappe('dev:A');
     await expect(holeIdTokenStill('client-1')).resolves.toBe('dev:A');
-    expect(id.initialize).toHaveBeenCalledWith(expect.objectContaining({ client_id: 'client-1', auto_select: true }));
+    // Sicherheit (Koordination): kein `auto_select`, ein verlorenes Handy meldet sich nicht still neu an.
+    expect(id.initialize).toHaveBeenCalledWith(expect.objectContaining({ client_id: 'client-1', auto_select: false }));
   });
 
   it('holeIdTokenStill liefert null, wenn nichts kommt', async () => {
@@ -127,5 +128,11 @@ describe('W12 Abmelden', () => {
     expect(await neu.alle('warteschlange')).toEqual([]);
     expect(await neu.alle('beleg_bilder')).toEqual([]);
     neu.schliesse();
+  });
+
+  it('ruft disableAutoSelect, wenn Google geladen ist (verlorenes Handy)', async () => {
+    const id = gisAttrappe(null);
+    await loescheLokaleDaten('abmelden2');
+    expect(id.disableAutoSelect).toHaveBeenCalled();
   });
 });
