@@ -1,0 +1,316 @@
+/*
+ * Erfolge (Teil 3, 3.13) – nur Tokens. Ruhig und erwachsen: Linien-Symbole im Kreis, Personenfarben nur für
+ * Erreichtes, Team-Kreis geteilt wie das App-Zeichen. Die eine bewegte Stelle ist die Feier (M6).
+ */
+
+.erfolge {
+  display: flex;
+  flex-direction: column;
+  gap: var(--abstand-5);
+}
+
+.erfolge-kopf {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--abstand-2);
+  margin-left: calc(-1 * var(--abstand-2));
+}
+
+.erfolge-kopf h1 {
+  margin: 0;
+}
+
+.erfolge-bereich {
+  display: flex;
+  flex-direction: column;
+  gap: var(--abstand-3);
+  padding-top: var(--abstand-4);
+  border-top: 1px solid var(--linie);
+}
+
+.erfolge-bereich h2 {
+  margin: 0;
+  font-size: var(--schrift-mittel);
+  line-height: var(--zeile-mittel);
+}
+
+.erfolge-bereich p {
+  margin: 0;
+}
+
+.erfolge-bereich-kopf {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--abstand-3);
+}
+
+/* ───────────── Serie ───────────── */
+
+.erfolge-serie {
+  display: flex;
+  flex-direction: column;
+  gap: var(--abstand-2);
+}
+
+.erfolge-serie-kreise {
+  display: inline-flex;
+  gap: var(--abstand-1);
+  flex-wrap: wrap;
+}
+
+.erfolge-serie-kreis {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 1.5px solid var(--linie);
+}
+
+.erfolge-serie-kreis[data-voll='ja'] {
+  background: var(--tinte);
+  border-color: var(--tinte);
+}
+
+.erfolge-serie-zeile {
+  display: flex;
+  align-items: center;
+  gap: var(--abstand-2);
+  margin: 0;
+  color: var(--tinte-2);
+  font-size: var(--schrift-klein);
+  line-height: var(--zeile-klein);
+}
+
+.erfolge-ziel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--abstand-1);
+}
+
+.erfolge-beitraege {
+  font-size: var(--schrift-klein);
+  line-height: var(--zeile-klein);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ───────────── Abzeichen ───────────── */
+
+.erfolge-kacheln {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+  gap: var(--abstand-4) var(--abstand-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.erfolge-kachel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--abstand-1);
+  text-align: center;
+  font-size: var(--schrift-klein);
+  line-height: var(--zeile-klein);
+}
+
+.erfolge-kreis {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  border: 1.5px solid var(--linie);
+  color: var(--tinte-2);
+}
+
+.erfolge-kreis[data-art='a'] {
+  background: var(--a);
+  border-color: var(--a);
+  color: var(--auf-a);
+}
+
+.erfolge-kreis[data-art='b'] {
+  background: var(--b);
+  border-color: var(--b);
+  color: var(--auf-b);
+}
+
+/* Team: Kreis in beiden Farben, schräg geteilt wie die Münze des App-Zeichens. */
+.erfolge-kreis[data-art='team'] {
+  background: linear-gradient(100deg, var(--a) 0 48%, var(--grund) 48% 52%, var(--b) 52% 100%);
+  border-color: transparent;
+  color: var(--auf-a);
+}
+
+/* ───────────── Aufmerksamkeiten ───────────── */
+
+.erfolge-liste,
+.erfolge-wunschzeilen,
+.erfolge-wunschliste {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.erfolge-belohnung {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: start;
+  gap: var(--abstand-3);
+  padding: var(--abstand-3) 0;
+  border-bottom: 1px solid var(--linie);
+}
+
+.erfolge-belohnung:last-child {
+  border-bottom: 0;
+}
+
+.erfolge-belohnung[data-status='eingeloest'] .erfolge-belohnung-text {
+  color: var(--tinte-2);
+}
+
+.erfolge-belohnung-zeichen {
+  padding-top: 2px;
+}
+
+.erfolge-belohnung-text,
+.erfolge-wahl,
+.erfolge-rueckfrage {
+  display: flex;
+  flex-direction: column;
+  gap: var(--abstand-2);
+}
+
+.erfolge-rueckfrage {
+  grid-column: 2 / -1;
+}
+
+.erfolge-wahl-knoepfe {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--abstand-2);
+}
+
+.erfolge-chip {
+  min-height: var(--treffer);
+  padding: var(--abstand-2) var(--abstand-3);
+  background: var(--flaeche);
+  color: var(--tinte);
+  border: 1px solid var(--linie);
+  border-radius: var(--rund-chip);
+  font: inherit;
+}
+
+.erfolge-chip:focus-visible {
+  border-color: var(--tinte);
+}
+
+.erfolge-wunschzeilen li,
+.erfolge-wunsch {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--abstand-2);
+  min-height: var(--treffer);
+  border-bottom: 1px solid var(--linie);
+}
+
+.erfolge-wunsch-text {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.erfolge-wunsch-form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: var(--abstand-2);
+  width: 100%;
+}
+
+.erfolge-wunsch-form .feld,
+.erfolge-wunsch-form > input {
+  flex: 1 1 12rem;
+}
+
+/* ───────────── Feier (M6) ───────────── */
+
+.erfolge-nach-abschluss {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--abstand-3);
+}
+
+.erfolge-feier {
+  overflow: visible;
+}
+
+.erfolge-feier-balken,
+.erfolge-feier-muenze path,
+.erfolge-feier-muenze {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.erfolge-feier-balken-a,
+.erfolge-feier-haelfte-a {
+  fill: var(--a);
+}
+
+.erfolge-feier-balken-b,
+.erfolge-feier-haelfte-b {
+  fill: var(--b);
+}
+
+.erfolge-feier-balken-a {
+  animation: erfolge-balken-a var(--dauer-feier) ease-in both;
+}
+
+.erfolge-feier-balken-b {
+  animation: erfolge-balken-b var(--dauer-feier) ease-in both;
+}
+
+.erfolge-feier-muenze {
+  animation: erfolge-muenze var(--dauer-feier) cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.erfolge-feier-haken {
+  fill: none;
+  stroke: var(--auf-a);
+  stroke-width: 9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 80;
+  animation: erfolge-haken var(--dauer-feier) ease-out both;
+}
+
+@keyframes erfolge-balken-a {
+  0% { transform: translateX(0) scaleX(1); opacity: 1; }
+  29% { transform: translateX(14px) scaleX(0.45); opacity: 1; }
+  45%, 100% { transform: translateX(18px) scaleX(0.3); opacity: 0; }
+}
+
+@keyframes erfolge-balken-b {
+  0% { transform: translateX(0) scaleX(1); opacity: 1; }
+  29% { transform: translateX(-14px) scaleX(0.45); opacity: 1; }
+  45%, 100% { transform: translateX(-18px) scaleX(0.3); opacity: 0; }
+}
+
+@keyframes erfolge-muenze {
+  0%, 28% { transform: scale(0.25) rotate(0deg); opacity: 0; }
+  60% { transform: scale(1) rotate(0deg); opacity: 1; }
+  80%, 100% { transform: scale(1) rotate(10deg); opacity: 1; }
+}
+
+@keyframes erfolge-haken {
+  0%, 80% { stroke-dashoffset: 80; }
+  100% { stroke-dashoffset: 0; }
+}
+
+[data-bewegung='aus'] .erfolge-feier * {
+  animation: none;
+}
