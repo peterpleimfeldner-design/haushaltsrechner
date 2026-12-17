@@ -98,10 +98,13 @@ export function fotoZuerst(): boolean {
  * Blatt-Seite durch das Ziel, damit die Zurück-Taste nicht wieder ins Blatt führt.
  * Aufruf, nachdem das Blatt auf `offen = false` gesetzt wurde.
  */
-export function verlasseBlattSeite(ziel: string): void {
+export function verlasseBlattSeite(ziel: string, eigen: string): void {
   const blattEintrag = (history.state as { blatt?: number } | null)?.blatt !== undefined;
   if (!blattEintrag) {
     // Zurück-Taste: Der Verlaufseintrag des Blatts ist schon weg.
+    // Führt der Wechsel schon auf eine andere Seite (Link im Blatt, Adresse von außen), bleibt man dort.
+    const jetzt = pfadAusHash(location.hash);
+    if (jetzt !== eigen) return;
     geheZu(ziel, {}, { ersetzen: true });
     return;
   }

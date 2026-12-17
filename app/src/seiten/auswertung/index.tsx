@@ -38,7 +38,6 @@ import {
   blaettere,
   filterAusDefinition,
   hatKriterien,
-  KEIN_VERGLEICH,
   kopfZahlen,
   kriterienVon,
   nebenzeile,
@@ -83,8 +82,7 @@ export function Kennzahlen({ zahlen }: { zahlen: KopfZahlen }) {
           bezug={v.bezug}
         />
       ))}
-      {/* Nur wenn gar kein Vergleich möglich ist: Neben „weniger als im Monat davor“ läse sich der Satz als Widerspruch. */}
-      {zahlen.keinVergleich && zahlen.vergleiche.every((v) => !v.vergleich) ? <p class="vergleich" data-richtung="kein">{KEIN_VERGLEICH}</p> : null}
+      {zahlen.keinVergleichSatz ? <p class="vergleich" data-richtung="kein">{zahlen.keinVergleichSatz}</p> : null}
       <p class="kennzahlen-trend" data-testid="trend">
         {trendSatz(zahlen.trend)}
       </p>

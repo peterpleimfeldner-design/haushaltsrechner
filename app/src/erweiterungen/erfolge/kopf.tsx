@@ -10,7 +10,7 @@ export function Kopf({ titel }: { titel: string }) {
         <Symbol name="zurueck" />
       </button>
       <h1>{titel}</h1>
-      <HilfeKnopf onClick={() => geheZu('/hilfe')} />
+      <HilfeKnopf onClick={() => geheZu('/hilfe/erfolge')} />
     </header>
   );
 }

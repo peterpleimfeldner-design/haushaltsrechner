@@ -2,6 +2,7 @@
 import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/preact';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import ErfassenSeite from '../../../src/seiten/erfassen/index';
+import { belegZustandNach } from '../../../src/seiten/erfassen/EintragFormular';
 import { setzeVerkleinerer } from '../../../src/seiten/erfassen/beleg';
 import { ENTWURF_SCHLUESSEL } from '../../../src/seiten/erfassen/entwurf';
 import * as z from '../../../src/zustand/index';
@@ -256,11 +257,20 @@ describe('Beleg (U5, U18)', () => {
     expect(kategorie('Lebensmittel').getAttribute('aria-pressed')).toBe('true');
   });
 
+  it('Hinweis nach dem Foto nennt den Grund', () => {
+    expect(belegZustandNach({ beleg_datei_id: 'd', ki_fehler: null })).toBeNull();
+    expect(belegZustandNach({ beleg_datei_id: 'd', ki_fehler: 'KEIN_SCHLUESSEL' })).toBe('ausgefallen');
+    expect(belegZustandNach({ beleg_datei_id: 'd', ki_fehler: 'KONTINGENT' })).toBe('ausgefallen');
+    expect(belegZustandNach({ beleg_datei_id: 'd', ki_fehler: 'KEIN_BELEG' })).toBe('kein_beleg');
+    expect(belegZustandNach({ beleg_datei_id: 'd', ki_fehler: 'UNLESBAR' })).toBe('fehler');
+    expect(belegZustandNach({ beleg_datei_id: '', ki_fehler: 'KEIN_SCHLUESSEL' })).toBe('ohne_foto');
+  });
+
   it('nicht lesbarer Beleg: Hinweis, Foto bleibt angehängt', async () => {
     await starte();
     q.beleg.ki_fehler = 'KEIN_BELEG';
     await foto();
-    expect(await screen.findByText(/Der Beleg war nicht lesbar\./)).toBeTruthy();
+    expect(await screen.findByText(/Auf dem Foto war kein Beleg zu erkennen\./)).toBeTruthy();
     tippe('1', '0');
     fireEvent.click(kategorie('Haushalt'));
     fireEvent.click(knopf('Speichern'));

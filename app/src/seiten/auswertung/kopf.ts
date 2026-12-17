@@ -134,6 +134,9 @@ export function bezugVorjahr(z: Zeitraum): string {
 }
 
 export const KEIN_VERGLEICH = 'Für diesen Zeitraum gibt es noch keine Einträge zum Vergleichen.';
+/** Nur ein Vergleich fehlt: Der Satz nennt, welcher, sonst widerspräche er der Zeile darüber. */
+export const KEIN_VORJAHR = 'Aus demselben Zeitraum im Vorjahr gibt es keine Einträge zum Vergleichen.';
+export const KEINE_VORPERIODE = 'Aus dem Zeitraum davor gibt es keine Einträge zum Vergleichen.';
 export const KEIN_TREND = 'Für eine Aussage zum Trend braucht es Einträge aus sechs vollen Monaten.';
 
 export function trendSatz(t: Trend | null): string {
@@ -161,6 +164,8 @@ export interface KopfZahlen {
   vergleiche: VergleichsZeile[];
   /** Satz „kein Vergleich“ (einmal), wenn ein Vergleich fehlt. */
   keinVergleich: boolean;
+  /** Der Satz dazu, sonst `null`. */
+  keinVergleichSatz: string | null;
   trend: Trend | null;
 }
 
@@ -174,7 +179,8 @@ export function kopfZahlen(eintraege: readonly Eintrag[], filter: Filter, heute:
   // Beim Jahr sind Vorperiode und Vorjahr derselbe Zeitraum: eine Zeile genügt.
   const gleich = vp && vj && vp.zeitraum.von === vj.zeitraum.von && vp.zeitraum.bis === vj.zeitraum.bis;
   if (vj && !gleich) zeilen.push({ vergleich: vj, bezug: bezugVorjahr(k.zeitraum) });
-  return { kennzahlen: k, vergleiche: zeilen, keinVergleich: !vp || !vj, trend: trend(eintraege, f, heute) };
+  const satz = vp && vj ? null : vp ? KEIN_VORJAHR : vj ? KEINE_VORPERIODE : KEIN_VERGLEICH;
+  return { kennzahlen: k, vergleiche: zeilen, keinVergleich: !vp || !vj, keinVergleichSatz: satz, trend: trend(eintraege, f, heute) };
 }
 
 // ───────────────────────── Filterleiste ─────────────────────────
