@@ -1,0 +1,47 @@
+/* Sparpotenzial (Teil 3, 3.13): ruhige Karte, nur Tokens, keine Signalfarbe, kein Warnsymbol. */
+
+.spar-karte {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--abstand-2);
+  margin: var(--abstand-4) 0;
+  padding: var(--abstand-3) var(--abstand-4) var(--abstand-2);
+  border-radius: var(--rund-feld);
+  background: var(--flaeche-2);
+  color: var(--tinte);
+}
+
+.spar-karte-kopf {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  align-self: stretch;
+  gap: var(--abstand-3);
+}
+
+.spar-karte-titel {
+  margin: 0;
+  color: var(--tinte-2);
+  font-size: var(--schrift-klein);
+  line-height: var(--zeile-klein);
+  font-weight: 600;
+}
+
+.spar-karte-weg {
+  margin: calc(-1 * var(--abstand-2)) calc(-1 * var(--abstand-2)) calc(-1 * var(--abstand-2)) 0;
+}
+
+.spar-karte-satz {
+  margin: 0;
+  font-size: var(--schrift-normal);
+  line-height: var(--zeile-normal);
+}
+
+.vergleich-hinweise {
+  margin-top: var(--abstand-3);
+}
+
+.vergleich-hinweise p {
+  margin: 0 0 var(--abstand-1);
+}
