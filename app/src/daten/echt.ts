@@ -261,10 +261,15 @@ class Echt implements EchteQuelle {
       const e = await this.rufe('sync', { seit_rev });
       if (!e.ok) {
         if (e.code === 'NETZ') this.netz.value = 'offline';
-        else if (e.code !== 'NICHT_ANGEMELDET' && e.code !== 'VORFUEHRUNG') this.meldeAbgleichFehler(e.code);
+        // Sitzung abgelaufen oder überall abgemeldet, und die stille Anmeldung im Klient hat nicht geklappt:
+        // sichtbar machen („Bitte melde dich neu an“), auch wenn gerade nichts wartet.
+        else if (e.code === 'NICHT_ANGEMELDET') this.ws.anmeldungNoetig.value = true;
+        else if (e.code !== 'VORFUEHRUNG' && e.code !== 'NICHT_ERLAUBT') this.meldeAbgleichFehler(e.code);
         return;
       }
       this.netz.value = 'online';
+      // Der Server hat die Sitzung angenommen: Eine frühere Meldung „Bitte anmelden“ ist erledigt.
+      if (this.ws.anmeldungNoetig.value) this.setzeAngemeldet();
       this.abgleichFehler.value = null;
       this.hinweise.value = this.hinweise.value.filter((h) => h.id !== ABGLEICH_FEHLER_ID);
       this.abgeglichenAm.value = Date.now();
@@ -491,7 +496,7 @@ class Echt implements EchteQuelle {
         break;
       case 'anlass_speichern':
         await this.legeFrei('anlaesse', [a['anlass']], gesperrt);
-        if (Number(a['geaendert_eintraege'] ?? 0) > 0) await this.gleicheAb();
+        if (Number(a['geaenderte_eintraege'] ?? 0) > 0) await this.gleicheAb();
         break;
       case 'wunsch_speichern':
         await this.legeFrei('wuensche', [a['wunsch']], gesperrt);

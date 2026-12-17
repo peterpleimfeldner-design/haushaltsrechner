@@ -87,16 +87,33 @@ describe('W2 Zusammenfassen', () => {
     expect((w.daten as { eintrag: { betrag_cent: number } }).eintrag.betrag_cent).toBe(200);
   });
 
-  it('auch nach einem gescheiterten Versuch: eine Aktion, mit neuer op_id', async () => {
+  it('nach einem gescheiterten Versuch wird nicht mehr zusammengefasst: die alte Aktion bleibt, die neue folgt (Review R1)', async () => {
+    // Der Server kann die erste Aktion schon ausgeführt haben (Antwort verloren). Zusammenfassen mit neuer op_id
+    // ergäbe dann einen Konflikt mit der eigenen Änderung.
     const ws = baue();
     await ws.lade();
     antworten.push(() => ({ ok: false, code: 'NETZ' }));
     await ws.reiheEin('eintrag_speichern', speichern('a', 100, 3), 'eintrag:a');
     await ws.sende();
     await ws.reiheEin('eintrag_speichern', speichern('a', 200, 4), 'eintrag:a');
-    expect(ws.wartende.value).toHaveLength(1);
-    expect(ws.wartende.value[0]!.op_id).toBe('op-a-200');
-    expect((ws.wartende.value[0]!.daten as { basis_version: number }).basis_version).toBe(3);
+    await ws.reiheEin('eintrag_speichern', speichern('a', 300, 5), 'eintrag:a');
+    expect(ws.wartende.value.map((w) => w.op_id)).toEqual(['op-a-100', 'op-a-300']);
+    expect(ws.wartende.value.map((w) => (w.daten as { basis_version: number }).basis_version)).toEqual([3, 4]);
+    zeit += 120_000;
+    await ws.sende();
+    expect(gesendet.map((g) => g.daten['op_id'])).toEqual(['op-a-100', 'op-a-100', 'op-a-300']);
+    expect(ws.wartende.value).toEqual([]);
+  });
+
+  it('nach einem Neustart mitten im Senden gilt die Aktion als schon unterwegs gewesen', async () => {
+    const ws = baue();
+    await ws.lade();
+    const w = await ws.reiheEin('eintrag_speichern', speichern('a', 100, 3), 'eintrag:a');
+    await db.lege('warteschlange', { ...w, zustand: 'laeuft' });
+    const neu = baue();
+    await neu.lade();
+    await neu.reiheEin('eintrag_speichern', speichern('a', 200, 4), 'eintrag:a');
+    expect(neu.wartende.value.map((x) => x.op_id)).toEqual(['op-a-100', 'op-a-200']);
   });
 
   it('verschiedene Aktionen zum selben Bezug werden nicht zusammengefasst', async () => {
