@@ -1,0 +1,120 @@
+/**
+ * Ansicht „Überblick“ (Teil 3, B6): Balken je Monat, die fünf größten Kategorien, „Wer hat bezahlt“
+ * und „Wer trägt es“, „Bezahlt mit“. Antippen: Monat setzt den Zeitraum, Kategorie oder Zahlungsart
+ * den Filter. Welle 3, Agent 3F.
+ */
+import { monateIm } from '@haushalt/shared/filter';
+import { zeigeBetrag } from '@haushalt/shared/geld';
+import { kennzahlen, nachPerson, rangliste, verlauf, type Gruppe } from '@haushalt/shared/statistik';
+import { letzterTagImMonat } from '@haushalt/shared/datum';
+import type { Filter } from '@haushalt/shared/typen';
+import { useMemo } from 'preact/hooks';
+import { Balkendiagramm } from '../../../ui/Balkendiagramm';
+import { DiagrammRahmen } from '../../../ui/DiagrammRahmen';
+import { Teilungsbalken } from '../../../ui/Teilungsbalken';
+import type { AnsichtProps } from '../vertrag';
+import { Abschnitt, LeerAnsicht, RangMitTabelle, filterMit, gruppenName, schrittName, zeitraumVon } from './gemeinsam';
+
+/** Monate für das Balkendiagramm: die des Zeitraums; bei einem einzelnen Monat die letzten sechs bis zu ihm. */
+export function monatsFilter(p: Pick<AnsichtProps, 'eintraege' | 'filter' | 'heute'>): { filter: Filter; gewaehlt?: string } {
+  const z = zeitraumVon(p);
+  if (monateIm(z) > 1) return { filter: p.filter };
+  const jahr = Number(z.von.slice(0, 4));
+  const monat = Number(z.von.slice(5, 7));
+  const index = jahr * 12 + monat - 1 - 5;
+  const vj = Math.floor(index / 12);
+  const vm = (index % 12) + 1;
+  const von = `${vj}-${String(vm).padStart(2, '0')}-01`;
+  const bis = `${jahr}-${String(monat).padStart(2, '0')}-${String(letzterTagImMonat(jahr, monat)).padStart(2, '0')}`;
+  return { filter: { ...p.filter, zeitraum: { art: 'bereich', von, bis } }, gewaehlt: z.von.slice(0, 7) };
+}
+
+export function Ueberblick(p: AnsichtProps) {
+  const { eintraege, filter, heute, bestand } = p;
+  const daten = useMemo(() => {
+    const k = kennzahlen(eintraege, filter, heute);
+    const mf = monatsFilter(p);
+    return {
+      anzahl: k.anzahl,
+      monate: verlauf(eintraege, mf.filter, heute, 'monat'),
+      gewaehlt: mf.gewaehlt,
+      kategorien: rangliste(eintraege, filter, heute, 'kategorie', 5),
+      zahlungsarten: rangliste(eintraege, filter, heute, 'zahlungsart'),
+      person: nachPerson(eintraege, filter, heute),
+    };
+  }, [eintraege, filter, heute]);
+
+  if (daten.anzahl === 0) return <LeerAnsicht filter={filter} setzeFilter={p.setzeFilter} />;
+
+  const rang = (gruppe: Gruppe, zeilen: typeof daten.kategorien) =>
+    zeilen.map((z) => ({
+      schluessel: z.gruppe,
+      name: gruppenName(gruppe, z.gruppe, bestand),
+      betrag_cent: z.summe_cent,
+      onClick: () => p.setzeFilter(filterMit(filter, gruppe, z.gruppe)),
+    }));
+
+  const { namen } = bestand;
+  const { bezahlt, getragen } = daten.person;
+
+  return (
+    <div class="ansicht" data-ansicht="ueberblick">
+      <Balkendiagramm
+        titel="Ausgaben je Monat"
+        schritte={daten.monate.map((s) => ({ schluessel: s.schluessel, ...schrittName(s.schluessel), wert_cent: s.summe_cent }))}
+        gewaehlt={daten.gewaehlt}
+        onWahl={(schluessel) => {
+          const [j, m] = schluessel.split('-').map(Number) as [number, number];
+          p.setzeZeitraum({ art: 'monat', jahr: j, monat: m });
+        }}
+      />
+      <Abschnitt>
+        <RangMitTabelle titel="Größte Kategorien" spalte="Kategorie" zeilen={rang('kategorie', daten.kategorien)} />
+      </Abschnitt>
+      <Abschnitt>
+        <DiagrammRahmen
+          titel="Wer hat bezahlt, wer trägt es"
+          grafik={
+            <div class="ansicht-teilungen">
+              <div>
+                <h3 class="ansicht-untertitel">Wer hat bezahlt</h3>
+                <Teilungsbalken a_cent={bezahlt.a} b_cent={bezahlt.b} namen={namen} groesse="gross" />
+              </div>
+              <div>
+                <h3 class="ansicht-untertitel">Wer trägt es</h3>
+                <Teilungsbalken a_cent={getragen.a} b_cent={getragen.b} namen={namen} groesse="gross" />
+              </div>
+            </div>
+          }
+          tabelle={
+            <table class="tabelle">
+              <caption>Wer hat bezahlt, wer trägt es</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Person</th>
+                  <th scope="col">Bezahlt</th>
+                  <th scope="col">Trägt</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">{namen.A}</th>
+                  <td>{zeigeBetrag(bezahlt.a)}</td>
+                  <td>{zeigeBetrag(getragen.a)}</td>
+                </tr>
+                <tr>
+                  <th scope="row">{namen.B}</th>
+                  <td>{zeigeBetrag(bezahlt.b)}</td>
+                  <td>{zeigeBetrag(getragen.b)}</td>
+                </tr>
+              </tbody>
+            </table>
+          }
+        />
+      </Abschnitt>
+      <Abschnitt>
+        <RangMitTabelle titel="Bezahlt mit" spalte="Zahlungsart" zeilen={rang('zahlungsart', daten.zahlungsarten)} />
+      </Abschnitt>
+    </div>
+  );
+}
