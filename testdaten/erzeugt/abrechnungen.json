@@ -1,0 +1,36 @@
+[
+  {
+    "id": "AB0",
+    "von_datum": "2025-06-01",
+    "bis_datum": "2025-12-31",
+    "anzahl": 213,
+    "summe_cent": 1759901,
+    "bezahlt_a_cent": 857839,
+    "bezahlt_b_cent": 902062,
+    "anteil_a_cent": 964846,
+    "anteil_b_cent": 795055,
+    "saldo_cent": -107007,
+    "abgeschlossen_von": "A",
+    "abgeschlossen_am": "2026-01-02T19:00:00Z",
+    "ausgeglichen_am": "2026-01-02",
+    "status": "abgeschlossen",
+    "rev": 1
+  },
+  {
+    "id": "AB1",
+    "von_datum": "2026-06-01",
+    "bis_datum": "2026-08-31",
+    "anzahl": 131,
+    "summe_cent": 1335899,
+    "bezahlt_a_cent": 542238,
+    "bezahlt_b_cent": 793661,
+    "anteil_a_cent": 720265,
+    "anteil_b_cent": 615634,
+    "saldo_cent": -178027,
+    "abgeschlossen_von": "B",
+    "abgeschlossen_am": "2026-09-02T19:00:00Z",
+    "ausgeglichen_am": "2026-09-03",
+    "status": "abgeschlossen",
+    "rev": 2
+  }
+]

@@ -1,0 +1,24 @@
+[
+  {
+    "id": "strom",
+    "haendler": "Energie AG",
+    "betrag_cent": 8900,
+    "kategorie_id": "strom",
+    "bezahlt_von": "A",
+    "teil_art": "V",
+    "teil_a": 1,
+    "teil_b": 1,
+    "zahlungsart_id": "konto",
+    "intervall_monate": 1,
+    "tag_im_monat": 5,
+    "start_datum": "2026-06-05",
+    "ende_datum": "",
+    "aktiv": true,
+    "notiz": "",
+    "naechste_faelligkeit": "2026-12-05",
+    "geaendert_von": "A",
+    "geaendert_am": "2026-05-30T18:00:00Z",
+    "version": 1,
+    "rev": 1
+  }
+]

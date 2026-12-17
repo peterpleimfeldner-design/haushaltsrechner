@@ -1,0 +1,50 @@
+[
+  {
+    "id": "wu-a1",
+    "person": "A",
+    "text": "Frühstück ans Bett",
+    "geloescht": false,
+    "geaendert_am": "2026-06-15T18:00:00Z",
+    "rev": 1
+  },
+  {
+    "id": "wu-a2",
+    "person": "A",
+    "text": "Ich such den Film aus",
+    "geloescht": false,
+    "geaendert_am": "2026-06-15T18:00:00Z",
+    "rev": 2
+  },
+  {
+    "id": "wu-a3",
+    "person": "A",
+    "text": "Eine Runde Rückenmassage",
+    "geloescht": false,
+    "geaendert_am": "2026-06-15T18:00:00Z",
+    "rev": 3
+  },
+  {
+    "id": "wu-b1",
+    "person": "B",
+    "text": "Lieblingsschokolade",
+    "geloescht": false,
+    "geaendert_am": "2026-06-15T18:00:00Z",
+    "rev": 4
+  },
+  {
+    "id": "wu-b2",
+    "person": "B",
+    "text": "Ausschlafen am Sonntag",
+    "geloescht": false,
+    "geaendert_am": "2026-06-15T18:00:00Z",
+    "rev": 5
+  },
+  {
+    "id": "wu-b3",
+    "person": "B",
+    "text": "Spaziergang mit Eis",
+    "geloescht": false,
+    "geaendert_am": "2026-06-15T18:00:00Z",
+    "rev": 6
+  }
+]

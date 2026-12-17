@@ -1,0 +1,238 @@
+[
+  {
+    "id": "s01",
+    "fall": "⅓-Teilung mit Rest-Cent",
+    "eintrag_ids": [
+      "s01"
+    ]
+  },
+  {
+    "id": "s02",
+    "fall": "nur Sabine, selbst bezahlt",
+    "eintrag_ids": [
+      "s02"
+    ]
+  },
+  {
+    "id": "s03",
+    "fall": "nur Sabine, Peter legt aus",
+    "eintrag_ids": [
+      "s03"
+    ]
+  },
+  {
+    "id": "s04",
+    "fall": "Duplikat",
+    "eintrag_ids": [
+      "s04a",
+      "s04b"
+    ]
+  },
+  {
+    "id": "s05",
+    "fall": "bestätigt kein Duplikat",
+    "eintrag_ids": [
+      "s05a",
+      "s05b"
+    ]
+  },
+  {
+    "id": "s06",
+    "fall": "knapp kein Duplikat (8 Tage)",
+    "eintrag_ids": [
+      "s06a",
+      "s06b"
+    ]
+  },
+  {
+    "id": "s07",
+    "fall": "abgeschlossene Abrechnung AB1 (abrechnungen.json, Zahlen in erwartet.json)",
+    "eintrag_ids": []
+  },
+  {
+    "id": "s08",
+    "fall": "spät nachgetragen, offen vor dem Stichtag von AB1",
+    "eintrag_ids": [
+      "s08"
+    ]
+  },
+  {
+    "id": "s09",
+    "fall": "gelöscht",
+    "eintrag_ids": [
+      "s09"
+    ]
+  },
+  {
+    "id": "s10",
+    "fall": "Korrektur eines abgerechneten Eintrags",
+    "eintrag_ids": [
+      "s10",
+      "s10s",
+      "s10n"
+    ]
+  },
+  {
+    "id": "s11",
+    "fall": "Gutschrift",
+    "eintrag_ids": [
+      "s11"
+    ]
+  },
+  {
+    "id": "s12",
+    "fall": "fester Betrag",
+    "eintrag_ids": [
+      "s12"
+    ]
+  },
+  {
+    "id": "s13",
+    "fall": "großer Betrag",
+    "eintrag_ids": [
+      "s13"
+    ]
+  },
+  {
+    "id": "s14",
+    "fall": "Tag der Zeitumstellung",
+    "eintrag_ids": [
+      "s14"
+    ]
+  },
+  {
+    "id": "s15",
+    "fall": "Formelschutz",
+    "eintrag_ids": [
+      "s15"
+    ]
+  },
+  {
+    "id": "s16",
+    "fall": "Umlaute",
+    "eintrag_ids": [
+      "s16"
+    ]
+  },
+  {
+    "id": "s17",
+    "fall": "Betragssuche 64,37 am 28.11.",
+    "eintrag_ids": [
+      "s17a",
+      "s17b",
+      "s17c"
+    ]
+  },
+  {
+    "id": "s18",
+    "fall": "abgeschaltete Kategorie „Haustier“",
+    "eintrag_ids": [
+      "s18"
+    ]
+  },
+  {
+    "id": "s19",
+    "fall": "wiederkehrend (Strom)",
+    "eintrag_ids": [
+      "w-strom-2026-06-05",
+      "w-strom-2026-07-05",
+      "w-strom-2026-08-05",
+      "w-strom-2026-09-05",
+      "w-strom-2026-10-05",
+      "w-strom-2026-11-05"
+    ]
+  },
+  {
+    "id": "s20",
+    "fall": "Grenzen des Vorjahreszeitraums",
+    "eintrag_ids": [
+      "s20a",
+      "s20b"
+    ]
+  },
+  {
+    "id": "s21",
+    "fall": "Pluxee, B zahlt",
+    "eintrag_ids": [
+      "s21"
+    ]
+  },
+  {
+    "id": "s22",
+    "fall": "Pluxee, A zahlt, ⅓",
+    "eintrag_ids": [
+      "s22"
+    ]
+  },
+  {
+    "id": "s23",
+    "fall": "Bar",
+    "eintrag_ids": [
+      "s23"
+    ]
+  },
+  {
+    "id": "s24",
+    "fall": "Schnellvorlage mit üblichem Betrag (Bäckerei Brandl)",
+    "eintrag_ids": [
+      "s24a",
+      "s24b",
+      "s24c",
+      "s24d",
+      "s24e",
+      "s24f"
+    ]
+  },
+  {
+    "id": "s25",
+    "fall": "Gewohnheit ändert sich (Drogerie Maier)",
+    "eintrag_ids": [
+      "s25a",
+      "s25b",
+      "s25c",
+      "s25d",
+      "s25e"
+    ]
+  },
+  {
+    "id": "s26",
+    "fall": "Anlass quer über Kategorien (s26a ist s13)",
+    "eintrag_ids": [
+      "s13",
+      "s26b",
+      "s26c",
+      "s26d"
+    ]
+  },
+  {
+    "id": "s27",
+    "fall": "Freitext in Notiz",
+    "eintrag_ids": [
+      "s27a",
+      "s27b",
+      "s27c"
+    ]
+  },
+  {
+    "id": "s28",
+    "fall": "abgeschaltete Zahlungsart",
+    "eintrag_ids": [
+      "s28"
+    ]
+  },
+  {
+    "id": "s29",
+    "fall": "leere Zahlungsart (alter Stand)",
+    "eintrag_ids": [
+      "s29"
+    ]
+  },
+  {
+    "id": "s30",
+    "fall": "zwei Schreibweisen eines Händlers",
+    "eintrag_ids": [
+      "s30",
+      "s16"
+    ]
+  }
+]

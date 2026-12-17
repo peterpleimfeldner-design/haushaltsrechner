@@ -1,0 +1,38 @@
+[
+  {
+    "id": "konto",
+    "name": "Konto/Karte",
+    "symbol": "karte",
+    "reihenfolge": 1,
+    "aktiv": true,
+    "geaendert_am": "2026-06-01T08:00:00Z",
+    "rev": 1
+  },
+  {
+    "id": "bar",
+    "name": "Bar",
+    "symbol": "muenzen",
+    "reihenfolge": 2,
+    "aktiv": true,
+    "geaendert_am": "2026-06-01T08:00:00Z",
+    "rev": 2
+  },
+  {
+    "id": "pluxee",
+    "name": "Pluxee-Gutschein",
+    "symbol": "gutschein",
+    "reihenfolge": 3,
+    "aktiv": true,
+    "geaendert_am": "2026-06-01T08:00:00Z",
+    "rev": 3
+  },
+  {
+    "id": "za-lagerhaus",
+    "name": "Gutschein Lagerhaus",
+    "symbol": "gutschein",
+    "reihenfolge": 4,
+    "aktiv": false,
+    "geaendert_am": "2026-07-01T08:00:00Z",
+    "rev": 4
+  }
+]

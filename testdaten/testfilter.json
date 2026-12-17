@@ -1,0 +1,46 @@
+{
+  "beschreibung": "Feste Testfilter FA bis FH (Teil 4, 4.2). Feste Uhr: heute = 2026-12-01. Die Werte unter „soll“ sind von Hand bekannt; alle weiteren Sollwerte stehen in erzeugt/erwartet.json.",
+  "heute": "2026-12-01",
+  "filter": {
+    "FA": {
+      "beschreibung": "Jahr 2026, sonst leer",
+      "filter": { "zeitraum": { "art": "jahr", "jahr": 2026 }, "kategorien": [], "bezahlt_von": null, "zahlungsarten": [], "haendler": [], "anlaesse": [], "text": "", "status": "alle", "betrag_von_cent": null, "betrag_bis_cent": null, "erfasst_von": null, "nur_mit_foto": false, "geloeschte_zeigen": false },
+      "soll": { "zeitraum": { "von": "2026-01-01", "bis": "2026-12-31" }, "vorperiode": { "von": "2025-01-01", "bis": "2025-12-31" }, "vorjahr": { "von": "2025-01-01", "bis": "2025-12-31" } }
+    },
+    "FB": {
+      "beschreibung": "3. Quartal 2026, Kategorie Lebensmittel",
+      "filter": { "zeitraum": { "art": "quartal", "jahr": 2026, "quartal": 3 }, "kategorien": ["lebensmittel"], "bezahlt_von": null, "zahlungsarten": [], "haendler": [], "anlaesse": [], "text": "", "status": "alle", "betrag_von_cent": null, "betrag_bis_cent": null, "erfasst_von": null, "nur_mit_foto": false, "geloeschte_zeigen": false },
+      "soll": { "zeitraum": { "von": "2026-07-01", "bis": "2026-09-30" }, "vorperiode": { "von": "2026-04-01", "bis": "2026-06-30" }, "vorjahr": { "von": "2025-07-01", "bis": "2025-09-30" } }
+    },
+    "FC": {
+      "beschreibung": "dieses Jahr (01.01. bis 01.12.2026), Zahlungsart Pluxee",
+      "filter": { "zeitraum": { "art": "relativ", "was": "dieses_jahr" }, "kategorien": [], "bezahlt_von": null, "zahlungsarten": ["pluxee"], "haendler": [], "anlaesse": [], "text": "", "status": "alle", "betrag_von_cent": null, "betrag_bis_cent": null, "erfasst_von": null, "nur_mit_foto": false, "geloeschte_zeigen": false },
+      "soll": { "zeitraum": { "von": "2026-01-01", "bis": "2026-12-01" }, "enthaelt": ["s21", "s22"] }
+    },
+    "FD": {
+      "beschreibung": "Bereich 01.06. bis 30.11.2026, bezahlt von B, Kategorien Restaurant oder Hotel/Urlaub",
+      "filter": { "zeitraum": { "art": "bereich", "von": "2026-06-01", "bis": "2026-11-30" }, "kategorien": ["restaurant", "urlaub"], "bezahlt_von": "B", "zahlungsarten": [], "haendler": [], "anlaesse": [], "text": "", "status": "alle", "betrag_von_cent": null, "betrag_bis_cent": null, "erfasst_von": null, "nur_mit_foto": false, "geloeschte_zeigen": false },
+      "soll": { "zeitraum": { "von": "2026-06-01", "bis": "2026-11-30" }, "enthaelt": ["s12", "s13"] }
+    },
+    "FE": {
+      "beschreibung": "alles, Anlass „Urlaub Kärnten 2026“",
+      "filter": { "zeitraum": { "art": "relativ", "was": "alles" }, "kategorien": [], "bezahlt_von": null, "zahlungsarten": [], "haendler": [], "anlaesse": ["Urlaub Kärnten 2026"], "text": "", "status": "alle", "betrag_von_cent": null, "betrag_bis_cent": null, "erfasst_von": null, "nur_mit_foto": false, "geloeschte_zeigen": false },
+      "soll": { "genau": ["s13", "s26b", "s26c", "s26d"], "summe_cent": 152700 }
+    },
+    "FF": {
+      "beschreibung": "letzte 3 Monate (01.09. bis 30.11.2026), Text „geburtstag oma“",
+      "filter": { "zeitraum": { "art": "relativ", "was": "letzte_3_monate" }, "kategorien": [], "bezahlt_von": null, "zahlungsarten": [], "haendler": [], "anlaesse": [], "text": "geburtstag oma", "status": "alle", "betrag_von_cent": null, "betrag_bis_cent": null, "erfasst_von": null, "nur_mit_foto": false, "geloeschte_zeigen": false },
+      "soll": { "zeitraum": { "von": "2026-09-01", "bis": "2026-11-30" }, "genau": ["s27a", "s27b", "s27c"], "summe_cent": 17490 }
+    },
+    "FG": {
+      "beschreibung": "November 2026, Händler Billa, Betrag 20,00 bis 50,00 €",
+      "filter": { "zeitraum": { "art": "monat", "jahr": 2026, "monat": 11 }, "kategorien": [], "bezahlt_von": null, "zahlungsarten": [], "haendler": ["Billa"], "anlaesse": [], "text": "", "status": "alle", "betrag_von_cent": 2000, "betrag_bis_cent": 5000, "erfasst_von": null, "nur_mit_foto": false, "geloeschte_zeigen": false },
+      "soll": { "zeitraum": { "von": "2026-11-01", "bis": "2026-11-30" }, "enthaelt": ["s04a", "s04b", "s21"], "enthaelt_nicht": ["s09"] }
+    },
+    "FH": {
+      "beschreibung": "Jahr 2026, Status offen",
+      "filter": { "zeitraum": { "art": "jahr", "jahr": 2026 }, "kategorien": [], "bezahlt_von": null, "zahlungsarten": [], "haendler": [], "anlaesse": [], "text": "", "status": "offen", "betrag_von_cent": null, "betrag_bis_cent": null, "erfasst_von": null, "nur_mit_foto": false, "geloeschte_zeigen": false },
+      "soll": { "summe_gleich_offene_abrechnung_bis": "2026-12-31" }
+    }
+  }
+}

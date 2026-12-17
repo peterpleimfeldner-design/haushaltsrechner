@@ -1,0 +1,34 @@
+[
+  {
+    "kategorie_id": "*",
+    "ab_monat": "2026-06",
+    "monat_cent": 150000,
+    "geaendert_von": "A",
+    "geaendert_am": "2026-06-01T08:00:00Z",
+    "rev": 1
+  },
+  {
+    "kategorie_id": "lebensmittel",
+    "ab_monat": "2026-06",
+    "monat_cent": 60000,
+    "geaendert_von": "A",
+    "geaendert_am": "2026-06-01T08:00:00Z",
+    "rev": 2
+  },
+  {
+    "kategorie_id": "lebensmittel",
+    "ab_monat": "2026-10",
+    "monat_cent": 65000,
+    "geaendert_von": "A",
+    "geaendert_am": "2026-10-01T08:00:00Z",
+    "rev": 3
+  },
+  {
+    "kategorie_id": "restaurant",
+    "ab_monat": "2026-09",
+    "monat_cent": 15000,
+    "geaendert_von": "A",
+    "geaendert_am": "2026-09-01T08:00:00Z",
+    "rev": 4
+  }
+]
