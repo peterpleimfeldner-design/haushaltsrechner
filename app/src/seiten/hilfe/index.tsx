@@ -61,8 +61,8 @@ function Uebersicht() {
           {inVorfuehrung ? 'Tour neu beginnen' : 'Tour starten (2 Minuten)'}
         </Knopf>
         {inVorfuehrung ? null : (
-          <Knopf art="text" breit onClick={() => void probiereAus()}>
-            Mit Beispieldaten ausprobieren
+          <Knopf art="neben" breit onClick={() => void probiereAus()}>
+            Beispieldaten ansehen
           </Knopf>
         )}
       </div>

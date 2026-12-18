@@ -56,7 +56,7 @@ describe('TU14 Hilfe', () => {
     const r = render(<HilfeSeite params={{}} />);
     for (const t of HILFE_THEMEN) expect(r.getByText(t.titel)).toBeTruthy();
     expect(r.getByText('Tour starten (2 Minuten)')).toBeTruthy();
-    expect(r.getByText('Mit Beispieldaten ausprobieren')).toBeTruthy();
+    expect(r.getByText('Beispieldaten ansehen')).toBeTruthy();
     fireEvent.click(r.getByRole('switch'));
     expect(leseEinstellungen().tipps.aus).toBe(true);
     r.unmount();
