@@ -177,6 +177,47 @@ describe('BW3 uebergang', () => {
     expect(aenderung).toHaveBeenCalledTimes(1);
   });
 
+  it('überspringt der Browser den Übergang (neuer Übergang beginnt), bleibt keine unbehandelte Ablehnung', async () => {
+    // Befund Stabilitätstest 18.12.: Schnelle Seitenwechsel meldeten „AbortError: Transition was skipped“ als
+    // unbehandelte Ablehnung. Vitest ließe den Test daran scheitern.
+    stelleMedienEin();
+    const abbruch = () => Promise.reject(new DOMException('Transition was skipped', 'AbortError'));
+    (document as { startViewTransition?: unknown }).startViewTransition = vi.fn((fn: () => void) => {
+      const erledigt = Promise.resolve().then(fn);
+      return { updateCallbackDone: erledigt, ready: abbruch(), finished: abbruch(), skipTransition: () => undefined };
+    });
+    const aenderung = vi.fn();
+    await uebergang(aenderung);
+    await new Promise((r) => setTimeout(r, 0));
+    expect(aenderung).toHaveBeenCalledTimes(1);
+  });
+
+  it('kommt der Browser nicht zum Umschalten, geschieht die Änderung nach spätestens 300 ms (keine stehende Seite)', async () => {
+    // Befund Stabilitätstest 18.12.: Der Rückruf der View Transition kam teils erst nach fast einer Sekunde;
+    // bis dahin stand die alte Seite eingefroren da.
+    vi.useFakeTimers();
+    try {
+      stelleMedienEin();
+      const ueberspringen = vi.fn();
+      (document as { startViewTransition?: unknown }).startViewTransition = vi.fn(() => ({
+        updateCallbackDone: new Promise<void>(() => undefined),
+        ready: new Promise<void>(() => undefined),
+        finished: new Promise<void>(() => undefined),
+        skipTransition: ueberspringen,
+      }));
+      const aenderung = vi.fn();
+      const ergebnis = uebergang(aenderung);
+      await vi.advanceTimersByTimeAsync(299);
+      expect(aenderung).not.toHaveBeenCalled();
+      await vi.advanceTimersByTimeAsync(1);
+      expect(aenderung).toHaveBeenCalledTimes(1);
+      expect(ueberspringen).toHaveBeenCalledTimes(1);
+      await ergebnis;
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
   it('wirft startViewTransition, geschieht die Änderung trotzdem genau einmal', async () => {
     stelleMedienEin();
     stelleViewTransitionEin('wirft');

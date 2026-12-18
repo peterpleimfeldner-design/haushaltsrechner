@@ -30,6 +30,46 @@ export interface BlattProps {
 
 let naechsteNummer = 0;
 
+/**
+ * Wie lange (ms) ein offenes Blatt, das aus dem Baum verschwindet, seinen Verlaufseintrag für einen Nachfolger
+ * bereithält. Preact baut ein Blatt neu auf, wenn sich um es herum etwas ändert (neuer Datenstand: Eintrag
+ * geladen, gespeichert, Vorführung beendet). Ohne diese Übergabe nahm das alte Blatt per `history.back()` den
+ * Eintrag weg, während das neue schon einen eigenen anlegte; das spätere `popstate` schloss dann das neue Blatt
+ * oder holte eine alte Adresse zurück (Stabilitätstest 18.12.2026). Preact ruft Effekte spätestens nach 35 ms auf.
+ */
+const UEBERGABE_MS = 120;
+
+interface Uebergabe {
+  nummer: number;
+  hash: string;
+  uhr: ReturnType<typeof setTimeout>;
+}
+let uebergabe: Uebergabe | null = null;
+
+/** Verlaufseintrag eines verschwundenen offenen Blatts übernehmen, wenn er noch obenauf liegt. */
+function uebernimmVerlaufseintrag(): number | null {
+  const u = uebergabe;
+  if (!u) return null;
+  uebergabe = null;
+  clearTimeout(u.uhr);
+  const obenauf = (history.state as { blatt?: number } | null)?.blatt === u.nummer && location.hash === u.hash;
+  if (obenauf) return u.nummer;
+  raeumeAuf(u.nummer, u.hash);
+  return null;
+}
+
+/** Verlaufseintrag eines geschlossenen Blatts zurücknehmen (oder nur die Markierung, wenn die Seite gewechselt hat). */
+function raeumeAuf(nummer: number, hashBeimOeffnen: string): void {
+  if ((history.state as { blatt?: number } | null)?.blatt !== nummer) return;
+  // Hat jemand die Seite inzwischen ersetzt (Tour, `geheZu(…, { ersetzen: true })`), führte `back()` zurück
+  // auf die alte Seite. Dann nur die Markierung entfernen.
+  if (location.hash === hashBeimOeffnen) history.back();
+  else {
+    const { blatt: _weg, ...rest } = (history.state ?? {}) as Record<string, unknown>;
+    history.replaceState(rest, '');
+  }
+}
+
 export function Blatt({ offen, titel, onSchliessen, hoehe = 'inhalt', fuss, onHilfe, children }: BlattProps) {
   const titelId = useId();
   const [sichtbar, setzeSichtbar] = useState(offen);
@@ -39,16 +79,25 @@ export function Blatt({ offen, titel, onSchliessen, hoehe = 'inhalt', fuss, onHi
   const schliessen = useRef(onSchliessen);
   schliessen.current = onSchliessen;
   const wischStart = useRef<number | null>(null);
+  /** Gerade offen (für das Aufräumen: Schließen oder Verschwinden?). */
+  const istOffen = useRef(offen);
+  istOffen.current = offen;
 
   // Öffnen: Verlaufseintrag, Fokus hinein. Schließen: Verlaufseintrag zurücknehmen, Fokus zurück.
   useEffect(() => {
     if (!offen) return;
-    naechsteNummer += 1;
-    const nummer = naechsteNummer;
+    const uebernommen = uebernimmVerlaufseintrag();
+    let nummer: number;
+    if (uebernommen !== null) {
+      nummer = uebernommen;
+    } else {
+      naechsteNummer += 1;
+      nummer = naechsteNummer;
+      history.pushState({ ...(history.state ?? {}), blatt: nummer }, '');
+    }
     let perZurueck = false;
     ausloeser.current = document.activeElement as HTMLElement | null;
     const hashBeimOeffnen = location.hash;
-    history.pushState({ ...(history.state ?? {}), blatt: nummer }, '');
     const zurueck = () => {
       perZurueck = true;
       schliessen.current();
@@ -65,12 +114,22 @@ export function Blatt({ offen, titel, onSchliessen, hoehe = 'inhalt', fuss, onHi
       window.removeEventListener('popstate', zurueck);
       const eigenerEintrag = (history.state as { blatt?: number } | null)?.blatt === nummer;
       if (!perZurueck && eigenerEintrag) {
-        // Hat jemand die Seite inzwischen ersetzt (Tour, `geheZu(…, { ersetzen: true })`), führte `back()` zurück
-        // auf die alte Seite. Dann nur die Markierung entfernen.
-        if (location.hash === hashBeimOeffnen) history.back();
-        else {
-          const { blatt: _weg, ...rest } = (history.state ?? {}) as Record<string, unknown>;
-          history.replaceState(rest, '');
+        if (istOffen.current) {
+          // Verschwindet, ohne geschlossen zu werden: Ein Nachfolger darf den Eintrag übernehmen.
+          if (uebergabe) raeumeAuf(uebergabe.nummer, uebergabe.hash);
+          if (uebergabe) clearTimeout(uebergabe.uhr);
+          const u: Uebergabe = {
+            nummer,
+            hash: hashBeimOeffnen,
+            uhr: setTimeout(() => {
+              if (uebergabe !== u) return;
+              uebergabe = null;
+              raeumeAuf(nummer, hashBeimOeffnen);
+            }, UEBERGABE_MS),
+          };
+          uebergabe = u;
+        } else {
+          raeumeAuf(nummer, hashBeimOeffnen);
         }
       }
       const zurueckZu = ausloeser.current;

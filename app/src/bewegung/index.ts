@@ -92,14 +92,29 @@ export function zaehleHoch(
   };
 }
 
-interface MitViewTransition {
-  startViewTransition?: (aenderung: () => void) => { updateCallbackDone: Promise<void> };
+interface ViewTransitionArt {
+  updateCallbackDone: Promise<void>;
+  ready?: Promise<void>;
+  finished?: Promise<void>;
+  skipTransition?: () => void;
 }
+
+interface MitViewTransition {
+  startViewTransition?: (aenderung: () => void) => ViewTransitionArt;
+}
+
+/**
+ * Längste Wartezeit (ms) auf den Browser, bevor die Änderung ohne Überblenden geschieht. Der Browser hält die
+ * Seite bis zum Rückruf eingefroren; auf langsamen Handys kam er im Test erst nach fast einer Sekunde.
+ */
+export const UEBERGANG_HOECHSTENS_MS = 300;
 
 /**
  * Führt `aenderung` genau einmal aus (M4), mit View Transition, wenn vorhanden und erlaubt.
  * Das Versprechen erfüllt sich, sobald die Änderung geschehen ist, nicht erst nach dem Überblenden;
  * so verzögert der Übergang keine Eingabe.
+ * Überspringt der Browser den Übergang (ein neuer beginnt), lehnen `ready` und `finished` ab; das ist
+ * kein Fehler und wird hier abgefangen. Kommt der Rückruf nicht rechtzeitig, geschieht die Änderung ohne Übergang.
  */
 export async function uebergang(aenderung: () => void): Promise<void> {
   let erledigt = false;
@@ -113,13 +128,32 @@ export async function uebergang(aenderung: () => void): Promise<void> {
     einmal();
     return;
   }
+  let uhr: ReturnType<typeof setTimeout> | undefined;
   try {
     const vt = doc.startViewTransition.call(document, einmal);
-    await vt.updateCallbackDone;
+    const still = () => undefined;
+    vt.ready?.catch(still);
+    vt.finished?.catch(still);
+    const notfall = new Promise<void>((fertig) => {
+      uhr = setTimeout(() => {
+        if (!erledigt) {
+          try {
+            vt.skipTransition?.();
+          } catch {
+            // schon vorbei
+          }
+          einmal();
+        }
+        fertig();
+      }, UEBERGANG_HOECHSTENS_MS);
+    });
+    await Promise.race([vt.updateCallbackDone, notfall]);
   } catch (fehler) {
     // Läuft schon ein Übergang oder lehnt der Browser ab: Änderung ohne Übergang.
     if (erledigt) throw fehler;
     einmal();
+  } finally {
+    if (uhr !== undefined) clearTimeout(uhr);
   }
 }
 

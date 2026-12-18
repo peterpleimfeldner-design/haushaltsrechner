@@ -40,7 +40,8 @@ function pngMasse(datei: string): string {
 describe('Web-Manifest', () => {
   it('hat die Pflichtangaben für die Installation, mit relativen Pfaden für GitHub Pages', () => {
     expect(manifest.name).toBe('Haushaltsrechner');
-    expect(manifest.short_name.length).toBeGreaterThan(0);
+    // Name am Homebildschirm (Peter, 18.12.2026)
+    expect(manifest.short_name).toBe('Kassasturz');
     expect(manifest.short_name.length).toBeLessThanOrEqual(12);
     expect(manifest.lang).toBe('de');
     expect(manifest.display).toBe('standalone');

@@ -113,6 +113,9 @@ export function Huelle({ erweiterungen }: HuelleProps) {
       }
       const vorher = haupt.peek();
       const wechsel = () => {
+        // Die Überblendung ruft verzögert auf. Ist inzwischen eine andere Seite gewählt, nichts mehr tun;
+        // sonst überschriebe die alte Seite die neue (Stabilitätstest 18.12.2026: Adresse „Start“, Seite „Einträge“).
+        if (!aktuell) return;
         blatt.value = null;
         haupt.value = neu;
         merkeHauptseite(neu.pfad);
