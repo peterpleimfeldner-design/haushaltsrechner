@@ -235,7 +235,7 @@ describe('Vorführ-Quelle', () => {
     expect(!einFalsch.ok && einFalsch.code).toBe('UNGUELTIG');
 
     const bu = await q.fuehreAus('budget_speichern', { op_id: testUuid(), budgets: [{ kategorie_id: '*', ab_monat: '2026-12', monat_cent: 120000 }] });
-    expect(bu.ok && bu.daten.budgets).toHaveLength(1);
+    expect(bu.ok && bu.daten.budgets).toContainEqual(expect.objectContaining({ kategorie_id: '*', ab_monat: '2026-12', monat_cent: 120000 }));
     const buFalsch = await q.fuehreAus('budget_speichern', { op_id: testUuid(), budgets: [{ kategorie_id: 'gibt-es-nicht', ab_monat: '2026-12', monat_cent: 1 }] });
     expect(!buFalsch.ok && buFalsch.code).toBe('UNGUELTIG');
 

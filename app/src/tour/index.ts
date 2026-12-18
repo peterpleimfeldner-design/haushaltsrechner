@@ -243,6 +243,24 @@ export async function probiereAus(): Promise<void> {
   wechsle('/');
 }
 
+/**
+ * Ende der Tour mit „Weiter umsehen“: Die Tour hört auf, die Beispieldaten bleiben (freie Vorführung).
+ * „Beenden“ im Band (`beende`) führt später zu den eigenen Daten zurück.
+ */
+export async function bleibeBeiBeispieldaten(): Promise<void> {
+  if (!laeuft.value) return;
+  wechselNr++;
+  laeuft.value = false;
+  bereit.value = false;
+  fragtBeenden.value = false;
+  ziel.value = null;
+  abbau?.();
+  laufenderWechsel = Promise.resolve();
+  merkeGesehen();
+  freieVorfuehrung.value = true;
+  wechsle('/');
+}
+
 /** Beendet die Tour und die Vorführung; die eigenen Daten kommen zurück. Das gewählte Aussehen bleibt. */
 export async function beende(): Promise<void> {
   const warTour = laeuft.value;

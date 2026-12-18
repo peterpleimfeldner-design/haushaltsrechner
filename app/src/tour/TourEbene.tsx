@@ -9,7 +9,7 @@ import { Scheinwerfer } from '../ui/Scheinwerfer';
 import { Sprechblase, type Rechteck } from '../ui/Sprechblase';
 import { fokussierbare } from '../ui/tastatur';
 import { SCHRITTE } from './schritte';
-import { aktuellerSchritt, beende, bereit, fragtBeenden, freieVorfuehrung, laeuft, nichtBeenden, schrittNr, schrittText, weiter, zurueck, ziel } from './index';
+import { aktuellerSchritt, beende, bleibeBeiBeispieldaten, bereit, fragtBeenden, freieVorfuehrung, laeuft, nichtBeenden, schrittNr, schrittText, weiter, zurueck, ziel } from './index';
 import './tour.css';
 
 export const BAND_TEXT = 'Vorführung mit erfundenen Daten. Eure echten Einträge bleiben unberührt.';
@@ -71,7 +71,12 @@ export function TourEbene() {
         { text: 'Tour beenden', onClick: () => void beende() },
         { text: 'Weitermachen', onClick: nichtBeenden },
       ]
-    : [{ text: schritt.knopf ?? 'Weiter', onClick: () => void weiter() }, ...(nr > 0 ? [{ text: 'Zurück', onClick: () => void zurueck() }] : [])];
+    : nr === gesamt - 1
+      ? [
+          { text: 'Weiter umsehen', onClick: () => void bleibeBeiBeispieldaten() },
+          { text: schritt.knopf ?? 'Eigene Daten', onClick: () => void weiter() },
+        ]
+      : [{ text: schritt.knopf ?? 'Weiter', onClick: () => void weiter() }, ...(nr > 0 ? [{ text: 'Zurück', onClick: () => void zurueck() }] : [])];
 
   return (
     <div class="tour-ebene" data-laeuft={tour ? 'ja' : 'nein'}>

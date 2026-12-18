@@ -10,7 +10,7 @@ import { Huelle } from '../../src/huelle';
 import { setzeVerkleinerer } from '../../src/seiten/erfassen/beleg';
 import { ANKER_BILDSCHIRM } from '../../src/tour/anker';
 import { einstellungenBuehne } from '../../src/tour/buehne';
-import { beende, bereit, laeuft, SCHRITTE, schrittNr, starte, tourBereit, ziel } from '../../src/tour/index';
+import { beende, bereit, freieVorfuehrung, laeuft, SCHRITTE, schrittNr, starte, tourBereit, ziel } from '../../src/tour/index';
 import { erzeugeVorfuehrQuelle } from '../../src/vorfuehrung/index';
 import { geheZu, starteRouter } from '../../src/router';
 import { neueId } from '../../src/zustand/aktionen';
@@ -97,4 +97,24 @@ describe('TU15/TU3 Tour an den echten Bildschirmen', () => {
     await waitFor(() => expect(z.quellenArt.value).toBe('echt'));
     expect(z.eintraege.value.map((e) => e.id).sort()).toEqual(vorher);
   }, 60_000);
+
+  it('Ende der Tour: „Weiter umsehen“ behält die Beispieldaten, „Beenden“ bringt die eigenen zurück', async () => {
+    const vorher = z.eintraege.value.map((e) => e.id).sort();
+    render(<Huelle erweiterungen={[]} />);
+    await waitFor(() => expect(document.querySelector('[data-tour="saldo"]')).not.toBeNull(), { timeout: 10_000 });
+    await starte('hilfe');
+    await warteAufSchritt(SCHRITTE.length - 1);
+    const knoepfe = [...document.querySelectorAll<HTMLButtonElement>('.tour-blase button')].map((k) => (k.textContent ?? '').trim());
+    expect(knoepfe).toEqual(expect.arrayContaining(['Weiter umsehen', 'Eigene Daten']));
+    [...document.querySelectorAll<HTMLButtonElement>('.tour-blase button')].find((k) => k.textContent?.trim() === 'Weiter umsehen')!.click();
+    await waitFor(() => expect(freieVorfuehrung.value).toBe(true));
+    expect(laeuft.value).toBe(false);
+    expect(z.quellenArt.value).toBe('vorfuehrung');
+    expect(z.budgets.value.length).toBeGreaterThan(0);
+    expect(z.gemeinsameEinstellungen.value.funktion_budget).toBe('an');
+    await beende();
+    await waitFor(() => expect(z.quellenArt.value).toBe('echt'));
+    expect(freieVorfuehrung.value).toBe(false);
+    expect(z.eintraege.value.map((e) => e.id).sort()).toEqual(vorher);
+  }, 30_000);
 });

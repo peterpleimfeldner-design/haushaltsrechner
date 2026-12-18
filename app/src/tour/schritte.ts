@@ -262,9 +262,9 @@ export const SCHRITTE: readonly Schritt[] = [
     anker: ANKER.hilfe,
     titel: 'Fertig',
     text: () =>
-      'Die Vorführung ist vorbei. Über das Fragezeichen findest du diese Tour und die Hilfe jederzeit wieder. Jetzt siehst du wieder eure eigenen Daten.',
+      'Die Tour ist vorbei. Mit „Weiter umsehen“ bleiben die Beispieldaten, und du probierst alles in Ruhe aus. „Beenden“ im Band oben bringt dich zu euren Daten. Tour und Beispieldaten findest du jederzeit unter dem Fragezeichen.',
     handgriff: 'weiter',
-    knopf: 'Loslegen',
+    knopf: 'Eigene Daten',
   },
 ];
 

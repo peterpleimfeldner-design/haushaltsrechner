@@ -25,6 +25,8 @@ export const TEXT = {
   zusatzSatz: 'Budget, Anlässe, Rückblick und mehr',
   hilfe: 'Hilfe',
   hilfeSatz: 'Tour, Hilfethemen, Tipps',
+  beispieldaten: 'Beispieldaten ansehen',
+  beispieldatenSatz: 'Alles mit erfundenen Daten ausprobieren. Eure Einträge bleiben unberührt.',
   ueber: 'Über die App',
   abmelden: 'Abmelden',
   ueberallAbmelden: 'Auf allen Geräten abmelden',

@@ -11,6 +11,7 @@ import type { Erweiterung } from '../../erweiterungen/index';
 import { aktiveErweiterungen, erweiterungen as alleErweiterungen } from '../../erweiterungen/index';
 import { Avatar } from '../../avatare/index';
 import { geheZu } from '../../router';
+import { probiereAus } from '../../tour/index';
 import { Blatt } from '../../ui/Blatt';
 import { Knopf } from '../../ui/Knopf';
 import { Symbol } from '../../ui/Symbol';
@@ -130,6 +131,20 @@ export function Uebersicht({ liste = alleErweiterungen }: { liste?: readonly Erw
         ))}
         <Zeile p={{ text: TEXT.zusatz, satz: TEXT.zusatzSatz, symbol: 'filter', pfad: '/mehr/zusatzfunktionen' }} />
         <Zeile p={{ text: TEXT.hilfe, satz: TEXT.hilfeSatz, symbol: 'hilfe', pfad: '/hilfe' }} />
+        {vorfuehrung ? null : (
+          <li>
+            <button type="button" class="mehr-zeile" onClick={() => void probiereAus()}>
+              <span class="mehr-symbol">
+                <Symbol name="funkeln" />
+              </span>
+              <span class="mehr-zeile-text">
+                <span class="mehr-zeile-titel">{TEXT.beispieldaten}</span>
+                <span class="nebentext">{TEXT.beispieldatenSatz}</span>
+              </span>
+              <Symbol name="vor" groesse={20} />
+            </button>
+          </li>
+        )}
         <Zeile p={{ text: TEXT.ueber, symbol: 'info', pfad: '/mehr/ueber' }} />
       </ul>
 

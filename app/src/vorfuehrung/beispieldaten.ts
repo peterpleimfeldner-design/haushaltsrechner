@@ -317,6 +317,16 @@ export function beispielBestand(heute: Datum, opt: BeispielOptionen): Bestand {
     { id: 'f-pluxee-jahr', name: 'Mit Pluxee bezahlt, dieses Jahr', definition: filterDefinition({ zahlungsarten: ['pluxee'] }), ansicht: 'liste' },
   ].map((f, i) => ({ ...f, reihenfolge: i + 1, geloescht: false, geaendert_von: 'A', geaendert_am: stammZeit, rev }));
 
+  // Budgets aus den Beispieldaten: etwas über dem Monatsschnitt, auf 50 € gerundet (zeigt Balken und Hinweise).
+  const monate = [...new Set(eintraege.map((e) => e.datum.slice(0, 7)))].sort();
+  const schnitt = (nur?: string) =>
+    eintraege.filter((e) => !nur || e.kategorie_id === nur).reduce((s, e) => s + e.betrag_cent, 0) / Math.max(1, monate.length);
+  const aufrunden = (cent: number) => Math.max(5000, Math.ceil((cent * 1.15) / 5000) * 5000);
+  const budgets = [
+    { kategorie_id: '*', monat_cent: aufrunden(schnitt()) },
+    { kategorie_id: 'lebensmittel', monat_cent: aufrunden(schnitt('lebensmittel')) },
+  ].map((b) => ({ ...b, ab_monat: monate[0]!, geaendert_von: 'A' as const, geaendert_am: stammZeit, rev }));
+
   return {
     eintraege,
     kategorien: START_KATEGORIEN.map((k, i) => ({ ...k, reihenfolge: i + 1, aktiv: true, geaendert_am: stammZeit, rev })),
@@ -328,8 +338,9 @@ export function beispielBestand(heute: Datum, opt: BeispielOptionen): Bestand {
       { person: 'B', geprueft_bis: bis, geaendert_von: 'B', geaendert_am: abrechnung.abgeschlossen_am, rev },
     ],
     wiederkehrend: [vorlage],
-    einstellungen: { ...EINSTELLUNGEN_STANDARD },
-    budgets: [],
+    // In der Vorführung ist alles eingeschaltet, damit man jede Funktion ansehen kann.
+    einstellungen: { ...EINSTELLUNGEN_STANDARD, funktion_budget: 'an', richtwerte: 'an' },
+    budgets,
     anlaesse: [anlass],
     abzeichen: [],
     wuensche: [],

@@ -31,6 +31,8 @@ afterEach(async () => {
 describe('E35 Budget', () => {
   it('einschalten, setzen, Eintrag über 80 %, Hinweis einmal, aus- und wieder einschalten', async () => {
     await z.setzeAktiveQuelle(erzeugeVorfuehrQuelle({ jetzt: () => JETZT, lesezeit_ms: 0 }));
+    // Die Vorführung zeigt Budget von Anfang an (18.12.2026); für diesen Ablauf erst ausschalten.
+    expect((await speichereEinstellungen({ funktion_budget: 'aus' })).ok).toBe(true);
     expect(aktiv().map((e) => e.id)).not.toContain('budget');
 
     expect((await speichereEinstellungen({ funktion_budget: 'an' })).ok).toBe(true);
