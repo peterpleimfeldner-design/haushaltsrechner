@@ -8,6 +8,7 @@ import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
 import type { FeldFehler } from '@haushalt/shared/api';
 import { istGueltigesDatum, plusTage } from '@haushalt/shared/datum';
 import { findeDuplikate } from '@haushalt/shared/duplikat';
+import { notizMitVermerk, trenneHaendler } from '@haushalt/shared/haendlername';
 import { eingabeAusBetrag, tippeBetrag, zeigeBetrag } from '@haushalt/shared/geld';
 import type { Eintrag } from '@haushalt/shared/typen';
 import { haeufigeKategorien, haeufigeZahlungsarten, vorbelegungFuerKategorie } from '@haushalt/shared/vorbelegung';
@@ -212,6 +213,10 @@ export function EintragFormular(props: EintragFormularProps) {
   useEffect(() => () => {
     if (fertigUhr.current) clearTimeout(fertigUhr.current);
   }, []);
+  /** Händler beim Verlassen in Händler und Notiz geteilt („Amazon Ernst“ → „Amazon“ + „Ernst“); `vorher` für „Rückgängig“. */
+  const [trennung, setzeTrennung] = useState<{ haendler: string; notiz: string; vermerk: string } | null>(null);
+  /** Nach „Rückgängig“ bleibt der Händler, wie er getippt wurde. */
+  const trennungAus = useRef(false);
   const kategorieGemeldet = useRef(false);
   const vorlagenGemeldet = useRef(false);
 
@@ -367,6 +372,26 @@ export function EintragFormular(props: EintragFormularProps) {
     (document.activeElement as HTMLElement | null)?.blur?.();
   };
 
+  /** Formular mit getrenntem Händler, oder `null`, wenn nichts zu trennen ist. Nur beim Anlegen. */
+  const mitTrennung = (alt: Formular): Formular | null => {
+    if (!neu || gesperrt || trennungAus.current || !alt.haendler.trim()) return null;
+    const t = trenneHaendler(alt.haendler, z.eintraege.value, 0);
+    if (!t) return null;
+    let n = fasseAn({ ...alt, haendler: t.haendler, notiz: notizMitVermerk(t.notiz, alt.notiz) }, 'haendler', 'notiz');
+    // Mit dem richtigen Händler greift auch seine Gewohnheit (Kategorie, Teilung, Zahlungsart), soweit nicht schon gewählt.
+    n = wendeVorbelegungAn(n, vorbelegungFuerHaendler(z.eintraege.value, t.haendler, h, z.stamm.value));
+    return n;
+  };
+  const trenneJetzt = () => {
+    const alt = aktuell.current;
+    const n = mitTrennung(alt);
+    if (!n) return alt;
+    aendere(n);
+    setzeTrennung({ haendler: alt.haendler, notiz: alt.notiz, vermerk: n.notiz });
+    fuelle(n, alt);
+    return n;
+  };
+
   const fokussiere = (feld: 'haendler' | 'notiz' | 'anlass') => {
     setzeFokus(feld);
     setzeBlockSichtbar(false);
@@ -411,7 +436,8 @@ export function EintragFormular(props: EintragFormularProps) {
   };
 
   const speichere = async (mitDuplikatPruefung: boolean, naechster: boolean) => {
-    const jetzt = aktuell.current;
+    // Wer direkt aus dem Händlerfeld auf „Speichern“ tippt: auch dann Händler und Vermerk trennen.
+    const jetzt = knopf === 'normal' ? trenneJetzt() : aktuell.current;
     if (!kannSpeichern(jetzt) || knopf !== 'normal') return;
     if (neu && mitDuplikatPruefung && !jetzt.kein_duplikat) {
       const treffer = findeDuplikate({ id: jetzt.id, datum: jetzt.datum, betrag_cent: betragCent(jetzt) }, z.eintraege.value);
@@ -540,12 +566,34 @@ export function EintragFormular(props: EintragFormularProps) {
         value={f.haendler}
         data-tour={ANKER.haendler}
         onFocus={() => fokussiere('haendler')}
-        onBlur={() => setzeFokus((x) => (x === 'haendler' ? null : x))}
-        onInput={(e) => aendere(fasseAn({ ...aktuell.current, haendler: e.currentTarget.value }, 'haendler'))}
+        onBlur={() => {
+          setzeFokus((x) => (x === 'haendler' ? null : x));
+          trenneJetzt();
+        }}
+        onInput={(e) => {
+          if (trennung) setzeTrennung(null);
+          aendere(fasseAn({ ...aktuell.current, haendler: e.currentTarget.value }, 'haendler'));
+        }}
         onKeyDown={(e) => {
           if (e.key === 'Enter') (e.currentTarget as HTMLInputElement).blur();
         }}
       />
+      {trennung && f.haendler !== trennung.haendler ? (
+        <p class="nebentext erfassen-trennung" role="status">
+          <span>„{trennung.vermerk}“ steht jetzt in der Notiz.</span>
+          <button
+            type="button"
+            class="erfassen-trennung-zurueck"
+            onClick={() => {
+              trennungAus.current = true;
+              aendere(fasseAn({ ...aktuell.current, haendler: trennung.haendler, notiz: trennung.notiz }, 'haendler', 'notiz'));
+              setzeTrennung(null);
+            }}
+          >
+            Rückgängig
+          </button>
+        </p>
+      ) : null}
       <BittePruefen f={f} feld="haendler" />
       {fehler['haendler'] ? <p class="feld-fehler" role="alert">{fehler['haendler']}</p> : null}
     </div>

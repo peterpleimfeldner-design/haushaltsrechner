@@ -8,6 +8,8 @@
  */
 import { signal } from '@preact/signals';
 import { h } from 'preact';
+import { plusTage } from '@haushalt/shared/datum';
+import type { Eintrag } from '@haushalt/shared/typen';
 import type { AnsichtProps, Erweiterung } from '../index';
 
 type KarteModul = typeof import('./karte');
@@ -36,8 +38,27 @@ export function ladeVergleich(): Promise<VergleichModul> {
   return vergleichLaedt;
 }
 
+/**
+ * So viele Tage Einträge braucht es, bevor Sparhinweise und Vergleich erscheinen (Peter, 18.12.2026: „in den ersten
+ * zwei, drei Monaten nicht, auf zehn Eingaben sagt das noch nichts aus“).
+ */
+export const SPAR_MINDESTENS_TAGE = 90;
+
+/** Ab diesem Tag gibt es genug Daten; `null` ohne Einträge. */
+export function sparpotenzialAb(eintraege: readonly Eintrag[]): string | null {
+  let erster: string | null = null;
+  for (const e of eintraege) if (!e.geloescht && (erster === null || e.datum < erster)) erster = e.datum;
+  return erster === null ? null : plusTage(erster, SPAR_MINDESTENS_TAGE);
+}
+
+function genugDaten(p: AnsichtProps): boolean {
+  const ab = sparpotenzialAb(p.bestand.eintraege);
+  return ab !== null && p.heute >= ab;
+}
+
 /** Hülle der Karte: zeigt nichts, bis ihr Bündelteil da ist. */
 function SparKarteHuelle(p: AnsichtProps) {
+  if (!genugDaten(p)) return null;
   const m = karteModul.value;
   if (!m) {
     void ladeKarte();
@@ -48,6 +69,17 @@ function SparKarteHuelle(p: AnsichtProps) {
 
 /** Hülle der Ansicht „Vergleich“. */
 function VergleichHuelle(p: AnsichtProps) {
+  if (!genugDaten(p)) {
+    const ab = sparpotenzialAb(p.bestand.eintraege);
+    const tag = ab ? `${Number(ab.slice(8, 10))}.${Number(ab.slice(5, 7))}.${ab.slice(0, 4)}` : null;
+    return h(
+      'p',
+      { class: 'nebentext', role: 'status' },
+      tag
+        ? `Der Vergleich braucht Einträge aus etwa drei Monaten. Ab ${tag} sagt er etwas aus.`
+        : 'Der Vergleich braucht Einträge aus etwa drei Monaten.',
+    );
+  }
   const m = vergleichModul.value;
   if (!m) {
     void ladeVergleich();

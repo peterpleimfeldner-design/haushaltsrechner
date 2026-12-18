@@ -156,3 +156,48 @@
 .start-kopf a.symbolknopf {
   color: var(--tinte);
 }
+
+/* Händler aufräumen */
+.aufraeumen-liste {
+  margin: var(--abstand-3) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.aufraeumen-zeile {
+  display: flex;
+  gap: var(--abstand-3);
+  align-items: flex-start;
+  padding: var(--abstand-3) 0;
+  border-bottom: 1px solid var(--linie);
+  cursor: pointer;
+}
+
+.aufraeumen-zeile input {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  margin: 2px 0 0;
+}
+
+.aufraeumen-text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--abstand-1);
+  min-width: 0;
+}
+
+.aufraeumen-alt {
+  color: var(--tinte-2);
+  font-size: var(--schrift-klein);
+  text-decoration: line-through;
+}
+
+.aufraeumen-knoepfe {
+  display: flex;
+  gap: var(--abstand-2);
+}
+
+.aufraeumen-knoepfe .knopf[data-art='haupt'] {
+  flex: 1;
+}

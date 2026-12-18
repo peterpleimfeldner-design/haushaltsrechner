@@ -162,6 +162,26 @@
   margin: 0;
 }
 
+.erfassen-trennung {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--abstand-1) var(--abstand-2);
+  margin: var(--abstand-1) 0 0;
+}
+
+.erfassen-trennung-zurueck {
+  min-height: 32px;
+  padding: 0 var(--abstand-2);
+  border: 0;
+  background: transparent;
+  color: var(--a-text);
+  font: inherit;
+  font-weight: 700;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
 .erfassen-mehr {
   display: flex;
   align-items: center;

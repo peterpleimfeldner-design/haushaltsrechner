@@ -6,7 +6,7 @@
  * Bedarf, auch die der Zusatzfunktionen) und „Zuletzt“ mit den fünf zuletzt erfassten Einträgen.
  */
 import { zeigeBetrag } from '@haushalt/shared/geld';
-import { useRef } from 'preact/hooks';
+import { useRef, useState } from 'preact/hooks';
 import { Avatar } from '../../avatare/index';
 import { aktiveErweiterungen, erweiterungen } from '../../erweiterungen/index';
 import { geheZu, hashFuer, type SeitenProps } from '../../router';
@@ -25,6 +25,7 @@ import { eintraege, gemeinsameEinstellungen, geladen, gleicheAb, entferneHinweis
 import { warteStand, zeilenDaten, zuletztErfasst } from '../eintraege/liste';
 import { bestandAusZustand, heute, useGeraeteEinstellungen } from '../eintraege/umfeld';
 import { hinweisZeilen, type HinweisZeile } from './hinweise';
+import { AufraeumBlatt, offeneVorschlaege } from './aufraeumen';
 import { oeffneHilfe } from '../hilfe/blatt';
 import './start.css';
 
@@ -144,6 +145,9 @@ function Zuletzt() {
 
 export default function StartSeite(_props: SeitenProps) {
   const geraet = useGeraeteEinstellungen();
+  const [aufraeumenOffen, setzeAufraeumenOffen] = useState(false);
+  // Beim Öffnen des Blatts festhalten, damit die Liste beim Speichern nicht unter dem Finger schrumpft.
+  const [aufraeumListe, setzeAufraeumListe] = useState<ReturnType<typeof offeneVorschlaege>>([]);
 
   if (!geladen.value) {
     return (
@@ -165,6 +169,19 @@ export default function StartSeite(_props: SeitenProps) {
     karten: karten.length > 0 ? karten.map((k) => k(bestandAusZustand(), heute())) : [],
     entferneHinweis,
   });
+  const aufraeumen = offeneVorschlaege();
+  if (aufraeumen.length > 0) {
+    zeilen.unshift({
+      id: 'aufraeumen',
+      art: 'aufraeumen',
+      symbol: 'funkeln',
+      text: aufraeumen.length === 1 ? 'Händler aufräumen: 1 Eintrag' : `Händler aufräumen: ${aufraeumen.length} Einträge`,
+      onClick: () => {
+        setzeAufraeumListe(aufraeumen);
+        setzeAufraeumenOffen(true);
+      },
+    });
+  }
 
   return (
     <section class="seite start">
@@ -196,6 +213,7 @@ export default function StartSeite(_props: SeitenProps) {
           <Zuletzt />
         </>
       )}
+      <AufraeumBlatt offen={aufraeumenOffen} vorschlaege={aufraeumListe} onSchliessen={() => setzeAufraeumenOffen(false)} />
     </section>
   );
 }

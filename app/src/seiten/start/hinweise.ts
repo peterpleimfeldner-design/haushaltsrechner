@@ -10,7 +10,7 @@ import type { Hinweis } from '../../zustand/index';
 
 export interface HinweisZeile {
   id: string;
-  art: 'doppelt' | 'wiederkehrend' | 'nicht_gesendet' | 'zusatz';
+  art: 'doppelt' | 'wiederkehrend' | 'nicht_gesendet' | 'zusatz' | 'aufraeumen';
   symbol: string;
   text: string;
   /** Ziel als Hash, z. B. `#/eintrag/abc`. */

@@ -12,7 +12,7 @@ import { entferneRueckmeldung } from '../../../src/seiten/erfassen/rueckmeldung'
 import { neuOeffnen } from '../../../src/router';
 import { Navigation } from '../../../src/ui/Navigation';
 import * as z from '../../../src/zustand/index';
-import { HEUTE, testQuelle, type TestQuelle } from './hilfen';
+import { HEUTE, eintrag, testQuelle, type TestQuelle } from './hilfen';
 
 let q: TestQuelle;
 
@@ -164,5 +164,50 @@ describe('„+“ bei gleicher Adresse', () => {
     location.hash = '#/';
     fireEvent.click(screen.getByRole('link', { name: 'Neuer Eintrag' }));
     expect(neuOeffnen.value).toBe(vorher + 1);
+  });
+});
+
+describe('Händler und Vermerk', () => {
+  async function starteMit() {
+    q = testQuelle([eintrag({ datum: '2026-12-10', betrag_cent: 1500, haendler: 'Amazon', kategorie_id: 'haushalt' })]);
+    await z.setzeAktiveQuelle(q);
+    location.hash = '#/erfassen';
+    render(<ErfassenSeite params={{}} />);
+    await screen.findByRole('dialog', { name: 'Neuer Eintrag' });
+  }
+  const haendler = () => screen.getByRole('textbox', { name: 'Händler' }) as HTMLInputElement;
+
+  it('„Amazon Ernst“ wird beim Verlassen zu Händler „Amazon“ und Notiz „Ernst“', async () => {
+    await starteMit();
+    fireEvent.focus(haendler());
+    fireEvent.input(haendler(), { target: { value: 'Amazon Ernst' } });
+    fireEvent.blur(haendler());
+    await waitFor(() => expect(haendler().value).toBe('Amazon'));
+    expect(screen.getByText('„Ernst“ steht jetzt in der Notiz.')).toBeTruthy();
+    expect((screen.getByRole('textbox', { name: /Notiz/ }) as HTMLInputElement).value).toBe('Ernst');
+    // Gewohnheit des Händlers greift: Kategorie Haushalt
+    expect(within(screen.getByRole('group', { name: 'Kategorie' })).getByRole('button', { name: /^Haushalt/ }).getAttribute('aria-pressed')).toBe('true');
+  });
+
+  it('„Rückgängig“ stellt den getippten Händler wieder her und trennt nicht noch einmal', async () => {
+    await starteMit();
+    fireEvent.input(haendler(), { target: { value: 'Amazon Ernst' } });
+    fireEvent.blur(haendler());
+    await waitFor(() => expect(haendler().value).toBe('Amazon'));
+    fireEvent.click(knopf('Rückgängig'));
+    expect(haendler().value).toBe('Amazon Ernst');
+    fireEvent.blur(haendler());
+    expect(haendler().value).toBe('Amazon Ernst');
+  });
+
+  it('trennt auch beim direkten Speichern', async () => {
+    await starteMit();
+    fireEvent.input(haendler(), { target: { value: 'Amazon Baum' } });
+    fireEvent.click(screen.getByRole('textbox', { name: 'Betrag' }));
+    tippe('9');
+    fireEvent.click(kategorie('Haushalt'));
+    fireEvent.click(knopf('Speichern'));
+    await waitFor(() => expect(gespeichert()).toHaveLength(1));
+    expect(gespeichert()[0].eintrag).toMatchObject({ haendler: 'Amazon', notiz: 'Baum' });
   });
 });
