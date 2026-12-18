@@ -19,6 +19,7 @@ import type { Erweiterung } from './erweiterungen/index';
 import { konfig } from './konfig';
 import { Baender } from './pwa/Baender';
 import { aktuellerPfad, alleRouten, geheZu, passe, starteRouter, type Komponente, type Route } from './router';
+import { ladeSeiteSicher } from './seitenladen';
 import { HilfeBlatt } from './seiten/hilfe/blatt';
 import { TippEbene } from './tipps/TippEbene';
 import { freieVorfuehrung, laeuft as tourLaeuft } from './tour/index';
@@ -94,7 +95,7 @@ export function Huelle({ erweiterungen }: HuelleProps) {
     }
     let aktuell = true;
     const istBlatt = !!t.route.blatt;
-    void t.route.seite().then(async (Seite) => {
+    void ladeSeiteSicher(t.route.seite).then(async (Seite) => {
       if (!aktuell) return;
       const neu: Gezeigt = { pfad, Seite, params: t.params, route: t.route };
       if (istBlatt) {
@@ -102,7 +103,7 @@ export function Huelle({ erweiterungen }: HuelleProps) {
         if (!haupt.peek()) {
           const start = passe('/', routen.peek());
           if (start) {
-            const S = await start.route.seite();
+            const S = await ladeSeiteSicher(start.route.seite);
             if (!aktuell) return;
             if (!haupt.peek()) haupt.value = { pfad: '/', Seite: S, params: {}, route: start.route };
           }

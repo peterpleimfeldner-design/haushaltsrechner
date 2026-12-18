@@ -11,7 +11,7 @@ import { ANSICHTEN } from '../../../../src/seiten/auswertung/ansichten';
 import { Haendler } from '../../../../src/seiten/auswertung/ansichten/Haendler';
 import { Kategorien } from '../../../../src/seiten/auswertung/ansichten/Kategorien';
 import { Liste } from '../../../../src/seiten/auswertung/ansichten/Liste';
-import { Ueberblick } from '../../../../src/seiten/auswertung/ansichten/Ueberblick';
+import { Ueberblick, unterschiedSatz } from '../../../../src/seiten/auswertung/ansichten/Ueberblick';
 import { Verlauf } from '../../../../src/seiten/auswertung/ansichten/Verlauf';
 import { EINTRAEGE, ERWARTET, b, d, kategorieName, langname, props, testFilter, text, zahlungsartName, zeilen, type Kuerzel } from './hilfen';
 
@@ -99,10 +99,17 @@ describe.each(BEIDE)('Überblick %s', (k) => {
     render(<Ueberblick {...props(testFilter(k))} />);
     expect(screen.getAllByRole('img', { name: `Max ${b(soll.nachPerson.bezahlt.a)}, Anna ${b(soll.nachPerson.bezahlt.b)}` })).toHaveLength(1);
     expect(screen.getAllByRole('img', { name: `Max ${b(soll.nachPerson.getragen.a)}, Anna ${b(soll.nachPerson.getragen.b)}` })).toHaveLength(1);
-    expect(zeilen(alsTabelle('Wer hat bezahlt, wer trägt es'))).toEqual([
+    expect(zeilen(alsTabelle('Bezahlt und Anteil'))).toEqual([
       ['Max', b(soll.nachPerson.bezahlt.a), b(soll.nachPerson.getragen.a)],
       ['Anna', b(soll.nachPerson.bezahlt.b), b(soll.nachPerson.getragen.b)],
     ]);
+  });
+
+  it('Satz zum Unterschied zwischen bezahlt und Anteil', () => {
+    const n = { A: 'Max', B: 'Anna' };
+    expect(unterschiedSatz(0, n)).toMatch(/^Beide haben genau ihren Anteil bezahlt/);
+    expect(unterschiedSatz(1250, n)).toMatch(/^Max hat 12,50\s€ mehr bezahlt, als der eigene Anteil ausmacht\. So viel bekommt Max für diese Einträge von Anna zurück/);
+    expect(unterschiedSatz(-1250, n)).toMatch(/^Anna hat 12,50\s€ mehr bezahlt/);
   });
 
   it('Bezahlt mit = rangliste.zahlungsart; Antippen setzt den Filter', () => {

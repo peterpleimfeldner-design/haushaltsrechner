@@ -29,6 +29,17 @@ export function monatsFilter(p: Pick<AnsichtProps, 'eintraege' | 'filter' | 'heu
   return { filter: { ...p.filter, zeitraum: { art: 'bereich', von, bis } }, gewaehlt: z.von.slice(0, 7) };
 }
 
+/**
+ * Erklärt den Unterschied zwischen „bezahlt“ und „Anteil“ in einem Satz.
+ * `diff_a` = was A mehr bezahlt hat, als A's Anteil ausmacht (negativ: weniger).
+ */
+export function unterschiedSatz(diff_a: number, namen: { A: string; B: string }): string {
+  if (diff_a === 0) return 'Beide haben genau ihren Anteil bezahlt. Hier gibt es nichts auszugleichen.';
+  const mehr = diff_a > 0 ? namen.A : namen.B;
+  const weniger = diff_a > 0 ? namen.B : namen.A;
+  return `${mehr} hat ${zeigeBetrag(Math.abs(diff_a))} mehr bezahlt, als der eigene Anteil ausmacht. So viel bekommt ${mehr} für diese Einträge von ${weniger} zurück, sofern sie noch nicht abgerechnet sind.`;
+}
+
 export function Ueberblick(p: AnsichtProps) {
   const { eintraege, filter, heute, bestand } = p;
   const daten = useMemo(() => {
@@ -73,27 +84,28 @@ export function Ueberblick(p: AnsichtProps) {
       </Abschnitt>
       <Abschnitt>
         <DiagrammRahmen
-          titel="Wer hat bezahlt, wer trägt es"
+          titel="Bezahlt und Anteil"
           grafik={
             <div class="ansicht-teilungen">
               <div>
-                <h3 class="ansicht-untertitel">Wer hat bezahlt</h3>
+                <h3 class="ansicht-untertitel">An der Kasse bezahlt</h3>
                 <Teilungsbalken a_cent={bezahlt.a} b_cent={bezahlt.b} namen={namen} groesse="gross" />
               </div>
               <div>
-                <h3 class="ansicht-untertitel">Wer trägt es</h3>
+                <h3 class="ansicht-untertitel">Anteil nach Aufteilung</h3>
                 <Teilungsbalken a_cent={getragen.a} b_cent={getragen.b} namen={namen} groesse="gross" />
               </div>
+              <p class="nebentext" data-teil="unterschied">{unterschiedSatz(bezahlt.a - getragen.a, namen)}</p>
             </div>
           }
           tabelle={
             <table class="tabelle">
-              <caption>Wer hat bezahlt, wer trägt es</caption>
+              <caption>Bezahlt und Anteil</caption>
               <thead>
                 <tr>
                   <th scope="col">Person</th>
                   <th scope="col">Bezahlt</th>
-                  <th scope="col">Trägt</th>
+                  <th scope="col">Anteil</th>
                 </tr>
               </thead>
               <tbody>
