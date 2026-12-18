@@ -118,48 +118,48 @@
   }
 }
 
-.erfassen-zeile {
-  display: grid;
-  /* Datum so breit wie sein Text („Heute, 18.12.“ auf einer Zeile), der Händler nimmt den Rest. */
-  grid-template-columns: auto minmax(0, 1fr);
-  gap: var(--abstand-2);
-  align-items: start;
-}
-
-@media (max-width: 340px) {
-  .erfassen-zeile {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
-
-.erfassen-datum-knopf {
-  display: flex;
-  align-items: center;
-  gap: var(--abstand-2);
-  width: 100%;
-  min-height: var(--treffer);
-  text-align: left;
-  cursor: pointer;
-}
-
-.erfassen-datum-knopf span {
-  flex: 1;
-  min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  font-variant-numeric: tabular-nums;
-}
-
 .erfassen-haendler .feld-eingabe {
   width: 100%;
   min-height: var(--treffer);
 }
 
-.erfassen-datumwahl {
+/* Datum: Heute, Gestern, Vorgestern und „Tag wählen“ in einer Reihe; ein Tipp genügt. */
+.erfassen-datum {
   display: flex;
   flex-direction: column;
-  gap: var(--abstand-3);
+  gap: var(--abstand-1);
+}
+
+.erfassen-kalender {
+  cursor: pointer;
+  font-variant-numeric: tabular-nums;
+}
+
+.erfassen-kalender[data-gewaehlt='ja'] {
+  background: var(--tinte);
+  border-color: var(--tinte);
+  color: var(--flaeche);
+  font-weight: 700;
+}
+
+/* Das echte Datumsfeld liegt unsichtbar über der Pille und öffnet die Datumswahl des Handys. */
+.erfassen-kalender input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.erfassen-kalender:focus-within {
+  outline: 2px solid var(--tinte);
+  outline-offset: 2px;
+}
+
+.erfassen-datum-hinweis {
+  margin: 0;
 }
 
 .erfassen-mehr {
@@ -178,6 +178,17 @@
 
 .erfassen-mehr[aria-expanded='true'] .symbol {
   transform: rotate(180deg);
+}
+
+.erfassen-mehr > span {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+}
+
+.erfassen-mehr-zusatz {
+  font-weight: 400;
 }
 
 .erfassen-mehr-inhalt {
@@ -209,6 +220,28 @@
   display: flex;
   flex-direction: column;
   gap: var(--abstand-3);
+}
+
+.erfassen-zuklappen {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--abstand-1);
+  align-self: center;
+  min-height: 32px;
+  margin: calc(-1 * var(--abstand-2)) 0 calc(-1 * var(--abstand-1));
+  padding: 0 var(--abstand-3);
+  border: 0;
+  background: transparent;
+  color: var(--tinte-2);
+  font: inherit;
+  font-size: var(--schrift-klein);
+  cursor: pointer;
+}
+
+.erfassen-warum {
+  margin: 0;
+  text-align: center;
 }
 
 .erfassen-knoepfe {

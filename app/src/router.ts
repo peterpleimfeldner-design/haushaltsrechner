@@ -159,6 +159,12 @@ export function pfadDavor(): string | undefined {
   return s && typeof s === 'object' && s.hr === pfadAusHash(location.hash) ? s.von : undefined;
 }
 
+/**
+ * Zählt, wie oft eine Seite neu geöffnet werden soll, deren Adresse schon gilt (Tipp auf „+“, während die Adresse
+ * noch auf „#/erfassen“ steht). Die Hülle baut die Blatt-Seite dann neu auf; ohne das geschah nichts.
+ */
+export const neuOeffnen = signal(0);
+
 /** Hört auf `hashchange`. Mehrfacher Aufruf schadet nicht. */
 export function starteRouter(): void {
   aktuellerPfad.value = pfadAusHash(location.hash);

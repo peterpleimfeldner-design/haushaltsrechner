@@ -102,6 +102,7 @@ export function fotoZuerst(): boolean {
  * Aufruf, nachdem das Blatt auf `offen = false` gesetzt wurde.
  */
 export function verlasseBlattSeite(ziel: string, eigen: string): void {
+  sichereAbgang(ziel, eigen);
   const blattEintrag = (history.state as { blatt?: number } | null)?.blatt !== undefined;
   if (!blattEintrag) {
     // Zurück-Taste: Der Verlaufseintrag des Blatts ist schon weg.
@@ -124,6 +125,23 @@ export function verlasseBlattSeite(ziel: string, eigen: string): void {
   };
   window.addEventListener('popstate', weiter);
   const uhr = setTimeout(weiter, 600);
+}
+
+/** So lange (ms) nach dem Schließen darf die Adresse noch auf dem Blatt stehen. */
+export const ABGANG_PRUEFEN_MS = 1000;
+
+/**
+ * Netz unter dem Verlauf: Steht die Adresse nach dem Schließen noch immer auf dem Blatt und ist kein Blatt offen,
+ * ging beim Zusammenspiel von `history.back()` und schnellen Tipps etwas verloren. Dann direkt zum Ziel.
+ * Sonst blieb die App auf „#/erfassen“ ohne Blatt stehen, und „+“ tat nichts mehr, weil die Adresse schon
+ * stimmte (Rückmeldung 18.12.2026: „bin nicht mehr zurückgekommen, App neu gestartet“).
+ */
+function sichereAbgang(ziel: string, eigen: string): void {
+  setTimeout(() => {
+    if (pfadAusHash(location.hash) !== eigen) return;
+    if (document.querySelector('.blatt-ebene')) return;
+    geheZu(ziel, {}, { ersetzen: true });
+  }, ABGANG_PRUEFEN_MS);
 }
 
 /** Zum Ziel: einen Schritt zurück, wenn es direkt davor liegt, sonst den Eintrag ersetzen. */

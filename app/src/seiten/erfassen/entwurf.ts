@@ -55,3 +55,38 @@ export function loescheEntwurf(): void {
     // nichts zu tun
   }
 }
+
+// ───── Letzter Tag beim Nachtragen ─────
+
+export const LETZTER_TAG_SCHLUESSEL = 'hr.erfassen.letzter_tag';
+/** So lange gilt der Tag des letzten Eintrags als „man trägt gerade nach“. */
+export const LETZTER_TAG_MS = 30 * 60 * 1000;
+
+/**
+ * Merkt den Tag eines eben gespeicherten Eintrags. Wer einen ganzen Monat nachträgt, gibt oft mehrere Belege
+ * vom selben Tag ein; der nächste „Neue Eintrag“ beginnt dann bei diesem Tag statt bei heute (Rückmeldung 18.12.2026).
+ */
+export function merkeLetztenTag(datum: string, heute: string): void {
+  if (quellenArt.value === 'vorfuehrung') return;
+  try {
+    if (datum === heute) sessionStorage.removeItem(LETZTER_TAG_SCHLUESSEL);
+    else sessionStorage.setItem(LETZTER_TAG_SCHLUESSEL, JSON.stringify({ datum, am: Date.now() }));
+  } catch {
+    // nur eine Hilfe
+  }
+}
+
+/** Tag des letzten Eintrags, wenn er vor heute liegt und vor höchstens 30 Minuten gespeichert wurde. */
+export function leseLetztenTag(heute: string, jetzt = Date.now()): string | null {
+  if (quellenArt.value === 'vorfuehrung') return null;
+  try {
+    const roh = sessionStorage.getItem(LETZTER_TAG_SCHLUESSEL);
+    if (!roh) return null;
+    const w = JSON.parse(roh) as { datum?: unknown; am?: unknown };
+    if (typeof w.datum !== 'string' || typeof w.am !== 'number') return null;
+    if (jetzt - w.am > LETZTER_TAG_MS || w.datum >= heute) return null;
+    return w.datum;
+  } catch {
+    return null;
+  }
+}

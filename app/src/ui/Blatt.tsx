@@ -154,6 +154,17 @@ export function Blatt({ offen, titel, onSchliessen, hoehe = 'inhalt', fuss, onHi
 
   if (!sichtbar && !offen) return null;
 
+  // Ein Textfeld im Blatt antippen öffnet die Tastatur des Handys; danach das Feld ins Bild holen, damit es nicht
+  // unter Tastatur oder festem Fuß liegt (Rückmeldung 18.12.2026: Notizfeld „gab es nicht“).
+  const zeigeFeld = (e: FocusEvent) => {
+    const ziel = e.target as HTMLElement | null;
+    if (!ziel || !(ziel instanceof HTMLInputElement || ziel instanceof HTMLTextAreaElement)) return;
+    if (ziel instanceof HTMLInputElement && ['date', 'file', 'checkbox', 'radio', 'button'].includes(ziel.type)) return;
+    setTimeout(() => {
+      if (document.activeElement === ziel && typeof ziel.scrollIntoView === 'function') ziel.scrollIntoView({ block: 'nearest' });
+    }, 300);
+  };
+
   const tasten = (e: KeyboardEvent) => {
     if (e.key === 'Escape') {
       e.preventDefault();
@@ -210,7 +221,9 @@ export function Blatt({ offen, titel, onSchliessen, hoehe = 'inhalt', fuss, onHi
           </h2>
           {onHilfe ? <HilfeKnopf onClick={onHilfe} /> : null}
         </div>
-        <div class="blatt-inhalt">{children}</div>
+        <div class="blatt-inhalt" onFocusIn={zeigeFeld}>
+          {children}
+        </div>
         {fuss ? <div class="blatt-fuss">{fuss}</div> : null}
       </div>
     </div>

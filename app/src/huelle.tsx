@@ -18,7 +18,7 @@ import { uebergang } from './bewegung/index';
 import type { Erweiterung } from './erweiterungen/index';
 import { konfig } from './konfig';
 import { Baender } from './pwa/Baender';
-import { aktuellerPfad, alleRouten, geheZu, passe, starteRouter, type Komponente, type Route } from './router';
+import { aktuellerPfad, alleRouten, geheZu, neuOeffnen, passe, starteRouter, type Komponente, type Route } from './router';
 import { ladeSeiteSicher } from './seitenladen';
 import { HilfeBlatt } from './seiten/hilfe/blatt';
 import { TippEbene } from './tipps/TippEbene';
@@ -170,7 +170,7 @@ export function Huelle({ erweiterungen }: HuelleProps) {
       <Baender ohneVorfuehrung={vorfuehrBand} />
       <main class="huelle-inhalt" id="inhalt">
         {H ? <H.Seite key={H.pfad} params={H.params} /> : null}
-        {B && B.pfad === pfad ? <B.Seite key={B.pfad} params={B.params} /> : null}
+        {B && B.pfad === pfad ? <B.Seite key={`${B.pfad}#${neuOeffnen.value}`} params={B.params} /> : null}
       </main>
       {nav ? <Navigation aktiv={hervorgehoben} /> : null}
       <Rueckmeldung />

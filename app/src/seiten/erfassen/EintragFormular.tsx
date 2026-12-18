@@ -89,7 +89,12 @@ export interface EintragFormularProps {
   oben?: ComponentChildren;
   /** Zusätzliches am Ende des Inhalts (z. B. „Erfasst von …“, „Löschen“). */
   unten?: ComponentChildren;
+  /** Satz unter dem Datum, solange das Startdatum unverändert ist (z. B. „Tag vom letzten Eintrag übernommen.“). */
+  datumHinweis?: string;
 }
+
+/** So lange (ms) darf Speichern dauern, bevor der Knopf wieder frei wird und ein Hinweis erscheint. */
+export const SPEICHERN_HOECHSTENS_MS = 15000;
 
 type BelegZustand = null | 'liest' | 'fehler' | 'zeit' | 'offline' | 'kein_beleg' | 'ausgefallen' | 'ohne_foto';
 
@@ -161,18 +166,24 @@ export function EintragFormular(props: EintragFormularProps) {
   const [f, setzeF] = useState<Formular>(start);
   const aktuell = useRef(f);
   aktuell.current = f;
-  const aendere = (neu: Formular | ((alt: Formular) => Formular)) =>
+  const [serverFehler, setzeServerFehler] = useState<{ text: string | null; felder: FeldFehler[] }>({ text: null, felder: [] });
+  // Jede Änderung nimmt die Meldung des letzten Speicherversuchs weg. Sonst blieben deren Feldfehler stehen und
+  // „Speichern“ wäre gesperrt, obwohl das Feld längst stimmt (Rückmeldung 18.12.2026: Knopf ließ sich nicht drücken).
+  const aendere = (neu: Formular | ((alt: Formular) => Formular)) => {
+    setzeServerFehler((alt) => (alt.text === null && alt.felder.length === 0 ? alt : { text: null, felder: [] }));
     setzeF((alt) => {
       const n = typeof neu === 'function' ? neu(alt) : neu;
       aktuell.current = n;
       return n;
     });
+  };
 
   // Beim Bearbeiten bleibt der Ziffernblock zu, bis der Betrag angetippt wird: Händler und Teilung sind sofort
   // sichtbar. Neu und Korrektur beginnen beim Betrag, dort steht der Block offen.
   const [blockSichtbar, setzeBlockSichtbar] = useState(art !== 'bearbeiten');
   const [fokus, setzeFokus] = useState<null | 'haendler' | 'notiz' | 'anlass'>(null);
-  const [datumOffen, setzeDatumOffen] = useState(false);
+  const mehrInhalt = useRef<HTMLDivElement>(null);
+  const mehrVonHand = useRef(false);
   const [mehrOffen, setzeMehrOffen] = useState(start.notiz !== '' || start.anlass !== '' || start.gutschrift);
   // „Mehr Angaben“ öffnet auch, wenn Anlass, Notiz oder Gutschrift erst später gefüllt werden (z. B. Anlass
   // aus der Vorbelegung im Zeitraum, Beleg, Vorschlag). Zugeklappt von Hand bleibt es, solange sich nichts ändert.
@@ -183,13 +194,19 @@ export function EintragFormular(props: EintragFormularProps) {
     mehrVorher.current = mehrWerte;
     if (f.anlass !== '' || f.notiz !== '' || f.gutschrift) setzeMehrOffen(true);
   }, [mehrWerte]);
+  // Von Hand aufgeklappt: Inhalt ins Bild holen, sonst liegt er unter dem festen Fuß und man sieht „nichts“.
+  useEffect(() => {
+    if (!mehrOffen || !mehrVonHand.current) return;
+    mehrVonHand.current = false;
+    const el = mehrInhalt.current;
+    if (el && typeof el.scrollIntoView === 'function') el.scrollIntoView({ block: 'nearest', behavior: bewegungErlaubt() ? 'smooth' : 'auto' });
+  }, [mehrOffen]);
   const [alleKategorien, setzeAlleKategorien] = useState(false);
   const [knopf, setzeKnopf] = useState<'normal' | 'laedt' | 'bestaetigt'>('normal');
   const [duplikat, setzeDuplikat] = useState<Eintrag | null>(null);
   const [verwerfen, setzeVerwerfen] = useState(false);
   const [beleg, setzeBeleg] = useState<BelegZustand>(null);
   const [vorschau, setzeVorschau] = useState<string | null>(null);
-  const [serverFehler, setzeServerFehler] = useState<{ text: string | null; felder: FeldFehler[] }>({ text: null, felder: [] });
   const fotoEingabe = useRef<HTMLInputElement>(null);
   const fertigUhr = useRef<ReturnType<typeof setTimeout> | null>(null);
   useEffect(() => () => {
@@ -315,6 +332,17 @@ export function EintragFormular(props: EintragFormularProps) {
   const hatFehler = Object.keys(fehler).length > 0;
   const darfSpeichern = kannSpeichern(f) && !hatFehler;
 
+  // Warum „Speichern“ gesperrt ist, steht direkt darüber: Der Fehler am Feld liegt oft unter dem Ziffernblock.
+  const hatBetrag = betragCent(f) !== 0;
+  const warumGesperrt =
+    darfSpeichern || knopf !== 'normal' || (!hatBetrag && !f.kategorie_id)
+      ? null
+      : !hatBetrag
+        ? 'Es fehlt noch der Betrag.'
+        : !f.kategorie_id
+          ? 'Bitte wähle noch eine Kategorie.'
+          : (Object.values(fehler)[0] ?? null);
+
   // ───── Handlungen ─────
   const fuelle = (n: Formular, alt: Formular) => {
     if (n.gefuellt.length > alt.gefuellt.length) melde('vorschlag_gefuellt');
@@ -394,7 +422,14 @@ export function EintragFormular(props: EintragFormularProps) {
     }
     setzeKnopf('laedt');
     setzeServerFehler({ text: null, felder: [] });
-    const r = await props.onSpeichern(jetzt);
+    // Ein früherer Versuch kann geklappt haben, obwohl er zu lange brauchte: dann nicht noch einmal anlegen.
+    const schonDa = neu && z.eintraege.value.some((e) => e.id === jetzt.id);
+    let uhr: ReturnType<typeof setTimeout> | undefined;
+    const zuLange = new Promise<SpeicherErgebnis>((fertig) => {
+      uhr = setTimeout(() => fertig({ ok: false, code: 'ZEIT' }), SPEICHERN_HOECHSTENS_MS);
+    });
+    const r: SpeicherErgebnis = schonDa ? { ok: true } : await Promise.race([props.onSpeichern(jetzt), zuLange]);
+    clearTimeout(uhr);
     if (!r.ok) {
       setzeKnopf('normal');
       const text =
@@ -404,7 +439,9 @@ export function EintragFormular(props: EintragFormularProps) {
             ? 'Dieser Eintrag ist abgerechnet. Betrag, Datum und Teilung lassen sich nicht mehr ändern.'
             : r.code === 'UNGUELTIG'
               ? 'Bitte prüfe die markierten Felder.'
-              : `Nicht gespeichert. ${r.text ?? 'Bitte versuche es noch einmal.'}`;
+              : r.code === 'ZEIT'
+                ? 'Das Speichern dauert zu lange. Bitte tippe noch einmal auf „Speichern“.'
+                : `Nicht gespeichert. ${r.text ?? 'Bitte versuche es noch einmal.'}`;
       setzeServerFehler({ text, felder: r.felder ?? [] });
       return;
     }
@@ -435,6 +472,12 @@ export function EintragFormular(props: EintragFormularProps) {
   const betragAbs = Math.abs(betragCent(f));
   const tagText = zeigeTag(f.datum, h);
 
+  const andererTag = f.datum !== h && f.datum !== plusTage(h, -1) && f.datum !== plusTage(h, -2);
+  const setzeDatum = (d: string) => {
+    if (istGueltigesDatum(d)) aendere(fasseAn({ ...aktuell.current, datum: d }, 'datum'));
+  };
+  // Ein Tipp genügt: Heute, Gestern, Vorgestern direkt; jeder andere Tag öffnet sofort die Datumswahl des Handys
+  // (früher: erst Datum aufklappen, dann „Kalender“ antippen, dann wählen).
   const datumFeld = gesperrt ? (
     <p class="erfassen-gesperrt-wert">
       <Symbol name="kalender" groesse={18} />
@@ -442,29 +485,8 @@ export function EintragFormular(props: EintragFormularProps) {
     </p>
   ) : (
     <div class="erfassen-datum" {...feldKlasse(f, 'datum')}>
-      <button
-        type="button"
-        class="feld-eingabe erfassen-datum-knopf"
-        aria-label={`Datum: ${tagText}`}
-        aria-expanded={datumOffen ? 'true' : 'false'}
-        onClick={() => {
-          setzeDatumOffen(!datumOffen);
-          aendere((alt) => ({ ...alt, unsicher: alt.unsicher.filter((x) => x !== 'datum') }));
-        }}
-      >
-        <Symbol name="kalender" groesse={18} />
-        <span>{tagText}</span>
-        <Symbol name="aufklappen" groesse={16} />
-      </button>
-      <BittePruefen f={f} feld="datum" />
-      {fehler['datum'] ? <p class="feld-fehler" role="alert">{fehler['datum']}</p> : null}
-    </div>
-  );
-
-  const datumWahl = datumOffen && !gesperrt ? (
-    <div class="erfassen-datumwahl">
       <Auswahl
-        beschriftung="Schnellwahl Datum"
+        beschriftung={`Datum: ${tagText}`}
         optionen={[
           { wert: h, name: 'Heute' },
           { wert: plusTage(h, -1), name: 'Gestern' },
@@ -472,28 +494,38 @@ export function EintragFormular(props: EintragFormularProps) {
         ]}
         gewaehlt={[f.datum]}
         onWahl={(w) => {
-          const d = w[0];
-          if (!d) return;
-          aendere(fasseAn({ ...aktuell.current, datum: d }, 'datum'));
-          setzeDatumOffen(false);
+          if (w[0]) setzeDatum(w[0]);
         }}
+        nachsatz={
+          <label class="chip chip-rand erfassen-kalender" data-gewaehlt={andererTag ? 'ja' : undefined}>
+            <Symbol name="kalender" groesse={18} />
+            <span aria-hidden="true">{andererTag ? tagText : 'Tag wählen'}</span>
+            <input
+              type="date"
+              aria-label="Datum wählen"
+              value={f.datum}
+              max={h}
+              onClick={(e) => {
+                // Am Computer öffnet ein Klick auf das Feld die Wahl nicht von selbst.
+                try {
+                  (e.currentTarget as HTMLInputElement & { showPicker?: () => void }).showPicker?.();
+                } catch {
+                  // ohne Nutzergeste oder nicht unterstützt: das Feld bleibt bedienbar
+                }
+              }}
+              onInput={(e) => setzeDatum(e.currentTarget.value)}
+              onChange={(e) => setzeDatum(e.currentTarget.value)}
+            />
+          </label>
+        }
       />
-      <label class="feld">
-        <span class="feld-titel">Kalender</span>
-        <input
-          class="feld-eingabe"
-          type="date"
-          aria-label="Datum wählen"
-          value={f.datum}
-          max={plusTage(h, 1)}
-          onInput={(e) => {
-            const d = e.currentTarget.value;
-            if (istGueltigesDatum(d)) aendere(fasseAn({ ...aktuell.current, datum: d }, 'datum'));
-          }}
-        />
-      </label>
+      {props.datumHinweis && start.datum !== h && start.gefuellt.includes('datum') && !f.angefasst.includes('datum') && f.datum === start.datum ? (
+        <p class="nebentext erfassen-datum-hinweis">{props.datumHinweis}</p>
+      ) : null}
+      <BittePruefen f={f} feld="datum" />
+      {fehler['datum'] ? <p class="feld-fehler" role="alert">{fehler['datum']}</p> : null}
     </div>
-  ) : null;
+  );
 
   const haendlerFeld = (
     <div class="erfassen-haendler" {...feldKlasse(f, 'haendler')}>
@@ -547,6 +579,12 @@ export function EintragFormular(props: EintragFormularProps) {
         />
       ) : null}
       {!gesperrt && blockSichtbar ? (
+        <button type="button" class="erfassen-zuklappen" onClick={() => setzeBlockSichtbar(false)}>
+          Ziffern ausblenden
+          <Symbol name="aufklappen" groesse={18} />
+        </button>
+      ) : null}
+      {!gesperrt && blockSichtbar ? (
         <Ziffernblock
           text={f.betrag_text}
           data-tour={ANKER.ziffernblock}
@@ -564,6 +602,10 @@ export function EintragFormular(props: EintragFormularProps) {
       {serverFehler.text ? (
         <p class="feld-fehler" role="alert">
           {serverFehler.text}
+        </p>
+      ) : warumGesperrt ? (
+        <p class="nebentext erfassen-warum" role="status">
+          {warumGesperrt}
         </p>
       ) : null}
       <div class="erfassen-knoepfe">
@@ -589,7 +631,16 @@ export function EintragFormular(props: EintragFormularProps) {
         onHilfe={oeffneHilfe}
         fuss={fuss}
       >
-        <div class="erfassen">
+        <div
+          class="erfassen"
+          onPointerDown={(e) => {
+            // Wer woanders hintippt (Kategorie, Datum, Teilung …), braucht die Ziffern nicht mehr; sie machen sonst
+            // den sichtbaren Teil des Blatts so klein, dass man ständig scrollen muss. Antippen des Betrags holt sie zurück.
+            const ziel = e.target as Element | null;
+            if (ziel?.closest?.('.erfassen-betrag, .erfassen-oben')) return;
+            setzeBlockSichtbar(false);
+          }}
+        >
           {neu ? (
             <div class="erfassen-oben">
               <div class="erfassen-vorlagen">
@@ -643,6 +694,7 @@ export function EintragFormular(props: EintragFormularProps) {
               {beleg === 'liest' ? <span class="erfassen-beleg-balken" aria-hidden="true" /> : null}
             </div>
           ) : null}
+          {datumFeld}
           {erweiterungsHinweise.map((t) => (
             <p key={t} class="nebentext erfassen-zusatz">
               {t}
@@ -721,29 +773,31 @@ export function EintragFormular(props: EintragFormularProps) {
             {fehler['zahlungsart_id'] ? <p class="feld-fehler" role="alert">{fehler['zahlungsart_id']}</p> : null}
           </div>
 
-          <div class="erfassen-zeile">
-            {datumFeld}
-            {haendlerFeld}
-          </div>
-          {datumWahl}
+          {haendlerFeld}
 
           <button
             type="button"
             class="erfassen-mehr"
             aria-expanded={mehrOffen ? 'true' : 'false'}
-            onClick={() => setzeMehrOffen(!mehrOffen)}
+            onClick={() => {
+              mehrVonHand.current = !mehrOffen;
+              setzeMehrOffen(!mehrOffen);
+            }}
           >
-            Mehr Angaben
+            <span>
+              Mehr Angaben
+              <span class="nebentext erfassen-mehr-zusatz">Notiz, Anlass, Gutschrift</span>
+            </span>
             <Symbol name="aufklappen" groesse={18} />
           </button>
           {mehrOffen ? (
-            <div class="erfassen-mehr-inhalt">
+            <div class="erfassen-mehr-inhalt" ref={mehrInhalt}>
               <label class="feld" {...feldKlasse(f, 'notiz')}>
                 <span class="feld-titel">Notiz</span>
                 <input
                   class="feld-eingabe"
                   type="text"
-                  placeholder="Zum Beispiel: Kekse für die Feier"
+                  placeholder="Zum Beispiel: für wen oder wofür"
                   enterKeyHint="done"
                   maxLength={200}
                   value={f.notiz}

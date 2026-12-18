@@ -76,7 +76,8 @@ describe('U4 Speichern, Kategorie und Teilung', () => {
   it('Beim Öffnen: Datum heute, bezahlt von mir, halbe-halbe, Konto/Karte, keine Kategorie', async () => {
     await starte();
     expect(betrag()).toContain('0,00');
-    expect(knopf(/Datum: Heute, 17\.12\./)).toBeTruthy();
+    expect(screen.getByRole('group', { name: /Datum: Heute, 17\.12\./ })).toBeTruthy();
+    expect(knopf('Heute').getAttribute('aria-pressed')).toBe('true');
     expect(within(screen.getByRole('group', { name: 'Bezahlt von' })).getByRole('button', { name: 'Peter' }).getAttribute('aria-pressed')).toBe('true');
     expect(teilungChip('Halbe-halbe').getAttribute('aria-pressed')).toBe('true');
     expect(zahlungsart('Konto/Karte').getAttribute('aria-pressed')).toBe('true');
@@ -321,18 +322,18 @@ describe('Anker und weitere Zustände', () => {
 
   it('Datum in der Zukunft zeigt einen Fehler am Feld', async () => {
     await starte();
-    fireEvent.click(knopf(/Datum:/));
     const kalender = screen.getByLabelText('Datum wählen') as HTMLInputElement;
     fireEvent.input(kalender, { target: { value: '2026-12-25' } });
     tippe('1');
     fireEvent.click(kategorie('Haushalt'));
-    expect(screen.getByText('Das Datum liegt in der Zukunft.')).toBeTruthy();
+    // Am Feld und noch einmal über „Speichern“ (dort sieht man ihn auch bei offenem Ziffernblock).
+    expect(screen.getAllByText('Das Datum liegt in der Zukunft.')).toHaveLength(2);
     expect(knopf('Speichern')).toHaveProperty('disabled', true);
   });
 
   it('Gutschrift: Betrag mit Minus', async () => {
     await starte();
-    fireEvent.click(knopf('Mehr Angaben'));
+    fireEvent.click(knopf(/Mehr Angaben/));
     fireEvent.click(screen.getByRole('switch', { name: /Gutschrift oder Rückgabe/ }));
     tippe('5');
     fireEvent.click(kategorie('Haushalt'));

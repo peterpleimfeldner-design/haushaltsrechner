@@ -124,7 +124,6 @@ describe('E36 Anlass öffnen, umbenennen, im Zeitraum erfassen', () => {
     location.hash = '#/erfassen';
     render(<ErfassenSeite params={{}} />);
     await screen.findByRole('dialog', { name: 'Neuer Eintrag' });
-    fireEvent.click(screen.getByRole('button', { name: /^Datum:/ }));
     fireEvent.input(screen.getByLabelText('Datum wählen'), { target: { value: datum } });
     const block = screen.getByRole('group', { name: 'Ziffernblock' });
     for (const t of ['1', '2']) fireEvent.click(within(block).getByRole('button', { name: t }));

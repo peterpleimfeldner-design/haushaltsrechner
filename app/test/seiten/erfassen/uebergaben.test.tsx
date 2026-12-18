@@ -75,13 +75,13 @@ describe('Mehr Angaben', () => {
   it('öffnet, wenn der Anlass erst nach dem Öffnen vorbelegt wird', async () => {
     vorbelegung.an = true;
     await oeffne('#/erfassen');
-    const knopf = await screen.findByRole('button', { name: 'Mehr Angaben' });
+    const knopf = await screen.findByRole('button', { name: /Mehr Angaben/ });
     await waitFor(() => expect(knopf.getAttribute('aria-expanded')).toBe('true'));
     expect((screen.getByRole('textbox', { name: /Anlass/ }) as HTMLInputElement).value).toBe('Urlaub Kärnten 2026');
   });
 
   it('bleibt zu ohne Vorbelegung', async () => {
     await oeffne('#/erfassen');
-    expect(screen.getByRole('button', { name: 'Mehr Angaben' }).getAttribute('aria-expanded')).toBe('false');
+    expect(screen.getByRole('button', { name: /Mehr Angaben/ }).getAttribute('aria-expanded')).toBe('false');
   });
 });

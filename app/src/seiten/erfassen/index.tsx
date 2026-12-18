@@ -13,7 +13,7 @@ import type { SeitenProps } from '../../router';
 import { loescheEintrag, neueId, speichereEintrag } from '../../zustand/aktionen';
 import * as z from '../../zustand/index';
 import { EintragFormular } from './EintragFormular';
-import { leseEntwurf } from './entwurf';
+import { leseEntwurf, leseLetztenTag, merkeLetztenTag } from './entwurf';
 import { eingabeAusBetrag } from '@haushalt/shared/geld';
 import { leseNachtragen } from '../pruefen/nachtragen';
 import { alsEingabe, neuesFormular, type Formular } from './formular';
@@ -22,6 +22,16 @@ import { zeigeRueckmeldung } from './rueckmeldung';
 
 function frischesFormular(): Formular {
   return neuesFormular(neueId(), z.person.value, heute());
+}
+
+/** Hinweis unter dem Datum, wenn der Tag vom letzten Eintrag stammt. */
+export const DATUM_UEBERNOMMEN = 'Gleicher Tag wie beim letzten Eintrag.';
+
+/** Neues Formular; beim Nachtragen mit dem Tag des letzten Eintrags (siehe `merkeLetztenTag`). */
+function startFormular(): Formular {
+  const f = frischesFormular();
+  const tag = leseLetztenTag(f.datum);
+  return tag ? { ...f, datum: tag, gefuellt: ['datum'] } : f;
 }
 
 /** Formular mit Betrag, Datum und Quelle aus „Nachtragen“ (Prüfen); sonst `null`. */
@@ -36,7 +46,7 @@ export default function ErfassenSeite(_props: SeitenProps) {
   const [offen, setzeOffen] = useState(true);
   const [start, setzeStart] = useState<{ nr: number; f: Formular }>(() => ({
     nr: 0,
-    f: formularAusNachtragen(location.hash) ?? leseEntwurf() ?? frischesFormular(),
+    f: formularAusNachtragen(location.hash) ?? leseEntwurf() ?? startFormular(),
   }));
   const ziel = zielAusHash('/');
   const zuPruefen = ziel === '/pruefen';
@@ -55,12 +65,14 @@ export default function ErfassenSeite(_props: SeitenProps) {
       start={start.f}
       mitNaechster={vonPruefen()}
       fotoZuerst={fotoZuerst()}
+      datumHinweis={DATUM_UEBERNOMMEN}
       onSpeichern={async (f) => {
         const r = await speichereEintrag(alsEingabe(f), null);
         if (r.ok) return { ok: true };
         return { ok: false, code: r.code, text: r.text, felder: r.details?.felder };
       }}
       onFertig={(f, naechster) => {
+        merkeLetztenTag(f.datum, heute());
         zeigeRueckmeldung('gut', 'Gespeichert.', {
           text: 'Rückgängig',
           onClick: () => {
@@ -69,7 +81,7 @@ export default function ErfassenSeite(_props: SeitenProps) {
           },
         });
         // Aus Prüfen: „Speichern und nächster“ führt zurück zur Suche (Betrag leer, Datum bleibt).
-        if (naechster && !zuPruefen) setzeStart((s) => ({ nr: s.nr + 1, f: frischesFormular() }));
+        if (naechster && !zuPruefen) setzeStart((s) => ({ nr: s.nr + 1, f: startFormular() }));
         else schliesse();
       }}
       onAbbrechen={schliesse}

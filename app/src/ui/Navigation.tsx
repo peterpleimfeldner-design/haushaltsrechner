@@ -5,7 +5,7 @@
  */
 import { ANKER } from '../tour/anker';
 import type { NavPunkt } from '../router';
-import { hashFuer } from '../router';
+import { hashFuer, neuOeffnen, pfadAusHash } from '../router';
 import { Symbol } from './Symbol';
 
 interface NavEintrag {
@@ -42,6 +42,12 @@ export function Navigation({ aktiv }: NavigationProps) {
             aria-label={e.name}
             aria-current={aktiv === e.punkt ? 'page' : undefined}
             data-tour={e.anker}
+            onClick={(ev) => {
+              // Gleiche Adresse: Der Browser meldet keinen Wechsel. Für „+“ trotzdem ein frisches Blatt öffnen.
+              if (!plus || typeof location === 'undefined' || pfadAusHash(location.hash) !== e.pfad) return;
+              ev.preventDefault();
+              neuOeffnen.value += 1;
+            }}
           >
             <span class="navigation-symbol">
               <Symbol name={e.symbol} groesse={plus ? 28 : 24} />
