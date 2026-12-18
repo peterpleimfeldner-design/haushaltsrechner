@@ -201,3 +201,8 @@
 .aufraeumen-knoepfe .knopf[data-art='haupt'] {
   flex: 1;
 }
+
+.aufraeumen-titel {
+  margin: var(--abstand-4) 0 var(--abstand-1);
+  font-size: var(--schrift-mittel);
+}

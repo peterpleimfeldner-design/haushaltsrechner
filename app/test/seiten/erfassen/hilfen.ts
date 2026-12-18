@@ -114,6 +114,10 @@ export function testQuelle(eintraege: Eintrag[] = [], opt: { art?: 'echt' | 'vor
         const neu = daten.neu ? speichere(daten.neu) : null;
         return { ok: true, daten: { storno, neu, rev: 1 } } as never;
       }
+      if (aktion === 'kategorien_speichern') {
+        bestand.kategorien = daten.kategorien.map((k: any) => ({ ...k, geaendert_am: '', rev: 1 }));
+        return { ok: true, daten: { kategorien: bestand.kategorien, rev: 1 } } as never;
+      }
       return { ok: false, code: 'VORFUEHRUNG' };
     },
     gleicheAb: async () => {},

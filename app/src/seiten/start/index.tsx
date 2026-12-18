@@ -26,6 +26,7 @@ import { warteStand, zeilenDaten, zuletztErfasst } from '../eintraege/liste';
 import { bestandAusZustand, heute, useGeraeteEinstellungen } from '../eintraege/umfeld';
 import { hinweisZeilen, type HinweisZeile } from './hinweise';
 import { AufraeumBlatt, offeneVorschlaege } from './aufraeumen';
+import { hinweisTextKategorien, KategorienBlatt, offenerKategorienVorschlag, type KategorienVorschlag } from './kategorien_vorschlag';
 import { oeffneHilfe } from '../hilfe/blatt';
 import './start.css';
 
@@ -148,6 +149,8 @@ export default function StartSeite(_props: SeitenProps) {
   const [aufraeumenOffen, setzeAufraeumenOffen] = useState(false);
   // Beim Öffnen des Blatts festhalten, damit die Liste beim Speichern nicht unter dem Finger schrumpft.
   const [aufraeumListe, setzeAufraeumListe] = useState<ReturnType<typeof offeneVorschlaege>>([]);
+  const [kategorienOffen, setzeKategorienOffen] = useState(false);
+  const [kategorienVorschlag, setzeKategorienVorschlag] = useState<KategorienVorschlag>({ neu: [], umbuchen: [] });
 
   if (!geladen.value) {
     return (
@@ -170,6 +173,20 @@ export default function StartSeite(_props: SeitenProps) {
     entferneHinweis,
   });
   const aufraeumen = offeneVorschlaege();
+  const katVorschlag = offenerKategorienVorschlag();
+  const katText = hinweisTextKategorien(katVorschlag);
+  if (katText) {
+    zeilen.unshift({
+      id: 'kategorien',
+      art: 'aufraeumen',
+      symbol: 'funkeln',
+      text: katText,
+      onClick: () => {
+        setzeKategorienVorschlag(katVorschlag);
+        setzeKategorienOffen(true);
+      },
+    });
+  }
   if (aufraeumen.length > 0) {
     zeilen.unshift({
       id: 'aufraeumen',
@@ -213,6 +230,7 @@ export default function StartSeite(_props: SeitenProps) {
           <Zuletzt />
         </>
       )}
+      <KategorienBlatt offen={kategorienOffen} vorschlag={kategorienVorschlag} onSchliessen={() => setzeKategorienOffen(false)} />
       <AufraeumBlatt offen={aufraeumenOffen} vorschlaege={aufraeumListe} onSchliessen={() => setzeAufraeumenOffen(false)} />
     </section>
   );

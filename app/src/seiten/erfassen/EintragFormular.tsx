@@ -9,6 +9,7 @@ import type { FeldFehler } from '@haushalt/shared/api';
 import { istGueltigesDatum, plusTage } from '@haushalt/shared/datum';
 import { findeDuplikate } from '@haushalt/shared/duplikat';
 import { notizMitVermerk, trenneHaendler } from '@haushalt/shared/haendlername';
+import { stichwortKategorie } from '@haushalt/shared/kategorie_stichworte';
 import { eingabeAusBetrag, tippeBetrag, zeigeBetrag } from '@haushalt/shared/geld';
 import type { Eintrag } from '@haushalt/shared/typen';
 import { haeufigeKategorien, haeufigeZahlungsarten, vorbelegungFuerKategorie } from '@haushalt/shared/vorbelegung';
@@ -382,10 +383,30 @@ export function EintragFormular(props: EintragFormularProps) {
     n = wendeVorbelegungAn(n, vorbelegungFuerHaendler(z.eintraege.value, t.haendler, h, z.stamm.value));
     return n;
   };
+  /**
+   * Stichwort in Händler oder Notiz („Christbaum“, „Spende“, „Fasching“) wählt die passende Kategorie vor, solange noch
+   * keine gewählt ist. Wie jede Vorbelegung leuchtet sie kurz auf und lässt sich ändern.
+   */
+  const mitStichwort = (alt: Formular): Formular | null => {
+    // Von Hand gewählt bleibt; aus der Gewohnheit des Händlers vorbelegt darf das Stichwort ersetzen („Amazon Baum“).
+    if (!neu || gesperrt || alt.angefasst.includes('kategorie') || (alt.kategorie_id && !alt.gefuellt.includes('kategorie'))) return null;
+    const id = stichwortKategorie(alt.haendler, alt.notiz, alt.datum, z.kategorien.value);
+    if (!id) return null;
+    return { ...alt, kategorie_id: id, gefuellt: [...new Set([...alt.gefuellt, 'kategorie' as Feld])] };
+  };
+  const pruefeStichwort = () => {
+    const alt = aktuell.current;
+    const n = mitStichwort(alt);
+    if (!n) return alt;
+    aendere(n);
+    fuelle(n, alt);
+    return n;
+  };
   const trenneJetzt = () => {
     const alt = aktuell.current;
-    const n = mitTrennung(alt);
-    if (!n) return alt;
+    const n0 = mitTrennung(alt);
+    if (!n0) return pruefeStichwort();
+    const n = mitStichwort(n0) ?? n0;
     aendere(n);
     setzeTrennung({ haendler: alt.haendler, notiz: alt.notiz, vermerk: n.notiz });
     fuelle(n, alt);
@@ -850,7 +871,10 @@ export function EintragFormular(props: EintragFormularProps) {
                   maxLength={200}
                   value={f.notiz}
                   onFocus={() => fokussiere('notiz')}
-                  onBlur={() => setzeFokus((x) => (x === 'notiz' ? null : x))}
+                  onBlur={() => {
+                    setzeFokus((x) => (x === 'notiz' ? null : x));
+                    pruefeStichwort();
+                  }}
                   onInput={(e) => aendere(fasseAn({ ...aktuell.current, notiz: e.currentTarget.value }, 'notiz'))}
                 />
                 {fehler['notiz'] ? <span class="feld-fehler" role="alert">{fehler['notiz']}</span> : null}

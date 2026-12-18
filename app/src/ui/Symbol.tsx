@@ -5,6 +5,8 @@
  */
 import {
   ArrowDown,
+  HandHeart,
+  TreePine,
   ArrowUp,
   Banknote,
   Calendar,
@@ -68,6 +70,9 @@ export const SYMBOLE = {
   besteck: Utensils,
   koffer: Luggage,
   geschenk: Gift,
+  baum: TreePine,
+  herz: HandHeart,
+  ticket: Ticket,
   punkt: Dot,
   // weitere Kategorien zur Auswahl
   pille: Pill,

@@ -20,13 +20,13 @@ import { TEXT } from './texte';
 
 type Stamm = KategorieEingabe;
 
-export const KATEGORIE_SYMBOLE = ['korb', 'flasche', 'kreuz', 'pille', 'blatt', 'haus', 'blitz', 'zapfsaeule', 'auto', 'besteck', 'koffer', 'geschenk', 'kleidung', 'tier', 'punkt'];
+export const KATEGORIE_SYMBOLE = ['korb', 'flasche', 'kreuz', 'pille', 'blatt', 'haus', 'blitz', 'zapfsaeule', 'auto', 'besteck', 'koffer', 'geschenk', 'baum', 'herz', 'ticket', 'kleidung', 'tier', 'punkt'];
 export const ZAHLUNGSART_SYMBOLE = ['karte', 'schein', 'muenzen', 'gutschein', 'geschenk', 'punkt'];
 
 /** Namen der Symbole für Vorleseprogramme. */
 const SYMBOL_NAMEN: Record<string, string> = {
   korb: 'Korb', flasche: 'Tropfen', kreuz: 'Kreuz', pille: 'Tablette', blatt: 'Blatt', haus: 'Haus', blitz: 'Blitz',
-  zapfsaeule: 'Zapfsäule', auto: 'Auto', besteck: 'Besteck', koffer: 'Koffer', geschenk: 'Geschenk', kleidung: 'Hemd',
+  zapfsaeule: 'Zapfsäule', auto: 'Auto', besteck: 'Besteck', koffer: 'Koffer', geschenk: 'Geschenk', baum: 'Tannenbaum', herz: 'Hand mit Herz', ticket: 'Eintrittskarte', kleidung: 'Hemd',
   tier: 'Pfote', punkt: 'Punkt', karte: 'Karte', schein: 'Geldschein', muenzen: 'Münzen', gutschein: 'Gutschein',
 };
 

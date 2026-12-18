@@ -211,3 +211,18 @@ describe('Händler und Vermerk', () => {
     expect(gespeichert()[0].eintrag).toMatchObject({ haendler: 'Amazon', notiz: 'Baum' });
   });
 });
+
+describe('Kategorie aus Stichwort', () => {
+  it('„Spende“ im Händler wählt „Spenden“, wenn es die Kategorie gibt', async () => {
+    q = testQuelle([]);
+    q.bestand.kategorien = [...q.bestand.kategorien, { id: 'spenden', name: 'Spenden', symbol: 'herz', reihenfolge: 50, aktiv: true, geaendert_am: '', rev: 1 }];
+    await z.setzeAktiveQuelle(q);
+    location.hash = '#/erfassen';
+    render(<ErfassenSeite params={{}} />);
+    await screen.findByRole('dialog', { name: 'Neuer Eintrag' });
+    const h = screen.getByRole('textbox', { name: 'Händler' });
+    fireEvent.input(h, { target: { value: 'Kuba Spende' } });
+    fireEvent.blur(h);
+    await waitFor(() => expect(kategorie('Spenden').getAttribute('aria-pressed')).toBe('true'));
+  });
+});
