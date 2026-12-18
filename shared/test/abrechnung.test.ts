@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import * as fc from 'fast-check';
 import {
+  offeneUebertraege,
+  uebertragCent,
   berechneAbrechnung,
   offeneEintraege,
   saldoBeitrag,
@@ -243,5 +245,16 @@ describe('R3 Eigenschaftstests der Abrechnung (Teil 2, 2.12, je 10 000 Fälle)',
       }),
       { numRuns: 10_000 },
     );
+  });
+});
+
+describe('Mitgenommen (offeneUebertraege)', () => {
+  const ab = (id: string, bis: string, saldo_cent: number, ausgeglichen_am = '', status: 'abgeschlossen' | 'zurueckgenommen' = 'abgeschlossen') =>
+    ({ id, bis_datum: bis, saldo_cent, ausgeglichen_am, status, abgeschlossen_am: `${bis}T20:00:00Z` }) as unknown as import('../src/typen').Abrechnung;
+  it('nur abgeschlossene, nicht überwiesene mit Saldo; älteste zuerst', () => {
+    const liste = [ab('dez', '2026-12-31', -500), ab('nov', '2026-11-30', 3000), ab('okt', '2026-10-31', 100, '2026-11-02'), ab('weg', '2026-09-30', 70, '', 'zurueckgenommen'), ab('null', '2026-08-31', 0)];
+    expect(offeneUebertraege(liste).map((a) => a.id)).toEqual(['nov', 'dez']);
+    expect(uebertragCent(offeneUebertraege(liste))).toBe(2500);
+    expect(offeneUebertraege(liste, 'dez').map((a) => a.id)).toEqual(['nov']);
   });
 });

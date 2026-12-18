@@ -2,7 +2,7 @@
  * Saldo, Abrechnung und Live-Anzeige des Stands (Teil 2, 2.3). Welle 1, Agent 1A.
  */
 import { runde } from './geld';
-import type { Datum, Eintrag, Person } from './typen';
+import type { Abrechnung, Datum, Eintrag, Person } from './typen';
 
 export interface AbrechnungsZahlen {
   ids: string[];
@@ -90,4 +90,20 @@ export function standAnzeige(zahlen: AbrechnungsZahlen, person: Person): StandAn
     betrag_cent: Math.abs(saldo),
     auslenkung_promille: auslenkung === 0 ? 0 : auslenkung,
   };
+}
+
+/**
+ * Mitgenommen (Peter, 18.12.2026): Eine abgeschlossene Abrechnung ohne `ausgeglichen_am` ist noch nicht überwiesen.
+ * Ihr Saldo bleibt offen, zählt im Stand mit und kommt zur nächsten Abrechnung dazu. `ohne` lässt eine Abrechnung aus
+ * (die gerade gezeigte). Älteste zuerst.
+ */
+export function offeneUebertraege(abrechnungen: readonly Abrechnung[], ohne?: string): Abrechnung[] {
+  return abrechnungen
+    .filter((a) => a.status === 'abgeschlossen' && a.ausgeglichen_am === '' && a.saldo_cent !== 0 && a.id !== ohne)
+    .sort((a, b) => a.bis_datum.localeCompare(b.bis_datum) || a.abgeschlossen_am.localeCompare(b.abgeschlossen_am));
+}
+
+/** Summe der Salden (> 0: B schuldet A). */
+export function uebertragCent(abrechnungen: readonly Pick<Abrechnung, 'saldo_cent'>[]): number {
+  return abrechnungen.reduce((s, a) => s + a.saldo_cent, 0);
 }

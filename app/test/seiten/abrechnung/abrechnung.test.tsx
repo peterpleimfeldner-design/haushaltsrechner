@@ -183,12 +183,40 @@ describe('Nach dem Abschluss und frühere Abrechnungen', () => {
     await waitFor(() => expect(screen.getByText(/^Abgeschlossen\./)).toBeTruthy());
   }
 
-  it('„Ausgleich ist überwiesen“ setzt das Datum', async () => {
+  it('„Überwiesen, Stand auf null“ setzt das Datum', async () => {
     await schliesseAb();
-    await act(async () => void fireEvent.click(screen.getByRole('switch', { name: 'Ausgleich ist überwiesen' })));
+    await act(async () => void fireEvent.click(screen.getByRole('button', { name: 'Überwiesen, Stand auf null' })));
     await waitFor(() => expect(q.aufrufe.some((a) => a.aktion === 'abrechnung_ausgeglichen')).toBe(true));
     const d = q.aufrufe.find((a) => a.aktion === 'abrechnung_ausgeglichen')!.daten as { ausgeglichen_am: string };
     expect(d.ausgeglichen_am).toBe(HEUTE);
+    await waitFor(() => expect(screen.getByText(/Ihr steht wieder bei null/)).toBeTruthy());
+  });
+
+  it('„In den nächsten Monat mitnehmen“: Betrag bleibt offen, zählt im Stand und in der nächsten Abrechnung', async () => {
+    const soll = ERWARTET.offene_abrechnung['2026-11-30'];
+    await schliesseAb();
+    await act(async () => void fireEvent.click(screen.getByRole('button', { name: 'In den nächsten Monat mitnehmen' })));
+    expect(screen.getByText(/Mitgenommen\./)).toBeTruthy();
+    expect(q.aufrufe.some((a) => a.aktion === 'abrechnung_ausgeglichen')).toBe(false);
+    expect(z.offenerSaldo.value.uebertrag_cent).toBe(soll.saldo_cent);
+    cleanup();
+
+    // Im Dezember zahlt Sabine 20 € für beide: Peter schuldet ihr 10 €, das wird mit dem Übertrag verrechnet.
+    q.bestand.eintraege.push(neuerEintrag(HEUTE, 2000, 'dez-1'));
+    await oeffne();
+    await waitFor(() => expect(z.offenerSaldo.value.zahlen.saldo_cent).toBe(-1000));
+    const uebertrag = screen.getByText(/^Mitgenommen aus der Abrechnung bis 30\.11\.2026/);
+    expect(uebertrag.textContent?.replace(/\u00a0/g, ' ')).toContain(betrag(soll.saldo_cent));
+    const gesamt = soll.saldo_cent - 1000;
+    expect(screen.getByText(/^Zusammen:/).textContent?.replace(/\u00a0/g, ' ')).toBe(`Zusammen: Sabine zahlt an Peter ${betrag(gesamt)}.`);
+    // Nächster Abschluss: „Überwiesen“ stellt beide Abrechnungen auf ausgeglichen.
+    await act(async () => void fireEvent.click(screen.getByRole('button', { name: 'Abrechnung abschließen' })));
+    await act(async () => void fireEvent.click(within(screen.getByRole('dialog')).getByRole('button', { name: 'Abschließen' })));
+    await waitFor(() => expect(screen.getByText(/^Abgeschlossen\./)).toBeTruthy());
+    expect(screen.getByRole('heading', { level: 1 }).textContent?.replace(/\u00a0/g, ' ')).toBe(`Abgeschlossen. Sabine zahlt an Peter ${betrag(gesamt)}.`);
+    await act(async () => void fireEvent.click(screen.getByRole('button', { name: 'Überwiesen, Stand auf null' })));
+    await waitFor(() => expect(q.aufrufe.filter((a) => a.aktion === 'abrechnung_ausgeglichen')).toHaveLength(2));
+    await waitFor(() => expect(z.offenerSaldo.value.uebertrag_cent).toBe(0));
   });
 
   it('Als Excel speichern nutzt dateinameAbrechnung', async () => {

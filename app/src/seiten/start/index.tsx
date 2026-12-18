@@ -46,7 +46,7 @@ function Kopf() {
 }
 
 function Stand({ seilzug }: { seilzug: boolean }) {
-  const { zahlen, stand } = offenerSaldo.value;
+  const { zahlen, stand, uebertrag_cent } = offenerSaldo.value;
   const n = namen.value;
   const andere = n[person.value === 'A' ? 'B' : 'A'];
   const satz =
@@ -85,6 +85,12 @@ function Stand({ seilzug }: { seilzug: boolean }) {
           ? 'Keine offenen Einträge.'
           : `aus ${zahlen.anzahl} ${zahlen.anzahl === 1 ? 'offenen Eintrag' : 'offenen Einträgen'}, zusammen ${zeigeBetrag(zahlen.summe_cent)}`}
       </p>
+      {uebertrag_cent !== 0 ? (
+        <p class="nebentext stand-neben stand-uebertrag">
+          Mitgenommen aus der letzten Abrechnung: {n[uebertrag_cent > 0 ? 'B' : 'A']} zahlt {zeigeBetrag(Math.abs(uebertrag_cent))} an{' '}
+          {n[uebertrag_cent > 0 ? 'A' : 'B']}.
+        </p>
+      ) : null}
       <Knopf art="neben" onClick={() => geheZu('/abrechnung')}>
         Abrechnen
       </Knopf>

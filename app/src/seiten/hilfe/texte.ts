@@ -85,8 +85,9 @@ export const HILFE_THEMEN: readonly HilfeThema[] = [
     titel: 'Abrechnen',
     absaetze: [
       'Auf der Startseite siehst du jederzeit, wer gerade etwas bekommt und wer zahlt.',
-      'In der Abrechnung steht, wer wem wie viel überweist. Mit „Abrechnung abschließen“ werden alle offenen Einträge bis zu diesem Tag erledigt, und ihr beginnt wieder bei null.',
+      'In der Abrechnung steht, wer wem wie viel überweist. Mit „Abrechnung abschließen“ werden alle offenen Einträge bis zu diesem Tag erledigt.',
       'Danach lassen sich Betrag, Datum und Teilung dieser Einträge nicht mehr ändern. Frühere Abrechnungen bleiben zum Nachsehen gespeichert.',
+      'Nach dem Abschluss wählt ihr: „Überwiesen“ stellt den Stand auf null. „In den nächsten Monat mitnehmen“ lässt den Betrag offen. Er zählt dann im Stand mit und kommt zur nächsten Abrechnung dazu.',
     ],
     tour_schritt: 'ergebnis',
   },

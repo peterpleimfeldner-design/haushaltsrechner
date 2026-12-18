@@ -8,7 +8,7 @@
  * Vor dem Abschließen gleicht die Seite ab und vergleicht die Zahlen mit den gezeigten. Weicht etwas ab
  * (hier oder als `ABWEICHUNG` vom Server, auch später aus der Warteschlange), lädt die Vorschau neu.
  */
-import type { AbrechnungsZahlen } from '@haushalt/shared/abrechnung';
+import { offeneUebertraege, uebertragCent, type AbrechnungsZahlen } from '@haushalt/shared/abrechnung';
 import type { Bestand } from '@haushalt/shared/bestand';
 import { zeigeDatum } from '@haushalt/shared/datum';
 import { vorjahr } from '@haushalt/shared/filter';
@@ -115,6 +115,8 @@ function Vorschau() {
 
   const n = z.namen.value;
   const zahlen = vorschau(z.eintraege.value, stichtag) ?? LEER;
+  const vorher = offeneUebertraege(z.abrechnungen.value);
+  const gesamt = zahlen.saldo_cent + uebertragCent(vorher);
   const offline = z.netz.value === 'offline';
   const wartend = z.wartende.value.filter((w) => w.zustand !== 'fehler' || w.aktion !== 'abrechnung_abschliessen');
 
@@ -215,10 +217,19 @@ function Vorschau() {
             </p>
           ) : null}
           {zahlen.anzahl === 0 ? (
-            <Leer symbol="haekchen" satz={TEXT.leer} />
+            <>
+              <Leer symbol="haekchen" satz={TEXT.leer} />
+              {vorher.length > 0 ? (
+                <>
+                  <Uebertrag vorher={vorher} eigen_cent={null} />
+                  <AusgleichWahl ids={vorher.map((a) => a.id)} gesamt_cent={gesamt} mitnehmen={false} />
+                </>
+              ) : null}
+            </>
           ) : (
             <>
               <Aufstellung zahlen={zahlen} namen={n} zeit="jetzt" anker eintraege={eintraegeZu(zahlen.ids, z.eintraege.value)} />
+              {vorher.length > 0 ? <Uebertrag vorher={vorher} eigen_cent={zahlen.saldo_cent} /> : null}
               <div class="abrechnung-aktionen">
                 {senden === 'fehler' ? (
                   <div class="abrechnung-meldung" role="alert" data-art="fehler">
@@ -274,9 +285,11 @@ function Vorschau() {
           Datum und Teilung dieser Einträge nicht mehr ändern.
         </p>
         <p class="nebentext">
-          {richtung(zahlen.saldo_cent, n)}
-          {zahlen.saldo_cent !== 0 ? ` ${zeigeBetrag(Math.abs(zahlen.saldo_cent))}.` : ''}
+          {vorher.length > 0 ? 'Mit dem mitgenommenen Betrag: ' : ''}
+          {richtung(gesamt, n)}
+          {gesamt !== 0 ? ` ${zeigeBetrag(Math.abs(gesamt))}.` : ''}
         </p>
+        <p class="nebentext">Danach wählt ihr: gleich überweisen oder in den nächsten Monat mitnehmen.</p>
       </Blatt>
 
       <Blatt
@@ -327,7 +340,12 @@ function alsAbrechnung(zahlen: AbrechnungsZahlen, stichtag: string, person: 'A' 
 
 function Abgeschlossen({ abrechnung: a }: { abrechnung: Abrechnung }) {
   const n = z.namen.value;
-  const satz = a.saldo_cent === 0 ? 'Abgeschlossen. Ihr seid quitt.' : `Abgeschlossen. ${richtung(a.saldo_cent, n)} ${zeigeBetrag(Math.abs(a.saldo_cent))}.`;
+  // Die gerade abgeschlossene zählt immer mit, auch wenn sie inzwischen als überwiesen markiert ist.
+  const vorher = offeneUebertraege(z.abrechnungen.value, a.id);
+  const [mit] = useState(() => vorher.map((x) => x.id));
+  const ids = [...mit, a.id];
+  const gesamt = z.abrechnungen.value.filter((x) => ids.includes(x.id)).reduce((s, x) => s + x.saldo_cent, 0);
+  const satz = gesamt === 0 ? 'Abgeschlossen. Ihr seid quitt.' : `Abgeschlossen. ${richtung(gesamt, n)} ${zeigeBetrag(Math.abs(gesamt))}.`;
   const wartet = z.wartende.value.some((w) => w.bezug === `abrechnung:${a.id}` && w.zustand !== 'fehler');
   const aktiv = aktiveErweiterungen(erweiterungen, z.gemeinsameEinstellungen.value as unknown as Record<string, string>);
   const titel = useRef<HTMLHeadingElement>(null);
@@ -344,10 +362,11 @@ function Abgeschlossen({ abrechnung: a }: { abrechnung: Abrechnung }) {
         {a.anzahl === 1 ? '1 Eintrag' : `${a.anzahl} Einträge`} bis {zeigeDatum(a.bis_datum)}. Diese Einträge sind jetzt abgerechnet.
         {wartet ? ' Der Abschluss wird noch gesendet.' : ''}
       </p>
-      <Ausgleich abrechnung={a} />
+      {mit.length > 0 ? <Uebertrag vorher={z.abrechnungen.value.filter((x) => mit.includes(x.id))} eigen_cent={a.saldo_cent} /> : null}
+      <AusgleichWahl ids={ids} gesamt_cent={gesamt} mitnehmen />
       <ExcelKnopf abrechnung={a} />
       {aktiv.map((e) => (e.nachAbschluss ? <e.nachAbschluss key={e.id} abrechnung_id={a.id} /> : null))}
-      <Knopf art="haupt" breit onClick={() => geheZu('/')}>
+      <Knopf art="neben" breit onClick={() => geheZu('/')}>
         Zur Startseite
       </Knopf>
     </section>
@@ -371,7 +390,107 @@ function Ausgleich({ abrechnung: a }: { abrechnung: Abrechnung }) {
           <span class="schalter-knopf" />
         </span>
       </button>
-      {an ? <p class="nebentext">Überwiesen am {zeigeDatum(a.ausgeglichen_am)}.</p> : null}
+      {an ? (
+        <p class="nebentext">Überwiesen am {zeigeDatum(a.ausgeglichen_am)}.</p>
+      ) : a.saldo_cent !== 0 ? (
+        <p class="nebentext">Noch nicht überwiesen. Der Betrag zählt im Stand mit und kommt zur nächsten Abrechnung dazu.</p>
+      ) : null}
+    </div>
+  );
+}
+
+/** „Mitgenommen aus …“ und, wenn es eigene Einträge gibt, „Zusammen …“. */
+function Uebertrag({ vorher, eigen_cent }: { vorher: readonly Abrechnung[]; eigen_cent: number | null }) {
+  const n = z.namen.value;
+  const ue = uebertragCent(vorher);
+  const woher = vorher.length === 1 ? `der Abrechnung bis ${zeigeDatum(vorher[0]!.bis_datum)}` : `${vorher.length} früheren Abrechnungen`;
+  const gesamt = ue + (eigen_cent ?? 0);
+  return (
+    <div class="abrechnung-uebertrag">
+      <p>
+        Mitgenommen aus {woher}: {richtung(ue, n)} {zeigeBetrag(Math.abs(ue))}.
+      </p>
+      {eigen_cent !== null ? (
+        <p class="abrechnung-uebertrag-gesamt">
+          Zusammen: {richtung(gesamt, n)}
+          {gesamt !== 0 ? ` ${zeigeBetrag(Math.abs(gesamt))}` : ''}.
+        </p>
+      ) : null}
+    </div>
+  );
+}
+
+/**
+ * Wahl nach dem Abschluss (Peter, 18.12.2026): überweisen und auf null stellen, oder in den nächsten Monat
+ * mitnehmen. „Überwiesen“ markiert alle genannten Abrechnungen als ausgeglichen; „Mitnehmen“ lässt sie offen.
+ */
+function AusgleichWahl({ ids, gesamt_cent, mitnehmen }: { ids: readonly string[]; gesamt_cent: number; mitnehmen: boolean }) {
+  const [lage, setzeLage] = useState<'wahl' | 'mitgenommen' | 'sendet'>('wahl');
+  const [fehler, setzeFehler] = useState(false);
+  const n = z.namen.value;
+  const liste = z.abrechnungen.value.filter((a) => ids.includes(a.id));
+  const offen = liste.filter((a) => a.ausgeglichen_am === '');
+  const betrag = zeigeBetrag(Math.abs(gesamt_cent));
+
+  const ueberwiesen = async () => {
+    setzeLage('sendet');
+    setzeFehler(false);
+    const tag = heute();
+    let gut = true;
+    for (const a of offen) {
+      const r = await setzeAusgeglichen(a.id, tag);
+      if (!r.ok) gut = false;
+    }
+    setzeLage('wahl');
+    if (gut) haptik('abschliessen');
+    else setzeFehler(true);
+  };
+
+  if (liste.length > 0 && offen.length === 0) {
+    const tag = liste.map((a) => a.ausgeglichen_am).sort().at(-1) ?? '';
+    return (
+      <div class="abrechnung-ausgleich" data-lage="ueberwiesen">
+        <p>
+          <strong>Überwiesen am {zeigeDatum(tag)}.</strong> Ihr steht wieder bei null.
+        </p>
+      </div>
+    );
+  }
+  if (lage === 'mitgenommen') {
+    return (
+      <div class="abrechnung-ausgleich" data-lage="mitgenommen">
+        <p>
+          <strong>Mitgenommen.</strong> Die {betrag} bleiben offen. Sie zählen im Stand auf der Startseite mit und kommen zur nächsten
+          Abrechnung dazu.
+        </p>
+        <Knopf art="text" onClick={() => setzeLage('wahl')}>
+          Doch gleich überweisen
+        </Knopf>
+      </div>
+    );
+  }
+  return (
+    <div class="abrechnung-ausgleich" data-lage="wahl">
+      {gesamt_cent === 0 ? (
+        <p>Die Beträge gleichen sich aus. Es muss niemand etwas überweisen.</p>
+      ) : (
+        <p>
+          {richtung(gesamt_cent, n)} {betrag}. Gleich überweisen oder in den nächsten Monat mitnehmen?
+        </p>
+      )}
+      <Knopf art="haupt" breit zustand={lage === 'sendet' ? 'laedt' : 'normal'} onClick={() => void ueberwiesen()}>
+        {gesamt_cent === 0 ? 'Als erledigt markieren' : 'Überwiesen, Stand auf null'}
+      </Knopf>
+      {mitnehmen && gesamt_cent !== 0 ? (
+        <Knopf art="neben" breit onClick={() => setzeLage('mitgenommen')}>
+          In den nächsten Monat mitnehmen
+        </Knopf>
+      ) : null}
+      {fehler ? (
+        <p class="abrechnung-meldung" role="alert" data-art="fehler">
+          Das Speichern hat nicht geklappt. Bitte tippe noch einmal auf „Überwiesen“.
+        </p>
+      ) : null}
     </div>
   );
 }
@@ -416,7 +535,11 @@ function FruehereListe() {
               <span>bis {zeigeDatum(a.bis_datum)}</span>
               <span class="abrechnung-frueher-betrag">
                 {richtungKurz(a.saldo_cent, n)}
-                {a.ausgeglichen_am ? <Symbol name="haekchen" groesse={18} beschriftung="ausgeglichen" class="abrechnung-haken" /> : null}
+                {a.ausgeglichen_am ? (
+                  <Symbol name="haekchen" groesse={18} beschriftung="ausgeglichen" class="abrechnung-haken" />
+                ) : a.saldo_cent !== 0 ? (
+                  <span class="abrechnung-mitgenommen">mitgenommen</span>
+                ) : null}
               </span>
             </a>
           </li>

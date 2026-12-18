@@ -289,3 +289,40 @@
 .abrechnung-ausgleich .nebentext {
   margin: 0;
 }
+
+/* Mitgenommen aus früheren Abrechnungen (Peter, 18.12.2026) */
+.abrechnung-uebertrag {
+  display: flex;
+  flex-direction: column;
+  gap: var(--abstand-1);
+  padding: var(--abstand-3);
+  border-radius: var(--rund-feld);
+  border: 1px dashed var(--linie);
+}
+
+.abrechnung-uebertrag p {
+  margin: 0;
+}
+
+.abrechnung-uebertrag-gesamt {
+  font-weight: 600;
+}
+
+.abrechnung-ausgleich[data-lage] {
+  display: flex;
+  flex-direction: column;
+  gap: var(--abstand-2);
+}
+
+.abrechnung-ausgleich[data-lage] p {
+  margin: 0;
+}
+
+.abrechnung-ausgleich[data-lage='ueberwiesen'] strong {
+  color: var(--gut);
+}
+
+.abrechnung-mitgenommen {
+  font-size: 0.8125rem;
+  color: var(--tinte-2);
+}

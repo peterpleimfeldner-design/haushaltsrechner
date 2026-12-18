@@ -7,7 +7,7 @@
  * gespeicherte Filter ohne gelöschte.
  */
 import { computed, signal } from '@preact/signals';
-import { berechneAbrechnung, standAnzeige, type AbrechnungsZahlen, type StandAnzeige } from '@haushalt/shared/abrechnung';
+import { berechneAbrechnung, offeneUebertraege, standAnzeige, uebertragCent, type AbrechnungsZahlen, type StandAnzeige } from '@haushalt/shared/abrechnung';
 import type { Stammdaten } from '@haushalt/shared/vorschlaege';
 import {
   EINSTELLUNGEN_STANDARD,
@@ -74,14 +74,16 @@ export const quelle = computed(() => aktiv.value);
 // ───────────── abgeleitet ─────────────
 
 /** Offener Saldo aller offenen Einträge und der Stand aus Sicht der angemeldeten Person. */
-export const offenerSaldo = computed<{ zahlen: AbrechnungsZahlen; stand: StandAnzeige }>(() => {
+export const offenerSaldo = computed<{ zahlen: AbrechnungsZahlen; stand: StandAnzeige; uebertrag_cent: number }>(() => {
   let zahlen: AbrechnungsZahlen;
   try {
     zahlen = berechneAbrechnung(eintraege.value, '9999-12-31');
   } catch {
     zahlen = { ids: [], anzahl: 0, von_datum: null, summe_cent: 0, bezahlt_a_cent: 0, bezahlt_b_cent: 0, anteil_a_cent: 0, anteil_b_cent: 0, saldo_cent: 0 };
   }
-  return { zahlen, stand: standAnzeige(zahlen, person.value) };
+  // Noch nicht überwiesene Abrechnungen zählen im Stand mit (mitgenommen in den nächsten Monat).
+  const uebertrag_cent = uebertragCent(offeneUebertraege(abrechnungen.value));
+  return { zahlen, stand: standAnzeige({ ...zahlen, saldo_cent: zahlen.saldo_cent + uebertrag_cent }, person.value), uebertrag_cent };
 });
 
 /** Stammdaten für die Vorschlags-Engine (`shared/vorschlaege.ts`, Parameter `stamm`). */
