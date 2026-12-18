@@ -2,12 +2,15 @@
  * `Stapeldiagramm` (Teil 3, 3.7): gestapelte Balken je Schritt in den Tonstufen `--stufe-1` … `-5`
  * (größte Gruppe unten und am dunkelsten, „Übrige“ oben und am hellsten), 2 px Lücke zwischen den
  * Teilen, Legende mit Namen und Summen darunter. Gewählter Teil: die anderen treten zurück.
- * Tabelle als Ersatz.
+ * Tabelle als Ersatz. Mit `farbe` je Gruppe (z. B. Farbe der Kategorie) statt der Tonstufen;
+ * Säulen wachsen beim Erscheinen, nur wenn `darfBewegen()`.
  */
 import { zeigeBetrag } from '@haushalt/shared/geld';
+import { darfBewegen } from './bewegt';
 import { DiagrammRahmen } from './DiagrammRahmen';
 import { vorlesbar } from './format';
 import { pfeilNavigation } from './tastatur';
+import './diagramme-farbig.css';
 
 export interface StapelSpalte {
   schluessel: string;
@@ -21,6 +24,8 @@ export interface StapelGruppe {
   name: string;
   /** Ein Wert je Spalte. */
   werte_cent: readonly number[];
+  /** CSS-Farbe der Gruppe; fehlt = Tonstufe. */
+  farbe?: string;
 }
 
 export interface StapeldiagrammProps {
@@ -46,9 +51,13 @@ export function Stapeldiagramm({ titel, spalten, gruppen, gewaehlt, onWahl }: St
   const max = Math.max(1, ...spaltenSummen);
 
   const grafik = (
-    <div class="stapeldiagramm" data-gewaehlt={gewaehlt} aria-hidden="true">
+    <div class="stapeldiagramm" data-gewaehlt={gewaehlt} data-aufbau={darfBewegen() ? 'ja' : 'nein'} aria-hidden="true">
       {spalten.map((s, i) => (
-        <div key={s.schluessel} class="stapel-spalte" style={{ '--hoehe': `${Math.round(((spaltenSummen[i] ?? 0) / max) * 1000) / 10}%` }}>
+        <div
+          key={s.schluessel}
+          class="stapel-spalte"
+          style={{ '--hoehe': `${Math.round(((spaltenSummen[i] ?? 0) / max) * 1000) / 10}%`, '--i': String(i) }}
+        >
           <span class="stapel-summe">{Math.round((spaltenSummen[i] ?? 0) / 100).toLocaleString('de-DE')}</span>
           <div class="stapel-saeule">
             {gruppen.map((g, gi) => {
@@ -59,8 +68,9 @@ export function Stapeldiagramm({ titel, spalten, gruppen, gewaehlt, onWahl }: St
                   key={g.schluessel}
                   class="stapel-teil"
                   data-stufe={String(stufeFuer(g, gi))}
+                  data-farbig={g.farbe ? 'ja' : undefined}
                   data-zurueck={gewaehlt !== undefined && gewaehlt !== g.schluessel ? 'ja' : undefined}
-                  style={{ '--anteil': String(w) }}
+                  style={{ '--anteil': String(w), ...(g.farbe ? { '--teil-farbe': g.farbe } : {}) }}
                 />
               );
             })}
@@ -83,7 +93,13 @@ export function Stapeldiagramm({ titel, spalten, gruppen, gewaehlt, onWahl }: St
             aria-label={vorlesbar(`${g.name}: ${zeigeBetrag(summe(g.werte_cent))}`)}
             onClick={() => onWahl?.(g.schluessel)}
           >
-            <span class="legende-muster" data-stufe={String(stufeFuer(g, gi))} aria-hidden="true" />
+            <span
+              class="legende-muster"
+              data-stufe={String(stufeFuer(g, gi))}
+              data-farbig={g.farbe ? 'ja' : undefined}
+              style={g.farbe ? { '--teil-farbe': g.farbe } : undefined}
+              aria-hidden="true"
+            />
             <span class="legende-name">{g.name}</span>
             <span class="legende-betrag">{zeigeBetrag(summe(g.werte_cent))}</span>
           </button>

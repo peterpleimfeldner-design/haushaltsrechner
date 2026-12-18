@@ -167,3 +167,30 @@ describe('U1 Kontrast- und Farbtest', () => {
     }
   });
 });
+
+const KATEGORIE_TOKENS = Array.from({ length: 12 }, (_, i) => `--kat-${i + 1}`);
+
+describe('Farben je Kategorie', () => {
+  for (const thema of THEMEN) {
+    for (const modus of MODI) {
+      const f = fassung(thema, modus);
+
+      it(`${thema} ${modus}: jede Kategorie-Farbe erreicht 3 : 1 gegen Grund und Fläche`, () => {
+        for (const token of KATEGORIE_TOKENS) {
+          for (const flaeche of ['--grund', '--flaeche']) {
+            expect(kontrast(farbe(f, token), farbe(f, flaeche)), `${token} auf ${flaeche}`).toBeGreaterThanOrEqual(3);
+          }
+        }
+      });
+
+      it(`${thema} ${modus}: je zwei Kategorie-Farben sind unterscheidbar (OKLab-Abstand ≥ 0,05)`, () => {
+        for (let i = 0; i < KATEGORIE_TOKENS.length; i++) {
+          for (let j = i + 1; j < KATEGORIE_TOKENS.length; j++) {
+            const [x, y] = [KATEGORIE_TOKENS[i]!, KATEGORIE_TOKENS[j]!];
+            expect(abstand(farbe(f, x), farbe(f, y), null), `${x} / ${y}`).toBeGreaterThanOrEqual(0.05);
+          }
+        }
+      });
+    }
+  }
+});

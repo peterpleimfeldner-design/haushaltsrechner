@@ -85,14 +85,17 @@ describe.each(BEIDE)('Überblick %s', (k) => {
     expect(p.setzeZeitraum).toHaveBeenCalledWith({ art: 'monat', jahr: Number(s.schluessel.slice(0, 4)), monat: Number(s.schluessel.slice(5)) });
   });
 
-  it('fünf größte Kategorien = rangliste.kategorie; Antippen setzt den Filter', () => {
+  it('Ring: fünf größte Kategorien = rangliste.kategorie, Rest als „Übrige“; Antippen setzt den Filter', () => {
     const p = props(testFilter(k));
     render(<Ueberblick {...p} />);
     const top = soll.rangliste.kategorie.slice(0, 5);
-    const liste = screen.getByRole('list', { name: 'Größte Kategorien' });
+    const liste = screen.getByRole('list', { name: 'Ausgaben nach Kategorie' });
     fireEvent.click(within(liste).getByText(kategorieName(top[0]!.gruppe)).closest('button')!);
     expect(p.setzeFilter).toHaveBeenCalledWith({ ...testFilter(k), kategorien: [top[0]!.gruppe] });
-    expect(zeilen(alsTabelle('Größte Kategorien'))).toEqual(top.map((z) => [kategorieName(z.gruppe), b(z.summe_cent)]));
+    const t = alsTabelle('Ausgaben nach Kategorie');
+    expect(zeilen(t)).toEqual(top.map((z) => [kategorieName(z.gruppe), b(z.summe_cent)]));
+    const rest = soll.kennzahlen.summe_cent - top.reduce((s, z) => s + z.summe_cent, 0);
+    expect(zeilen(t, 'tfoot')).toEqual([...(rest > 0 ? [['Übrige', b(rest)]] : []), ['Summe', b(soll.kennzahlen.summe_cent)]]);
   });
 
   it('Wer hat bezahlt, wer trägt es = nachPerson', () => {

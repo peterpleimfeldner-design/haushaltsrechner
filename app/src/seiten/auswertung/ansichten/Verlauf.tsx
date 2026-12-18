@@ -6,13 +6,25 @@
  */
 import { monateIm, type Schritt } from '@haushalt/shared/filter';
 import { zeigeBetrag } from '@haushalt/shared/geld';
-import { verlauf } from '@haushalt/shared/statistik';
+import { kreuztabelle, verlauf } from '@haushalt/shared/statistik';
 import { useMemo, useState } from 'preact/hooks';
 import { Auswahl } from '../../../ui/Auswahl';
 import { Balkendiagramm } from '../../../ui/Balkendiagramm';
+import { kategorieFarben } from '../../../ui/kategorieFarben';
 import { Vergleichszeile } from '../../../ui/Vergleichszeile';
 import type { AnsichtProps } from '../vertrag';
-import { Abschnitt, LeerAnsicht, SCHRITT_MEHRZAHL, differenzText, passenderSchritt, schrittName, zeitraumVon } from './gemeinsam';
+import {
+  Abschnitt,
+  LeerAnsicht,
+  SCHRITT_MEHRZAHL,
+  differenzText,
+  gruppenName,
+  passenderSchritt,
+  saeulenLegende,
+  saeulenTeile,
+  schrittName,
+  zeitraumVon,
+} from './gemeinsam';
 import { EintragsListe, gefilterteEintraege } from './Liste';
 
 const JE: Record<Schritt, string> = { monat: 'je Monat', quartal: 'je Quartal', jahr: 'je Jahr' };
@@ -29,6 +41,8 @@ export function Verlauf(p: AnsichtProps) {
   const [listeOffen, setzeListeOffen] = useState(false);
 
   const schritte = useMemo(() => verlauf(eintraege, filter, heute, schritt), [eintraege, filter, heute, schritt]);
+  const jeKategorie = useMemo(() => kreuztabelle(eintraege, filter, heute, schritt, 'kategorie', 5), [eintraege, filter, heute, schritt]);
+  const kf = useMemo(() => kategorieFarben(bestand.kategorien), [bestand.kategorien]);
   const auswahl = schritte.find((s) => s.schluessel === gewaehlt);
   const liste = useMemo(
     () => (auswahl ? gefilterteEintraege(eintraege, filter, heute, { von: auswahl.von, bis: auswahl.bis }) : []),
@@ -62,7 +76,9 @@ export function Verlauf(p: AnsichtProps) {
           ...schrittName(s.schluessel),
           wert_cent: s.summe_cent,
           vorjahr_cent: s.vorjahr_summe_cent,
+          teile: saeulenTeile(jeKategorie, s.schluessel, kf),
         }))}
+        farbLegende={saeulenLegende(jeKategorie, (id) => gruppenName('kategorie', id, bestand), kf)}
         mitVorjahr={mitVorjahr}
         linien={[{ art: 'mittel', name: `Mittel aus 3 ${SCHRITT_MEHRZAHL[schritt]}n`, werte_cent: schritte.map((s) => s.gleitend_cent) }]}
         gewaehlt={gewaehlt}

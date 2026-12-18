@@ -2,12 +2,16 @@
  * `Balkendiagramm` (Teil 3, 3.7): senkrechte Balken je Schritt, auf Wunsch mit Vorjahr (gestrichelter
  * Umriss dahinter) und Linien: gleitendes Mittel, Budget (Stufen), Euer Schnitt (gestrichelt),
  * Richtwert (gepunktet). Zustände: gewählter Balken, leerer Schritt, negativer Wert.
- * Nur Tonstufen und `--tinte`; Personenfarben bleiben den Personen vorbehalten.
+ * Farbe: `farbe` färbt alle Säulen (z. B. eine Kategorie), `teile` je Schritt teilt eine Säule in
+ * farbige Stücke je Kategorie. Personenfarben bleiben den Personen vorbehalten.
+ * Aufbau: Säulen wachsen beim Erscheinen von unten, nur wenn `darfBewegen()`.
  */
 import { zeigeBetrag } from '@haushalt/shared/geld';
+import { darfBewegen } from './bewegt';
 import { DiagrammRahmen, Legende } from './DiagrammRahmen';
 import { vorlesbar } from './format';
 import { pfeilNavigation } from './tastatur';
+import './diagramme-farbig.css';
 
 export interface DiagrammSchritt {
   schluessel: string;
@@ -17,6 +21,8 @@ export interface DiagrammSchritt {
   langname: string;
   wert_cent: number;
   vorjahr_cent?: number | null;
+  /** Farbige Teile der Säule (Summe = `wert_cent`), unten beginnend. Nur bei positiven Werten. */
+  teile?: readonly { schluessel: string; farbe: string; wert_cent: number }[];
 }
 
 export type LinienArt = 'mittel' | 'budget' | 'schnitt' | 'richtwert';
@@ -35,6 +41,10 @@ export interface BalkendiagrammProps {
   linien?: readonly DiagrammLinie[];
   gewaehlt?: string;
   onWahl?: (schluessel: string) => void;
+  /** Eine Farbe für alle Säulen, z. B. `var(--kat-1)`. */
+  farbe?: string;
+  /** Legende der farbigen Teile. */
+  farbLegende?: readonly { name: string; farbe: string }[];
 }
 
 /** Runde Teilung der Achse: 1, 2 oder 5 mal Zehnerpotenz (in Cent). */
@@ -49,7 +59,8 @@ export function achsenSchritt(spanne_cent: number): number {
 
 const pct = (x: number) => `${Math.round(x * 1000) / 10}%`;
 
-export function Balkendiagramm({ titel, schritte, mitVorjahr = false, linien = [], gewaehlt, onWahl }: BalkendiagrammProps) {
+export function Balkendiagramm({ titel, schritte, mitVorjahr = false, linien = [], gewaehlt, onWahl, farbe, farbLegende = [] }: BalkendiagrammProps) {
+  const bewegt = darfBewegen();
   const alle = [
     0,
     ...schritte.map((s) => s.wert_cent),
@@ -73,9 +84,16 @@ export function Balkendiagramm({ titel, schritte, mitVorjahr = false, linien = [
     ...linien.map((l) => ({ art: l.art, name: l.name })),
     ...(mitVorjahr ? [{ art: 'vorjahr', name: 'Vorjahr' }] : []),
   ];
+  const farbEintraege = farbLegende.map((f) => ({ art: 'farbe', name: f.name, farbe: f.farbe }));
 
   const grafik = (
-    <div class="balkendiagramm" role="group" aria-label={titel} data-dicht={n >= 10 ? 'ja' : 'nein'} onKeyDown={pfeilNavigation} style={{ '--null': pct(null_y) }}>
+    <div class="balkendiagramm" role="group" aria-label={titel} data-dicht={n >= 10 ? 'ja' : 'nein'}
+      data-aufbau={bewegt ? 'ja' : 'nein'}
+      data-farbe={farbe ? 'ja' : 'nein'}
+      data-gewaehlt={gewaehlt !== undefined && schritte.some((s) => s.schluessel === gewaehlt) ? 'ja' : 'nein'}
+      onKeyDown={pfeilNavigation}
+      style={{ '--null': pct(null_y), ...(farbe ? { '--balken-farbe': farbe } : {}) }}
+    >
       <div class="diagramm-flaeche">
         {marken.map((m) => (
           <span key={m} class="diagramm-marke" style={{ '--y': pct(y(m)) }} aria-hidden="true">
@@ -83,10 +101,11 @@ export function Balkendiagramm({ titel, schritte, mitVorjahr = false, linien = [
           </span>
         ))}
         <div class="diagramm-saeulen">
-          {schritte.map((s) => {
+          {schritte.map((s, i) => {
             const zustand = s.wert_cent === 0 ? 'leer' : s.wert_cent < 0 ? 'negativ' : 'normal';
             const von = Math.min(y(0), y(s.wert_cent));
             const hoehe = Math.abs(y(s.wert_cent) - y(0));
+            const teile = zustand === 'normal' && s.teile ? s.teile.filter((t) => t.wert_cent > 0) : [];
             const vj = mitVorjahr && s.vorjahr_cent != null && s.vorjahr_cent !== 0 ? s.vorjahr_cent : null;
             return (
               <button
@@ -106,7 +125,16 @@ export function Balkendiagramm({ titel, schritte, mitVorjahr = false, linien = [
                     style={{ '--von': pct(Math.min(y(0), y(vj))), '--hoehe': pct(Math.abs(y(vj) - y(0))) }}
                   />
                 ) : null}
-                <span class="diagramm-balken" aria-hidden="true" style={{ '--von': pct(von), '--hoehe': pct(hoehe) }} />
+                <span
+                  class="diagramm-balken"
+                  aria-hidden="true"
+                  data-geteilt={teile.length > 0 ? 'ja' : undefined}
+                  style={{ '--von': pct(von), '--hoehe': pct(hoehe), '--i': String(i) }}
+                >
+                  {teile.map((t) => (
+                    <span key={t.schluessel} class="balken-teil" style={{ background: t.farbe, '--anteil': String(t.wert_cent) }} />
+                  ))}
+                </span>
                 <span class="diagramm-name" aria-hidden="true">
                   {s.name}
                 </span>
@@ -156,7 +184,7 @@ export function Balkendiagramm({ titel, schritte, mitVorjahr = false, linien = [
     </table>
   );
 
-  return <DiagrammRahmen titel={titel} grafik={grafik} tabelle={tabelle} legende={<Legende eintraege={legende} />} />;
+  return <DiagrammRahmen titel={titel} grafik={grafik} tabelle={tabelle} legende={<Legende eintraege={[...farbEintraege, ...legende]} />} />;
 }
 
 /** Pfad einer Linie in Koordinaten 0…n (waagrecht) und 0…100 (senkrecht, oben 0). */

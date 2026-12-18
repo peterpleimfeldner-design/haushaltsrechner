@@ -14,6 +14,7 @@
      --grund --flaeche --flaeche-2 --tinte --tinte-2 --linie
      --a --a-text --a-zart --auf-a --b --b-text --b-zart --auf-b
      --gut --fehler --warnung-fl --warnung-text
+     --kat-1 … --kat-12 (feste Farbe je Kategorie in der Auswertung, Zuordnung in ui/kategorieFarben.ts)
      Schriften je Theme: --schrift-zahl (Beträge, Überschriften) --schrift-text (Lesetext) */
 
   /* Abgeleitete Tonstufen für gestapelte Balken (bewusst ohne Buntfarben). */

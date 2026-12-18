@@ -43,13 +43,19 @@ export function DiagrammRahmen({ titel, grafik, tabelle, legende, alsTabelle, on
 }
 
 /** Legende als Liste. */
-export function Legende({ eintraege }: { eintraege: readonly { art: string; name: string }[] }) {
+export function Legende({ eintraege }: { eintraege: readonly { art: string; name: string; farbe?: string }[] }) {
   if (eintraege.length === 0) return null;
   return (
     <ul class="legende" aria-label="Legende">
       {eintraege.map((e) => (
         <li key={e.art + e.name} class="legende-eintrag">
-          <span class="legende-muster" data-art={e.art} aria-hidden="true" />
+          <span
+            class="legende-muster"
+            data-art={e.art}
+            data-farbig={e.farbe ? 'ja' : undefined}
+            style={e.farbe ? { '--teil-farbe': e.farbe } : undefined}
+            aria-hidden="true"
+          />
           {e.name}
         </li>
       ))}

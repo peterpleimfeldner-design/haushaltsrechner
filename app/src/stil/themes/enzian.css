@@ -20,6 +20,18 @@
   --fehler: #b3261e;
   --warnung-fl: #fff1b8;
   --warnung-text: #5c4400;
+  --kat-1: #1e7a3c;
+  --kat-2: #1f6fc0;
+  --kat-3: #c2386f;
+  --kat-4: #6f8a00;
+  --kat-5: #8a5a2b;
+  --kat-6: #9a7400;
+  --kat-7: #cf5f14;
+  --kat-8: #c8343c;
+  --kat-9: #0b7f9e;
+  --kat-10: #7a4fc4;
+  --kat-11: #6e6a85;
+  --kat-12: #13867a;
   --schrift-zahl: 'HR Bricolage', 'HR Atkinson', system-ui, sans-serif;
   --schrift-text: 'HR Atkinson', system-ui, sans-serif;
 }
@@ -43,6 +55,18 @@
   --fehler: #ff8a80;
   --warnung-fl: #4a3f12;
   --warnung-text: #ffe58a;
+  --kat-1: #4cc46f;
+  --kat-2: #6db3f2;
+  --kat-3: #f283ad;
+  --kat-4: #b5d43a;
+  --kat-5: #d1a06a;
+  --kat-6: #ecc94b;
+  --kat-7: #ff9c5a;
+  --kat-8: #ff7f86;
+  --kat-9: #4fc4e0;
+  --kat-10: #b597ff;
+  --kat-11: #a9a4c4;
+  --kat-12: #4fd1bd;
   --schrift-zahl: 'HR Bricolage', 'HR Atkinson', system-ui, sans-serif;
   --schrift-text: 'HR Atkinson', system-ui, sans-serif;
 }

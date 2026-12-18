@@ -1,6 +1,6 @@
 /**
  * Ansicht „Kategorien“ (Teil 3, B6): Kategorien je Monat, Quartal oder Jahr aus `kreuztabelle`,
- * gestapelt oder als Tabelle (fünf größte und „Übrige“), darunter alle Kategorien mit Vergleich zur
+ * gestapelt, als Ring oder als Tabelle (fünf größte und „Übrige“, je Kategorie eine feste Farbe), darunter alle Kategorien mit Vergleich zur
  * Vorperiode. Antippen einer Kategorie öffnet die Einzelkategorie im Zeitverlauf. Welle 3, Agent 3F.
  */
 import { monateIm, type Schritt } from '@haushalt/shared/filter';
@@ -8,12 +8,14 @@ import { zeigeBetrag } from '@haushalt/shared/geld';
 import { kreuztabelle, rangliste, type Kreuztabelle } from '@haushalt/shared/statistik';
 import { useMemo, useState } from 'preact/hooks';
 import { Auswahl } from '../../../ui/Auswahl';
+import { FARBE_UEBRIGE, kategorieFarben } from '../../../ui/kategorieFarben';
+import { Ringdiagramm, type RingTeil } from '../../../ui/Ringdiagramm';
 import { Stapeldiagramm, UEBRIGE, type StapelGruppe } from '../../../ui/Stapeldiagramm';
 import type { AnsichtProps } from '../vertrag';
 import { Einzelverlauf } from './Einzelverlauf';
 import { Abschnitt, LeerAnsicht, RangMitTabelle, SCHRITT_EINZAHL, gruppenName, passenderSchritt, schrittName, zeitraumVon } from './gemeinsam';
 
-type Darstellung = 'gestapelt' | 'tabelle';
+type Darstellung = 'gestapelt' | 'ring' | 'tabelle';
 
 const TITEL: Record<Schritt, string> = {
   monat: 'Kategorien je Monat',
@@ -22,9 +24,14 @@ const TITEL: Record<Schritt, string> = {
 };
 
 /** Gruppen für Diagramm und Tabelle: die fünf größten, dann „Übrige“. */
-export function stapelGruppen(t: Kreuztabelle, name: (id: string) => string): StapelGruppe[] {
-  const gruppen: StapelGruppe[] = t.zeilen.map((z) => ({ schluessel: z.gruppe, name: name(z.gruppe), werte_cent: z.werte_cent }));
-  if (t.uebrige) gruppen.push({ schluessel: UEBRIGE, name: 'Übrige', werte_cent: t.uebrige.werte_cent });
+export function stapelGruppen(t: Kreuztabelle, name: (id: string) => string, farbe?: (id: string) => string): StapelGruppe[] {
+  const gruppen: StapelGruppe[] = t.zeilen.map((z) => ({
+    schluessel: z.gruppe,
+    name: name(z.gruppe),
+    werte_cent: z.werte_cent,
+    farbe: farbe?.(z.gruppe),
+  }));
+  if (t.uebrige) gruppen.push({ schluessel: UEBRIGE, name: 'Übrige', werte_cent: t.uebrige.werte_cent, farbe: farbe ? FARBE_UEBRIGE : undefined });
   return gruppen;
 }
 
@@ -100,6 +107,7 @@ export function Kategorien(p: AnsichtProps) {
   const [offen, setzeOffen] = useState<string | null>(null);
 
   const name = (id: string) => gruppenName('kategorie', id, bestand);
+  const farbe = useMemo(() => kategorieFarben(bestand.kategorien), [bestand.kategorien]);
   const daten = useMemo(
     () => ({
       tabelle: kreuztabelle(eintraege, filter, heute, schritt, 'kategorie', 5),
@@ -117,13 +125,23 @@ export function Kategorien(p: AnsichtProps) {
         zurueck="Zurück zu Kategorien"
         onZurueck={() => setzeOffen(null)}
         mitHaendlern
+        farbe={farbe(offen)}
       />
     );
   }
   if (daten.alle.length === 0) return <LeerAnsicht filter={filter} setzeFilter={p.setzeFilter} />;
 
   const spalten = daten.tabelle.spalten.map((s) => ({ schluessel: s.schluessel, ...schrittName(s.schluessel) }));
-  const gruppen = stapelGruppen(daten.tabelle, name);
+  const gruppen = stapelGruppen(daten.tabelle, name, farbe);
+  const ringTeile: RingTeil[] = daten.alle.slice(0, 5).map((z) => ({
+    schluessel: z.gruppe,
+    name: name(z.gruppe),
+    betrag_cent: z.summe_cent,
+    farbe: farbe(z.gruppe),
+    onClick: () => setzeOffen(z.gruppe),
+  }));
+  const rest = daten.alle.slice(5).reduce((s, z) => s + z.summe_cent, 0);
+  if (rest > 0) ringTeile.push({ schluessel: UEBRIGE, name: 'Übrige', betrag_cent: rest, farbe: FARBE_UEBRIGE, sammel: true });
   const titel = TITEL[schritt];
 
   return (
@@ -133,6 +151,7 @@ export function Kategorien(p: AnsichtProps) {
           beschriftung="Darstellung"
           optionen={[
             { wert: 'gestapelt', name: 'Gestapelt' },
+            { wert: 'ring', name: 'Ring' },
             { wert: 'tabelle', name: 'Tabelle' },
           ]}
           gewaehlt={[darstellung]}
@@ -154,6 +173,8 @@ export function Kategorien(p: AnsichtProps) {
             if (id !== UEBRIGE) setzeOffen(id);
           }}
         />
+      ) : darstellung === 'ring' ? (
+        <Ringdiagramm titel="Anteile der Kategorien" spalte="Kategorie" teile={ringTeile} />
       ) : (
         <KategorienTabelle titel={titel} spalten={spalten} gruppen={gruppen} tabelle={daten.tabelle} onKategorie={setzeOffen} />
       )}
@@ -166,6 +187,7 @@ export function Kategorien(p: AnsichtProps) {
             schluessel: z.gruppe,
             name: name(z.gruppe),
             betrag_cent: z.summe_cent,
+            farbe: farbe(z.gruppe),
             vergleich_cent: z.vorperiode_cent === null ? null : z.summe_cent - z.vorperiode_cent,
             onClick: () => setzeOffen(z.gruppe),
           }))}

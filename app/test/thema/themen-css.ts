@@ -20,6 +20,9 @@ export const FARB_TOKENS = [
   '--grund', '--flaeche', '--flaeche-2', '--tinte', '--tinte-2', '--linie',
   '--a', '--a-text', '--a-zart', '--auf-a', '--b', '--b-text', '--b-zart', '--auf-b',
   '--gut', '--fehler', '--warnung-fl', '--warnung-text',
+  // Feste Farbe je Kategorie in der Auswertung (ui/kategorieFarben.ts).
+  '--kat-1', '--kat-2', '--kat-3', '--kat-4', '--kat-5', '--kat-6',
+  '--kat-7', '--kat-8', '--kat-9', '--kat-10', '--kat-11', '--kat-12',
 ] as const;
 
 /** Schrift-Tokens aus Teil 3, 3.4. */

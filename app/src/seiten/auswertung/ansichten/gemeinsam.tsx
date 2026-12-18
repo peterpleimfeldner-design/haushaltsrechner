@@ -5,11 +5,12 @@
 import type { Bestand } from '@haushalt/shared/bestand';
 import { fruehestesDatum, istLeer, leererFilter, loeseZeitraum, type Schritt } from '@haushalt/shared/filter';
 import { zeigeBetrag } from '@haushalt/shared/geld';
-import type { Gruppe } from '@haushalt/shared/statistik';
+import type { Gruppe, Kreuztabelle } from '@haushalt/shared/statistik';
 import type { Filter, Zeitraum } from '@haushalt/shared/typen';
 import type { ComponentChildren } from 'preact';
 import { DiagrammRahmen } from '../../../ui/DiagrammRahmen';
 import { Leer } from '../../../ui/Leer';
+import { FARBE_UEBRIGE, kategorieFarben, zahlungsartFarben } from '../../../ui/kategorieFarben';
 import { Rangbalken, type RangZeile } from '../../../ui/Rangbalken';
 import type { AnsichtProps } from '../vertrag';
 import './ansichten.css';
@@ -57,6 +58,33 @@ export function gruppenName(gruppe: Gruppe, schluessel: string, bestand: Bestand
     case 'person_bezahlt':
       return schluessel === 'A' ? bestand.namen.A : schluessel === 'B' ? bestand.namen.B : schluessel;
   }
+}
+
+/** Feste Farbe einer Gruppe (Kategorie, Zahlungsart); andere Gruppen haben keine eigene Farbe. */
+export function gruppenFarbe(gruppe: Gruppe, bestand: Bestand): ((schluessel: string) => string) | undefined {
+  if (gruppe === 'kategorie') return kategorieFarben(bestand.kategorien);
+  if (gruppe === 'zahlungsart') return zahlungsartFarben(bestand.zahlungsarten);
+  return undefined;
+}
+
+/** Farbige Teile einer Säule aus einer Kreuztabelle nach Kategorie: die größten, dann „Übrige“. */
+export function saeulenTeile(
+  t: Kreuztabelle,
+  schluessel: string,
+  farbe: (id: string) => string,
+): { schluessel: string; farbe: string; wert_cent: number }[] {
+  const i = t.spalten.findIndex((s) => s.schluessel === schluessel);
+  if (i < 0) return [];
+  const teile = t.zeilen.map((z) => ({ schluessel: z.gruppe, farbe: farbe(z.gruppe), wert_cent: z.werte_cent[i] ?? 0 }));
+  if (t.uebrige) teile.push({ schluessel: 'uebrige', farbe: FARBE_UEBRIGE, wert_cent: t.uebrige.werte_cent[i] ?? 0 });
+  return teile;
+}
+
+/** Legende zu `saeulenTeile`. */
+export function saeulenLegende(t: Kreuztabelle, name: (id: string) => string, farbe: (id: string) => string): { name: string; farbe: string }[] {
+  const liste = t.zeilen.map((z) => ({ name: name(z.gruppe), farbe: farbe(z.gruppe) }));
+  if (t.uebrige) liste.push({ name: 'Übrige', farbe: FARBE_UEBRIGE });
+  return liste;
 }
 
 /** Filter mit einem zusätzlichen Kriterium (Antippen einer Gruppe). */

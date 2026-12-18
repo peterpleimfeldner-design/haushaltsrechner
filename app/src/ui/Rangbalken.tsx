@@ -3,8 +3,10 @@
  * auf Wunsch mit Vergleichspfeil und Differenz zum Vergleichszeitraum.
  */
 import { zeigeBetrag } from '@haushalt/shared/geld';
+import { darfBewegen } from './bewegt';
 import { prozent } from './format';
 import { Symbol } from './Symbol';
+import './diagramme-farbig.css';
 
 export interface RangZeile {
   schluessel: string;
@@ -14,6 +16,8 @@ export interface RangZeile {
   vergleich_cent?: number | null;
   /** Antippen, z. B. Einträge dieses Händlers zeigen. */
   onClick?: () => void;
+  /** CSS-Farbe des Balkens, z. B. Farbe der Kategorie; fehlt = Tinte. */
+  farbe?: string;
 }
 
 export interface RangbalkenProps {
@@ -41,16 +45,29 @@ function Vergleich({ cent }: { cent: number }) {
 export function Rangbalken({ titel, zeilen }: RangbalkenProps) {
   const max = Math.max(1, ...zeilen.map((z) => Math.abs(z.betrag_cent)));
   return (
-    <ul class="rangbalken" aria-label={titel}>
-      {zeilen.map((z) => {
+    <ul class="rangbalken" aria-label={titel} data-aufbau={darfBewegen() ? 'ja' : 'nein'}>
+      {zeilen.map((z, i) => {
         const inhalt = (
           <>
             <span class="rang-kopf">
-              <span class="rang-name">{z.name}</span>
+              <span class="rang-name">
+                {z.farbe ? (
+                  <span class="rang-name-farbe">
+                    <span class="farbpunkt" style={{ background: z.farbe }} aria-hidden="true" />
+                    {z.name}
+                  </span>
+                ) : (
+                  z.name
+                )}
+              </span>
               <span class="rang-betrag">{zeigeBetrag(z.betrag_cent)}</span>
             </span>
             <span class="rang-spur" aria-hidden="true">
-              <span class="rang-balken" style={{ '--anteil': prozent(Math.abs(z.betrag_cent), max) }} />
+              <span
+                class="rang-balken"
+                data-farbig={z.farbe ? 'ja' : undefined}
+                style={{ '--anteil': prozent(Math.abs(z.betrag_cent), max), '--i': String(i), ...(z.farbe ? { '--balken-farbe': z.farbe } : {}) }}
+              />
             </span>
             {z.vergleich_cent != null ? <Vergleich cent={z.vergleich_cent} /> : null}
           </>

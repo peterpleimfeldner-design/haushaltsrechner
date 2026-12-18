@@ -1,19 +1,33 @@
 /**
- * Ansicht „Überblick“ (Teil 3, B6): Balken je Monat, die fünf größten Kategorien, „Wer hat bezahlt“
+ * Ansicht „Überblick“ (Teil 3, B6): Ring der Kategorien (fünf größte und „Übrige“, je Kategorie eine
+ * feste Farbe), farbig geteilte Balken je Monat, „Wer hat bezahlt“
  * und „Wer trägt es“, „Bezahlt mit“. Antippen: Monat setzt den Zeitraum, Kategorie oder Zahlungsart
  * den Filter. Welle 3, Agent 3F.
  */
 import { monateIm } from '@haushalt/shared/filter';
 import { zeigeBetrag } from '@haushalt/shared/geld';
-import { kennzahlen, nachPerson, rangliste, verlauf, type Gruppe } from '@haushalt/shared/statistik';
+import { kennzahlen, kreuztabelle, nachPerson, rangliste, verlauf, type Gruppe } from '@haushalt/shared/statistik';
 import { letzterTagImMonat } from '@haushalt/shared/datum';
 import type { Filter } from '@haushalt/shared/typen';
 import { useMemo } from 'preact/hooks';
 import { Balkendiagramm } from '../../../ui/Balkendiagramm';
 import { DiagrammRahmen } from '../../../ui/DiagrammRahmen';
+import { FARBE_UEBRIGE, kategorieFarben } from '../../../ui/kategorieFarben';
+import { Ringdiagramm, type RingTeil } from '../../../ui/Ringdiagramm';
 import { Teilungsbalken } from '../../../ui/Teilungsbalken';
 import type { AnsichtProps } from '../vertrag';
-import { Abschnitt, LeerAnsicht, RangMitTabelle, filterMit, gruppenName, schrittName, zeitraumVon } from './gemeinsam';
+import {
+  Abschnitt,
+  LeerAnsicht,
+  RangMitTabelle,
+  filterMit,
+  gruppenFarbe,
+  gruppenName,
+  saeulenLegende,
+  saeulenTeile,
+  schrittName,
+  zeitraumVon,
+} from './gemeinsam';
 
 /** Monate für das Balkendiagramm: die des Zeitraums; bei einem einzelnen Monat die letzten sechs bis zu ihm. */
 export function monatsFilter(p: Pick<AnsichtProps, 'eintraege' | 'filter' | 'heute'>): { filter: Filter; gewaehlt?: string } {
@@ -47,40 +61,57 @@ export function Ueberblick(p: AnsichtProps) {
     const mf = monatsFilter(p);
     return {
       anzahl: k.anzahl,
+      summe: k.summe_cent,
       monate: verlauf(eintraege, mf.filter, heute, 'monat'),
+      monatsKategorien: kreuztabelle(eintraege, mf.filter, heute, 'monat', 'kategorie', 5),
       gewaehlt: mf.gewaehlt,
       kategorien: rangliste(eintraege, filter, heute, 'kategorie', 5),
       zahlungsarten: rangliste(eintraege, filter, heute, 'zahlungsart'),
       person: nachPerson(eintraege, filter, heute),
     };
   }, [eintraege, filter, heute]);
+  const kf = useMemo(() => kategorieFarben(bestand.kategorien), [bestand.kategorien]);
 
   if (daten.anzahl === 0) return <LeerAnsicht filter={filter} setzeFilter={p.setzeFilter} />;
 
-  const rang = (gruppe: Gruppe, zeilen: typeof daten.kategorien) =>
-    zeilen.map((z) => ({
+  const rang = (gruppe: Gruppe, zeilen: typeof daten.kategorien) => {
+    const farbe = gruppenFarbe(gruppe, bestand);
+    return zeilen.map((z) => ({
       schluessel: z.gruppe,
       name: gruppenName(gruppe, z.gruppe, bestand),
       betrag_cent: z.summe_cent,
+      farbe: farbe?.(z.gruppe),
       onClick: () => p.setzeFilter(filterMit(filter, gruppe, z.gruppe)),
     }));
+  };
+
+  const ringTeile: RingTeil[] = rang('kategorie', daten.kategorien).map((z) => ({ ...z, farbe: z.farbe ?? FARBE_UEBRIGE }));
+  const uebrige = daten.summe - daten.kategorien.reduce((s, z) => s + z.summe_cent, 0);
+  if (uebrige > 0) ringTeile.push({ schluessel: 'uebrige', name: 'Übrige', betrag_cent: uebrige, farbe: FARBE_UEBRIGE, sammel: true });
+  const kname = (id: string) => gruppenName('kategorie', id, bestand);
 
   const { namen } = bestand;
   const { bezahlt, getragen } = daten.person;
 
   return (
     <div class="ansicht" data-ansicht="ueberblick">
+      <Ringdiagramm titel="Ausgaben nach Kategorie" spalte="Kategorie" teile={ringTeile} mitte={daten.anzahl === 1 ? '1 Eintrag' : `${daten.anzahl} Einträge`} />
+      <Abschnitt>
       <Balkendiagramm
         titel="Ausgaben je Monat"
-        schritte={daten.monate.map((s) => ({ schluessel: s.schluessel, ...schrittName(s.schluessel), wert_cent: s.summe_cent }))}
+        schritte={daten.monate.map((s) => ({
+          schluessel: s.schluessel,
+          ...schrittName(s.schluessel),
+          wert_cent: s.summe_cent,
+          teile: saeulenTeile(daten.monatsKategorien, s.schluessel, kf),
+        }))}
+        farbLegende={saeulenLegende(daten.monatsKategorien, kname, kf)}
         gewaehlt={daten.gewaehlt}
         onWahl={(schluessel) => {
           const [j, m] = schluessel.split('-').map(Number) as [number, number];
           p.setzeZeitraum({ art: 'monat', jahr: j, monat: m });
         }}
       />
-      <Abschnitt>
-        <RangMitTabelle titel="Größte Kategorien" spalte="Kategorie" zeilen={rang('kategorie', daten.kategorien)} />
       </Abschnitt>
       <Abschnitt>
         <DiagrammRahmen

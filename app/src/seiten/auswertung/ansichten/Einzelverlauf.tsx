@@ -38,9 +38,11 @@ export interface EinzelverlaufProps {
   zurueck: string;
   onZurueck: () => void;
   mitHaendlern?: boolean;
+  /** Farbe der Säulen, z. B. die Farbe der Kategorie. */
+  farbe?: string;
 }
 
-export function Einzelverlauf({ ansicht, titel, filter, zurueck, onZurueck, mitHaendlern = false }: EinzelverlaufProps) {
+export function Einzelverlauf({ ansicht, titel, filter, zurueck, onZurueck, mitHaendlern = false, farbe }: EinzelverlaufProps) {
   const { eintraege, heute, bestand } = ansicht;
   const [gewaehlt, setzeGewaehlt] = useState<string | undefined>(undefined);
   const [listeOffen, setzeListeOffen] = useState(false);
@@ -98,6 +100,7 @@ export function Einzelverlauf({ ansicht, titel, filter, zurueck, onZurueck, mitH
           vorjahr_cent: m.vorjahr_summe_cent,
         }))}
         mitVorjahr={mitVorjahr}
+        farbe={farbe}
         linien={[{ art: 'mittel', name: 'Mittel aus 3 Monaten', werte_cent: daten.monate.map((m) => m.gleitend_cent) }]}
         gewaehlt={gewaehlt}
         onWahl={(s) => {
