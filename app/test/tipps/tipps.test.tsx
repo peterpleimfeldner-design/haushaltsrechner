@@ -105,6 +105,13 @@ describe('TU13 Tipps', () => {
     expect(aktiverTipp.value).toBeNull();
   });
 
+  it('ein Tipp verschwindet beim Seitenwechsel (Stabilitätstest 18.12.: Blase über der Liste nach dem Speichern)', () => {
+    melde('kategorie_gewaehlt');
+    expect(aktiverTipp.value?.id).toBe('teilung-merkt');
+    geheZu('/eintraege', {}, { ersetzen: true });
+    expect(aktiverTipp.value).toBeNull();
+  });
+
   it('TippEbene zeigt den Tipp als Sprechblase ohne Knopf', () => {
     melde('erfassen_offen');
     const r = render(<TippEbene />);

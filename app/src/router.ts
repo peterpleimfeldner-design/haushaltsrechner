@@ -127,12 +127,46 @@ export const aktuellerPfad = signal<string>(typeof location === 'undefined' ? '/
 
 let gestartet = false;
 
+/** Merker im Verlaufseintrag: `hr` = Pfad, für den die App ihn gesehen hat, `von` = Pfad des Eintrags direkt davor. */
+interface VerlaufsMerker {
+  hr?: string;
+  von?: string;
+}
+
+/**
+ * Markiert einen neuen Verlaufseintrag. Neue Einträge (Link, `location.hash = …`) kommen ohne Zustand;
+ * beim Zurück- oder Vorgehen ist der Merker schon da und bleibt unverändert.
+ */
+function markiere(von: string | null): void {
+  try {
+    const s = history.state as (VerlaufsMerker & Record<string, unknown>) | null;
+    const hier = pfadAusHash(location.hash);
+    if (s && typeof s === 'object' && s.hr === hier) return;
+    const { von: _alt, ...rest } = (s ?? {}) as Record<string, unknown>;
+    history.replaceState({ ...rest, hr: hier, ...(von !== null ? { von } : {}) }, '');
+  } catch {
+    // ohne Verlauf (Testumgebung) nichts zu merken
+  }
+}
+
+/**
+ * Pfad des Verlaufseintrags direkt vor diesem, wenn die App ihn kennt. Damit kann ein Blatt beim Schließen
+ * mit einem Schritt zurück auf die Seite darunter gehen, statt den eigenen Eintrag durch dieselbe Seite zu
+ * ersetzen (Befund 18.12.2026: danach brauchte die Zurück-Taste einen Tipp mehr).
+ */
+export function pfadDavor(): string | undefined {
+  const s = history.state as VerlaufsMerker | null;
+  return s && typeof s === 'object' && s.hr === pfadAusHash(location.hash) ? s.von : undefined;
+}
+
 /** Hört auf `hashchange`. Mehrfacher Aufruf schadet nicht. */
 export function starteRouter(): void {
   aktuellerPfad.value = pfadAusHash(location.hash);
+  markiere(null);
   if (gestartet) return;
   gestartet = true;
   window.addEventListener('hashchange', () => {
+    markiere(aktuellerPfad.peek());
     aktuellerPfad.value = pfadAusHash(location.hash);
   });
 }
@@ -141,7 +175,10 @@ export function starteRouter(): void {
 export function geheZu(pfad: string, params: Record<string, string> = {}, opt: { ersetzen?: boolean } = {}): void {
   const hash = hashFuer(pfad, params);
   if (opt.ersetzen) {
-    history.replaceState(history.state, '', hash);
+    // Der Eintrag davor bleibt derselbe; der Merker zieht mit auf den neuen Pfad.
+    const s = history.state as (VerlaufsMerker & Record<string, unknown>) | null;
+    const merker = s && typeof s === 'object' && typeof s.hr === 'string' ? { ...s, hr: pfadAusHash(hash) } : s;
+    history.replaceState(merker, '', hash);
     aktuellerPfad.value = pfadAusHash(hash);
   } else {
     location.hash = hash;

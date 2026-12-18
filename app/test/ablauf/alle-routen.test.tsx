@@ -164,6 +164,29 @@ describe('Klick-Test über alle Routen', { timeout: 120_000 }, () => {
     expect(fehler).toEqual([]);
   });
 
+  it('nach dem Schließen eines Eintrags führt ein einziges Zurück zur Seite davor (kein doppelter Verlaufseintrag)', async () => {
+    // Befund 18.12.: Start → Einträge → Eintrag öffnen → Schließen. Danach blieb „Zurück“ einmal auf „Einträge“.
+    await starteHuelle();
+    const id = z.eintraege.value[0]!.id;
+    act(() => geheZu('/eintraege'));
+    await waitFor(() => expect(ueberschriften()).toEqual(['Einträge']), lange);
+    for (const art of ['Schließen', 'Zurück'] as const) {
+      act(() => geheZu(`/eintrag/${id}`));
+      const blatt = await screen.findByRole('dialog', { name: 'Eintrag' }, lange);
+      await new Promise((r) => setTimeout(r, 60));
+      if (art === 'Schließen') fireEvent.click(within(blatt).getByRole('button', { name: 'Schließen' }));
+      else act(() => history.back());
+      await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull(), lange);
+      await waitFor(() => expect(aktuellerPfad.value, art).toBe('/eintraege'), lange);
+      await new Promise((r) => setTimeout(r, 700));
+    }
+    // Ein Zurück: weg von „Einträge“, zurück auf Start.
+    act(() => history.back());
+    await waitFor(() => expect(aktuellerPfad.value).toBe('/'), lange);
+    await waitFor(() => expect(ueberschriften()).toEqual(['Start']), lange);
+    expect(fehler).toEqual([]);
+  });
+
   it('Eintrag öffnen, bearbeiten, speichern, wieder öffnen und löschen: kein Hänger, keine Fehler', async () => {
     await starteHuelle();
     act(() => geheZu('/eintraege'));

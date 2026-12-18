@@ -2,7 +2,8 @@
 import { heuteWien, plusTage } from '@haushalt/shared/datum';
 import type { Bestand } from '@haushalt/shared/bestand';
 import type { Datum, Zeitpunkt } from '@haushalt/shared/typen';
-import { geheZu, pfadAusHash } from '../../router';
+import { geheZu, pfadAusHash, pfadDavor } from '../../router';
+import { laeuft as tourLaeuft } from '../../tour/index';
 import * as z from '../../zustand/index';
 
 /** Kalendertag in Wien laut aktiver Quelle (Vorführung und Tests haben eine eigene Uhr). */
@@ -95,7 +96,9 @@ export function fotoZuerst(): boolean {
 /**
  * Verlässt eine Blatt-Seite (Erfassen, Eintrag). Das `Blatt` hat beim Öffnen einen Verlaufseintrag angelegt und
  * nimmt ihn beim Schließen selbst zurück (`history.back()`). Danach ersetzt diese Funktion den Eintrag der
- * Blatt-Seite durch das Ziel, damit die Zurück-Taste nicht wieder ins Blatt führt.
+ * Blatt-Seite durch das Ziel, damit die Zurück-Taste nicht wieder ins Blatt führt. Liegt das Ziel direkt
+ * davor im Verlauf (Blatt von dort geöffnet), geht sie stattdessen einen Schritt zurück; sonst stünde das Ziel
+ * zweimal im Verlauf, und die Zurück-Taste bliebe einmal auf derselben Seite.
  * Aufruf, nachdem das Blatt auf `offen = false` gesetzt wurde.
  */
 export function verlasseBlattSeite(ziel: string, eigen: string): void {
@@ -105,7 +108,7 @@ export function verlasseBlattSeite(ziel: string, eigen: string): void {
     // Führt der Wechsel schon auf eine andere Seite (Link im Blatt, Adresse von außen), bleibt man dort.
     const jetzt = pfadAusHash(location.hash);
     if (jetzt !== eigen) return;
-    geheZu(ziel, {}, { ersetzen: true });
+    geheZuZiel(ziel);
     return;
   }
   let erledigt = false;
@@ -117,8 +120,18 @@ export function verlasseBlattSeite(ziel: string, eigen: string): void {
     clearTimeout(uhr);
     // Wer inzwischen schon woanders ist (Tipp auf die Navigation, Link), bleibt dort.
     if (pfadAusHash(location.hash) !== von) return;
-    geheZu(ziel, {}, { ersetzen: true });
+    geheZuZiel(ziel);
   };
   window.addEventListener('popstate', weiter);
   const uhr = setTimeout(weiter, 600);
+}
+
+/** Zum Ziel: einen Schritt zurück, wenn es direkt davor liegt, sonst den Eintrag ersetzen. */
+function geheZuZiel(ziel: string): void {
+  // Während der Tour steuert sie den Verlauf selbst (sie hört auf die Zurück-Taste).
+  if (!tourLaeuft.value && pfadDavor() === ziel) {
+    history.back();
+    return;
+  }
+  geheZu(ziel, {}, { ersetzen: true });
 }

@@ -52,6 +52,8 @@ function beobachteBesuch(): void {
       return;
     }
     gezeigtImBesuch = 0;
+    // Ein Tipp gehört zum Bildschirm, auf dem er erschien (sonst stand er nach dem Speichern über der Liste).
+    if (aktiverTipp.peek()) schliesseTipp();
   });
 }
 
