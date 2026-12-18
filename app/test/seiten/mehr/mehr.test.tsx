@@ -265,10 +265,10 @@ describe('Zusatzfunktionen', () => {
     expect(screen.getByText(/Ausschalten blendet nur aus, es wird nichts gelöscht/)).toBeTruthy();
   });
 
-  it('Vergleich an, Richtwerte noch nicht geprüft: „Die Richtwerte liegen noch nicht vor.“', async () => {
+  it('Vergleich an, Richtwerte bestätigt (18.12.2026): kein Satz „liegen noch nicht vor“', async () => {
     await mitQuelle(falscheQuelle({ einstellungen: { ...(await import('./hilfen')).EINSTELLUNGEN, richtwerte: 'an' } }));
     zeige('zusatzfunktionen');
-    expect(screen.getByText('Die Richtwerte liegen noch nicht vor.')).toBeTruthy();
+    expect(screen.queryByText('Die Richtwerte liegen noch nicht vor.')).toBeNull();
   });
 
   it('Tag und Uhrzeit der Erinnerung', async () => {

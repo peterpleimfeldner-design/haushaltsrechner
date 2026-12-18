@@ -289,6 +289,27 @@ describe('wiederkehrend_speichern', () => {
     expect(antwort.vorlage.naechste_faelligkeit).toBe('2026-12-20');
   });
 
+  it('wieder eingeschaltet: bucht ab heute, keine verpassten Termine (Peter, 18.12.2026)', () => {
+    const u = umgebungMitStart(); // heute 2026-12-01
+    const v = vorlageEingabe({ start_datum: '2026-10-05' });
+    speichere(u, v); // gebucht 10-05, 11-05; nächste 12-05
+    speichere(u, { ...v, aktiv: false }, 1);
+    u.uhr.stelle('2027-03-10T08:00:00Z');
+    const an = speichere(u, { ...v, aktiv: true }, 2);
+    expect(an.vorlage).toMatchObject({ aktiv: true, naechste_faelligkeit: '2027-04-05' });
+    expect(buchungslauf(u.tabellen, '2027-03-10', '2027-03-10T09:00:00+01:00' as never, 'A')).toEqual([]);
+    expect(eintragsZeilen(u)).toHaveLength(2);
+  });
+
+  it('wieder eingeschaltet: ein Termin von heute wird noch gebucht', () => {
+    const u = umgebungMitStart();
+    const v = vorlageEingabe({ start_datum: '2026-10-05' });
+    speichere(u, v);
+    speichere(u, { ...v, aktiv: false }, 1);
+    u.uhr.stelle('2027-03-05T08:00:00Z');
+    expect(speichere(u, { ...v, aktiv: true }, 2).vorlage.naechste_faelligkeit).toBe('2027-03-05');
+  });
+
   it('ungültige Vorlage ergibt UNGUELTIG; fehlende Zahlungsart wird konto', () => {
     const u = umgebungMitStart();
     erwarteFehler(() => speichere(u, vorlageEingabe({ intervall_monate: 5 as never })), 'UNGUELTIG');

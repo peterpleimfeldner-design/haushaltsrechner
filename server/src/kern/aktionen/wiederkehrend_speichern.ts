@@ -4,7 +4,7 @@
  * Welle 2, Agent 2A.
  */
 import type { Anfrage, Antwort } from '@haushalt/shared/api';
-import { letzterTagImMonat } from '@haushalt/shared/datum';
+import { letzterTagImMonat, plusTage } from '@haushalt/shared/datum';
 import type { Datum, Vorlage, VorlageEingabe } from '@haushalt/shared/typen';
 import { ZAHLUNGSART_KONTO } from '@haushalt/shared/typen';
 import { pruefeVorlage } from '@haushalt/shared/validierung';
@@ -129,11 +129,16 @@ export function wiederkehrendSpeichern(
     if (basis !== alt.version) throw konflikt(alt, 'Die Vorlage wurde inzwischen geändert.');
 
     const taktGeaendert = TAKT.some((f) => felder[f] !== alt[f]);
+    let faellig = taktGeaendert ? neueFaelligkeit(felder, letzteBuchung(tabellen, alt.id)) : alt.naechste_faelligkeit;
+    // Peter, 18.12.2026: Wieder eingeschaltet bucht erst ab heute; verpasste Termine werden nicht nachgebucht.
+    if (!alt.aktiv && felder.aktiv && faellig !== '' && faellig < kontext.heute) {
+      faellig = naechsteFaelligkeit(felder, plusTage(kontext.heute, -1));
+    }
     const rev = naechsteRev(tabellen);
     const neu: GespeicherteVorlage = {
       ...alt,
       ...felder,
-      naechste_faelligkeit: taktGeaendert ? neueFaelligkeit(felder, letzteBuchung(tabellen, alt.id)) : alt.naechste_faelligkeit,
+      naechste_faelligkeit: faellig,
       geaendert_von: person,
       geaendert_am: kontext.jetzt_text,
       version: alt.version + 1,

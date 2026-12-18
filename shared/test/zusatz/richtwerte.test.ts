@@ -38,8 +38,13 @@ describe('ZU21 ohne bestätigte Werte', () => {
     expect(richtwertVerlauf(leer, '*', { von: '2025-11-01', bis: '2026-01-31' }).every((m) => m.richtwert_cent === null)).toBe(true);
     expect(vergleichbareKategorien(leer)).toEqual([]);
   });
-  it('die App-Tabelle bleibt leer, bis Peter die gelesenen Werte bestätigt', () => {
-    expect(RICHTWERTE.werte).toEqual(RICHTWERTE_BESTAETIGT ? RICHTWERTE_ZWEI_PERSONEN.werte : null);
+  it('die App-Tabelle: 2 Personen, Lücken aus allen Haushalten (Peter, 18.12.2026)', () => {
+    expect(RICHTWERTE_BESTAETIGT).toBe(true);
+    const werte = RICHTWERTE.werte ?? [];
+    expect(werte.map((w) => w.kategorie_id).sort()).toEqual(['apotheke', 'drogerie', 'lebensmittel', 'restaurant', 'strom', 'tanken', 'urlaub']);
+    for (const z of RICHTWERTE_ZWEI_PERSONEN.werte ?? []) expect(werte).toContainEqual(z);
+    expect(werte.find((w) => w.kategorie_id === 'restaurant')).toMatchObject({ monat_cent: 23500, bezeichnung_quelle: '1111 Restaurant, Café (alle Haushalte)' });
+    expect(werte.find((w) => w.kategorie_id === 'lebensmittel')?.monat_cent).toBe(50500);
     expect(RICHTWERTE.quelle).toBe('Statistik Austria, Konsumerhebung');
   });
 });

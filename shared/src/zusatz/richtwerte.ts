@@ -5,9 +5,7 @@
  * Erhebung April 2024 bis Mai 2025, Tabellen erstellt am 24.02.2026, abgerufen am 17.12.2026). Wo die
  * Ausgabengruppe der Erhebung nicht zu unserer Kategorie passt, gibt es keinen Richtwert.
  *
- * Bis Peter die gelesene Tabelle bestätigt (P8b), bleibt `RICHTWERTE.werte` leer (`null`): Die App zeigt dann
- * keinen Vergleich, sondern „Die Richtwerte liegen noch nicht vor.“ Bestätigen = `RICHTWERTE_BESTAETIGT` auf
- * `true` setzen (und bei Bedarf die andere Tabelle wählen).
+ * Peter hat die Tabelle am 18.12.2026 bestätigt (P8b). Ohne Bestätigung bliebe `RICHTWERTE.werte` leer (`null`).
  *
  * Zuordnung (geprüft an der Quelle, COICOP 2018):
  * - lebensmittel ↔ 01 Ernährung, alkoholfreie Getränke
@@ -89,11 +87,29 @@ export const RICHTWERTE_ALLE_HAUSHALTE: Richtwerte = {
   vpi: VPI_2020,
 };
 
-/** Peter hat die Tabelle noch nicht bestätigt (P8b). */
-export const RICHTWERTE_BESTAETIGT = false;
+/**
+ * Peters Entscheidung (P8b, 18.12.2026): Zweipersonenhaushalte; die drei Kategorien, die es dort nicht einzeln
+ * gibt (Restaurant, Tanken, Apotheke), kommen aus der Tabelle aller Haushalte und sind so beschriftet.
+ */
+export const RICHTWERTE_ZWEI_PERSONEN_ERGAENZT: Richtwerte = {
+  ...RICHTWERTE_ZWEI_PERSONEN,
+  url: `${RICHTWERTE_ZWEI_PERSONEN.url} und ${RICHTWERTE_ALLE_HAUSHALTE.url}`,
+  haushalt: 'Haushalte mit 2 Personen; Restaurant, Tanken und Apotheke: alle Haushalte',
+  werte: [
+    ...(RICHTWERTE_ZWEI_PERSONEN.werte ?? []),
+    ...(RICHTWERTE_ALLE_HAUSHALTE.werte ?? [])
+      .filter((w) => !(RICHTWERTE_ZWEI_PERSONEN.werte ?? []).some((z) => z.kategorie_id === w.kategorie_id))
+      .map((w) => ({ ...w, bezeichnung_quelle: `${w.bezeichnung_quelle} (alle Haushalte)` })),
+  ],
+};
+
+/** Peter hat die Tabelle bestätigt (P8b, 18.12.2026). */
+export const RICHTWERTE_BESTAETIGT: boolean = true;
 
 /** Die Tabelle, mit der die App rechnet. Ohne Bestätigung ohne Werte. */
-export const RICHTWERTE: Richtwerte = RICHTWERTE_BESTAETIGT ? RICHTWERTE_ZWEI_PERSONEN : { ...RICHTWERTE_ZWEI_PERSONEN, werte: null };
+export const RICHTWERTE: Richtwerte = RICHTWERTE_BESTAETIGT
+  ? RICHTWERTE_ZWEI_PERSONEN_ERGAENZT
+  : { ...RICHTWERTE_ZWEI_PERSONEN_ERGAENZT, werte: null };
 
 /** Index in Zehnteln als ganze Zahl; fehlt das Jahr, gilt der jüngste vorhandene. */
 function indexZehntel(vpi: Richtwerte['vpi'], jahr: number): number | null {

@@ -488,6 +488,6 @@ describe('T13 Leistung', () => {
     const start = Date.now();
     for (let i = 0; i < laeufe; i++) lauf();
     const mittel = (Date.now() - start) / laeufe;
-    expect(mittel).toBeLessThan(process.env.CI ? 90 : 30);
+    expect(mittel).toBeLessThan((globalThis as { process?: { env: Record<string, string | undefined> } }).process?.env.CI ? 90 : 30);
   });
 });

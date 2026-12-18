@@ -496,6 +496,6 @@ describe('VO12 Leistung', () => {
     for (let i = 0; i < 100; i += 1) haendlerVorschlaege(daten, anfaenge[i % anfaenge.length] ?? '', HEUTE);
     const mittel = (Date.now() - start) / 100;
     expect(haendlerVorschlaege(daten, 'h', HEUTE)).toHaveLength(5);
-    expect(mittel).toBeLessThan(process.env.CI ? 15 : 5);
+    expect(mittel).toBeLessThan((globalThis as { process?: { env: Record<string, string | undefined> } }).process?.env.CI ? 15 : 5);
   });
 });
